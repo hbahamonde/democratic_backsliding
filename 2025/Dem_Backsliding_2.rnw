@@ -70,7 +70,6 @@
 \newcommand{\trustpol}{\texttt{Q9\_4}}    % trust in Finnish politicians
 \newcommand{\ind}[1]{\mathbbm{1}\!\left\{#1\right\}}
 
-%\title{Losers, Delegation, and the Ideological Valence of Expertise: Evidence from Finland}
 \vspace{-1cm}\title{\textbf{\input{title.txt}\unskip}} % Article title
 
 % --- Authors (emails on one line)
@@ -107,12 +106,13 @@
 
 \begin{document}
 
+\hypersetup{pageanchor=false}
 
 \maketitle
 \begingroup
 \renewcommand\thefootnote{}%
 \footnotetext[0]{\textbf{Authors are listed in alphabetical order; all authors contributed equally.}
-We would like to thank Juha Ylisalo and Aki Koivula for their comments and suggestions. All errors are our own. This research was supported by the Research Council of Finland (grant \#316897). The dataset and replication materials are available upon request.}
+We would like to thank Juha Ylisalo and Aki Koivula for their comments and suggestions. All errors are our own. This research was supported by the Research Council of Finland (grant \#316897). Replication code accompanies the manuscript; access to the survey data is subject to the panel provider's applicable data-sharing terms.}
 \endgroup
 \setcounter{footnote}{0}
 
@@ -155,6 +155,18 @@ knitr::read_chunk('/Users/hectorbahamonde/research/democratic_backsliding/2025/D
 
 @
 
+<<vote_status, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='vote_status'>>=
+
+@
+
+<<audit, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='audit'>>=
+
+@
+
+<<descriptives, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='descriptives'>>=
+
+@
+
 <<missingness, echo=FALSE, comment=NA, warning=FALSE, message=FALSE, include = FALSE, cache=FALSE, eval=TRUE>>=
 
 @
@@ -168,10 +180,6 @@ knitr::read_chunk('/Users/hectorbahamonde/research/democratic_backsliding/2025/D
 @
 
 
-%\begin{abstract}
-%Polarization research shows that voters often trade democratic procedures for partisan ends, weakening electoral checks on incumbents. Much less is known about how citizens evaluate delegation—shifting authority from elected politicians to unelected experts. We address this gap with a simple formal model and new evidence from Finland. In the model, voters weigh a perceived performance gain from technocratic rule against ideological distance from government and the loss of electoral accountability. The model yields three implications: (i) support for delegation declines monotonically with distance from the governing coalition when expert institutions are perceived as government-aligned; (ii) this negative relationship attenuates when experts are viewed as neutral (or closer to the voter than the government) and steepens when alignment is high; and (iii) an irreversibility cost from ceding electoral control uniformly depresses support. Empirically, we analyze a 2025 survey of Finnish adults—a high-capacity, multiparty parliamentary democracy and thus a hard case where expert governance might otherwise be broadly acceptable. We develop an individual-level, seat-weighted measure of distance to the governing coalition based on party-closeness evaluations (renormalized for item nonresponse) and study its association with support for delegating power to experts. Linear and ordered-logit models indicate that voters farther from the right-leaning cabinet are less supportive of technocratic delegation. Substantively, this identifies when losers’ consent does—and does not—extend to technocracy: even in a high-trust context, delegation is acceptable primarily when perceived performance gains outweigh ideological and accountability costs, and when expert bodies are not seen as aligned with the incumbents.
-%\end{abstract}
-
 %\newpage
 \vspace{-1cm}
 \begin{abstract}
@@ -180,16 +188,6 @@ knitr::read_chunk('/Users/hectorbahamonde/research/democratic_backsliding/2025/D
 
 
 
-\vspace*{0.3cm}
-\centerline{{\bf Abstract length}: \Sexpr{abstract.c.l} words.}
-\vspace*{0.3cm}
-
-
-\centerline{\bf Please consider downloading the last version of the paper \href{https://raw.githubusercontent.com/hbahamonde/democratic_backsliding/main/2025/Dem_Backsliding_2.pdf}{\texttt{{\color{red}here}}}.}
-
-\vspace*{0.3cm}
-\centerline{\bf {\color{red}PLEASE DO NOT CIRCULATE}.}
-
 \vspace*{0.5cm}
 \centerline{\providecommand{\keywords}[1]{\textbf{\textit{Keywords---}} #1} % keywords.  
 \keywords{{\input{keywords.txt}\unskip}}}
@@ -197,397 +195,392 @@ knitr::read_chunk('/Users/hectorbahamonde/research/democratic_backsliding/2025/D
 
 
 \clearpage
+\hypersetup{pageanchor=true}
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-\section{Electoral Losers and Experts: A Marriage of Convenience?}
+\section{Introduction}
 
-Democracy rarely dies to the sound of tanks \parencite{Levitsky:2018aa}; it can also erode through legal reforms, independent commissions, and ``crisis cabinets'' staffed by experts \parencite{Levitsky2002}. In Finland, the COVID-19 pandemic made this tension especially visible: trust in public health authorities and scientific advisers was high on average, yet a subset of voters---disproportionately out-partisans---became more skeptical when expert guidance was delivered alongside the government's agenda. More broadly, research on democratic backsliding shows that in polarized electorates, citizens often tolerate illiberal moves when their side benefits \parencite{Svolik2020, Svolik2019}. Classic work links electoral competition and cleavage structure to regime vulnerability \parencite{Sartori1976, Dahl1971, Lipset1981}, while contemporary scholarship documents how incumbents tilt the field without canceling elections \parencite{Levitsky2010, Bermeo2016, Waldner2018} or how anti-elitism---a specific component of populist appeals---increases elite delegitimization and support for violating democratic principles \parencite{Lendway2025}. We push this literature one step earlier in the causal chain and ask: \emph{when do voters prefer the steady hand of experts over the rough justice of elections?} Our core claim is that technocratic delegation is ideologically valenced: when expert bodies are perceived as aligned with incumbents, electoral losers become less willing to shift authority away from elected politicians. In a way, we complement \textcite{VanderMeer2025} research, who find that rather than technocracy (or authoritarianism), dissatisfied democrats prefer direct democracy. In doing so, we advance the study of heterogeneities in support for expert delegation within the broader literature on losers' consent. 
+How does proximity to the parties in government relate to citizens' willingness to let independent experts make political decisions? Expert competence can make delegation attractive, but replacing politicians also changes who controls policy and whom citizens can sanction. Because those changes have political consequences, confidence in expertise does not settle whether citizens want experts to exercise authority. The question is therefore not only whether citizens dislike representative politics, but how they evaluate delegation from their own position within it.
 
-We address this question by shifting attention from citizens' reactions to overt democratic violations to a prior choice: whether citizens are willing to delegate rule-making authority to unelected experts in the first place. We develop a simple voter-choice formal model in which individuals evaluate technocratic delegation in spatial terms by comparing expected policy outcomes under elected--politician control to expected policy outcomes under expert rule, where the latter depends on perceived government--expert alignment. The model implies that support for technocratic delegation is ideologically conditional rather than uniform. When expert bodies are perceived as aligned with the incumbent government, electoral losers become less willing to delegate as their ideological distance from the governing coalition increases; when experts are perceived as neutral, this distance penalty attenuates. We test these implications with a novel 2025 survey of adults in Finland---a high-capacity, multiparty parliamentary democracy with high levels of trust \parencite{Soderlund2019}, and thus a hard case where expert governance might otherwise be broadly acceptable \parencite[150]{Rapeli2016}.\footnote{Importantly, \textcite[]{Bengtsson2009} find that Finland's electorate actively values participatory democratic mechanisms, making it resistant to reduced citizen involvement.} We measure ideological proximity to government with an individual-level, seat-weighted index based on party closeness, and we proxy perceived government--expert alignment through a relative trust gap between the Cabinet and the Bank of Finland. Consistent with our argument and theory, ideological distance depresses support for technocratic delegation primarily among respondents who infer that experts will follow the government's lead. In this way, the paper complements work on partisan tolerance of democratic transgressions (\emph{a la} \cite{Svolik2020, Svolik2019}) by identifying delegation to experts as an additional demand-side margin through which democratic accountability can be weakened.
+Research already establishes that expert-rule preferences are politically situated. Expertise, elitism, and anti-politics are distinct components of technocratic attitudes, not a single rejection of parties \parencite{BertsouCaramani2022}. Expertise itself can serve ideological goals \parencite{Bertsou:2024}, and the competence penalty attached to a minister's party affiliation diminishes among citizens sympathetic to that party \parencite{Marlier2025}. Affective polarization also has different associations with technocratic governance across partisan constituencies \parencite{Engler2026}. These findings rule out assuming that citizens evaluate expertise outside party politics. They instead motivate asking how citizens' relationship to the parties currently exercising power relates to a preference for transferring decision-making authority.
 
-Our contribution refines existing perspectives on democratic norms and losers' consent. While oppositions often support institutional checks as political insurance against executive overreach \parencite{Capoccia2007a}, we show that support for technocratic delegation depends on whether expert institutions are perceived as aligned with the incumbent governing coalition. This scope condition shifts the focus from aggregate trust in experts to partisan perceptions of government--expert alignment, helping explain why technocratic governance can polarize electoral losers even in high-trust democracies. Consistent with prior research, our results also fit a broader pattern of conditional democratic commitments \parencite{Saarinen2020}: some voters tolerate transgressions by ideologically congruent leaders \parencite{GRAHAM2020,Saikkonen2022}, and preferences for expert decision-making concentrate among respondents who view ordinary citizens as less competent, whereas confidence in fellow citizens tilts preferences toward representative or participatory channels \parencite{Rapeli2023}.
+Research on representation supplies the relevant distinction. Electoral winners and losers differ in their evaluations of democracy, but a past vote need not capture a citizen's current relationship to an entire multiparty cabinet \parencite{Anderson2005a}. Coalition-wide sympathy already shows stronger associations with democratic satisfaction, efficacy, and institutional trust than binary electoral status \parencite{Erhardt2023}. We extend that question from evaluations of representation to a preference about who should decide. The extension is not automatic: dissatisfaction can favor an alternative to politicians, while the expected policy consequences of delegation can make proximity to those politicians relevant in a different way.
 
-Recent scholarship on polarization provides additional theoretical scaffolding for this argument, particularly once we distinguish ideological polarization (policy disagreement) from affective polarization (identity-based hostility toward opposing partisans). Affective polarization---the emotional dislike partisans hold toward supporters of opposing parties---has emerged as a strong predictor of democratic norm erosion \parencite{Foa2025}, as citizens increasingly evaluate institutional arrangements through a lens of partisan advantage rather than abstract procedural fairness. Crucially, this mechanism operates through identity-based reasoning, not only policy disagreement: voters may come to view political opponents as threats to shared governance \parencite{Gessler:2025}. In that context, expert institutions perceived as aligned with the incumbent coalition are readily interpreted as extensions of the opposing camp, which turns an ostensibly technocratic choice into a zero-sum partisan contest. This helps clarify why affective polarization may be especially relevant for technocratic delegation: unlike ideological polarization, which can sharpen policy disagreement without necessarily undermining institutional commitments, affective polarization directly corrodes willingness to cede authority to bodies perceived as captured \parencite{Orhan:2022}. Our finding that ideological distance depresses support for delegation among respondents who infer expert alignment is therefore consistent with a broader literature suggesting that partisan animus, not only policy disagreement, shapes willingness to trade democratic principles for partisan advantage \parencite{Simonovits:2022}.
+We develop a conditional spatial account of this tension. Citizens compare policy expected under elected control with policy expected from experts, while weighing competence benefits and accountability costs. When delegation is expected to shift policy from the elected-control baseline in the government's direction and away from a citizen, greater distance raises the expected policy cost. If experts instead constrain the government or choose policy closer to the citizen, the relationship can weaken or reverse. The formal model specifies these conditions; the survey examines a reduced-form association rather than identifying the expected-policy mechanism.
 
-Our account also complements two adjacent strands of research. First, when citizens perceive an ideologically congruent and competent executive, they may endorse reallocating authority in ways that weaken constraints because policy congruence and representation loom large---what \textcite{Singer2018} describes as the ``pernicious effects'' of good representation and performance on tolerance for constraining rival actors. Second, recent work emphasizes that democratic stability depends not only on losers' consent but also on winners' restraint, which often activates only as violations accumulate \parencite{Werner2025}. Our focus is on the losers' side of this equilibrium: when expert bodies are perceived as aligned with incumbents, ideological distance from government translates into lower willingness to delegate.
+An original online survey of 1,515 Finnish adults conducted in early 2025 allows us to examine this association in a high-trust multiparty setting. Finland combines an established constituency for expert decision making with coalition government and increasingly salient affective divisions among party blocs \parencite{Soderlund2019,Rapeli2016,Kekkonen2021}. Our outcome asks whether political decisions should be left to independent, non-elected experts instead of politicians. The principal predictor summarizes reported closeness to governing parties, weighted by parliamentary seats. Equally weighted and closest-party measures, parallel party-liking ratings, and reported vote provide alternative comparisons. These measures capture coalition affinity and electoral position; they do not constitute a direct measure of affective polarization.
 
-Finland provides a demanding test of this argument. It is a high-capacity \parencite{Bahamonde2021}, consensus-oriented polity where trust in public institutions and expertise is generally high  \parencite[18]{Koiranen2025}. Precisely for that reason, it allows us to isolate heterogeneity in how citizens evaluate technocratic delegation. Our claim is not that Finns view experts as partisan in the aggregate, but rather that a subset of voters---especially those far from the governing coalition---infer alignment between expert institutions and the incumbent government when expert bodies advise, are appointed by, or implement the agenda of incumbents. In this framework, technocratic delegation is evaluated as a comparison between expected policy outcomes under elected politicians and expected policy outcomes under experts, where the latter depends on whether expert institutions are perceived as aligned with incumbents or insulated from them. Even in a high-trust environment, support for technocratic delegation declines with ideological distance from government when experts are perceived as government-aligned and attenuates when experts are seen as neutral. The observed pattern is therefore driven by heterogeneity within the electorate rather than by generalized anti-expert sentiment, situating the paper at the intersection of realist accounts of mass politics \parencite{Achen2016} and critiques of the administrative state \parencite{Hamburger2014, Glennon2014, Majone1994}.
+The central result is a modest negative linear association between coalition distance and delegation support conditional on democratic satisfaction, trust in politicians, demographics, and region. It appears with coalition-wide measures in linear and ordered-response models and with party-liking measures, but the closest-party result is less conclusive. Before political-attitude adjustment, the linear association is approximately zero. Nested models and a common-sample specification audit make that dependence explicit. Dissatisfaction and distrust accompany greater coalition distance and greater support for experts, whereas adjusted distance points in the opposite direction; these opposing associations help explain the flat descriptive relationship without establishing separate causal pathways.
 
+The evidence also limits the contribution. The government--opposition vote comparison does not reproduce the affinity result, and institutional-trust specifications do not establish moderation involving the Bank of Finland. Moreover, contrasts between affinity with governing and opposition parties remain inconclusive, leaving broader party affinity as an alternative interpretation. We therefore do not claim a uniquely incumbent-specific mechanism. The paper extends research on coalition representation to a concrete delegation preference, documents the importance of distinguishing descriptive from adjusted relationships, and uses the formal model to identify the policy expectations a direct mechanism test would need to observe.
 
-\section{When Expertise Is Perceived as Partisan}
 
-Democratic governance requires balancing technocratic delegation against democratic accountability. By technocratic delegation we mean the transfer of policy authority to experts or nominally non-partisan institutions insulated from direct electoral control, such as independent central banks, regulatory agencies, or constitutional courts staffed by specialists. Such arrangements are often defended as protections against partisan short-termism and electoral volatility, yet they necessarily trade off responsiveness to voters. In practice, delegating authority to experts may stabilize policymaking while reducing the public's direct role in decision-making \parencite{Caramani2017}. This tension is well established: technocratic policymaking can dilute traditional accountability because important decisions are made outside the arena of electoral competition and popular oversight \parencite{Bertsou2020}. Democratic accountability, by contrast, requires that those who make policy remain answerable to citizens through elections and representative institutions. The core problem, then, is political perception: what incumbents describe as neutral expertise, electoral losers may experience as unaccountable elite rule.
+\section{Technocratic Delegation, Government Proximity, and Alternative Explanations}
 
-This problem is best understood within the broader logic of losers' consent. Democratic stability depends in part on losers accepting defeat while continuing to support the institutions that constrain winners, on the expectation that those same institutions will protect them in opposition \parencite{Pilet:2023}. Yet recent work raises doubts about how durable this reciprocal logic is under contemporary conditions. Citizens often evaluate checks and balances asymmetrically, valuing constraints most when they limit opponents and discounting them when they impede their own side \parencite{Arbatli:2021}. In that sense, support for institutional constraints may be strategic as much as principled. Our argument applies this insight to technocratic delegation. Electoral losers may support independent institutions in the abstract, but they withdraw support for delegation when expert bodies are perceived as aligned with incumbents. Recent work on populism demonstrates that opposition to populist attitudes can exacerbate polarization just as much as support does \parencite[17]{Koiranen2025}, suggesting that partisan positioning relative to political movements---whether technocratic or populist---generates affective distances regardless of direction. Thus, the issue is not opposition to expertise \emph{per se}; rather, delegation becomes politically costly when it appears to entrench the governing coalition's policy trajectory behind a veneer of neutrality. This conditionality helps explain how citizens can simultaneously endorse democracy, institutional independence, and expert competence while still conditioning their support for specific institutions on partisan expectations.
+% Short quotations checked against complete texts and published pagination:
+% Caramani 2017 p.62; Marlier et al.2025 p.880; Erhardt 2023 p.210;
+% Engler et al.2026 p.7; Bertsou 2022 (Bring in the experts?) p.265.
 
-Institutional independence, however, does not automatically produce perceived neutrality. Preferences for technocratic delegation vary along non-ideological dimensions as well: attitudes toward technocracy track beliefs about mass competence, which helps explain why some citizens accept expert rule even in high-trust contexts \parencite{Rapeli2023}. Felt representation and partisan congruence can also legitimate authority shifts that sideline rivals \parencite{Singer2018}, while winners' vigilance tends to activate only as procedural violations accumulate \parencite{Werner2025}. These insights imply an important asymmetry: losers often read technocratic delegation through a partisan lens, while winners' support for constraints is more contingent and violation-sensitive. Even formally insulated institutions may therefore be ``independent but not indifferent.'' For example, the U.S. Federal Reserve has been described as a ``conditional inflation hawk'' whose choices can advantage one partisan bloc over another \parencite{Clarks2013}. For our purposes, the implication is direct: losers' consent to technocratic delegation depends on whether ostensibly neutral institutions are perceived as impartial or as aligned with the incumbent governing coalition. Oppositions may support checks as insurance against executive overreach \parencite{Capoccia2007a}, but a subset of voters will resist technocratic delegation when expert bodies are seen as government-aligned, even if they continue to support judicial or legislative oversight.
+\subsection{Competence, independence, and the authority to decide}
 
-The same point can be restated more sharply in terms of democratic legitimacy. Losers' consent is easier to sustain when independent institutions are seen as credible guarantors of fair play \parencite{Anderson2005a}. Once those institutions are perceived as stacked with or sympathetic to incumbents, support for delegating authority to them declines. Technocratic delegation then appears not as neutral problem-solving but as a democratic end-run: unelected actors advancing the winners' program. Under those conditions, losers resist ceding authority and reassert the language of accountability and popular control.
+Technocratic delegation differs from consulting experts. Elected officials can use expert advice while retaining authority and electoral responsibility; replacing those officials transfers the right to choose. This distinction matters empirically because preferences for expert participation vary across stages of policymaking: support for expert involvement in policy design or implementation does not imply equivalent support for final decision-making authority \parencite{Bertsou2022Experts}. The item studied here describes the stronger alternative, leaving political decisions to independent, non-elected experts \emph{instead of} politicians. It measures agreement with that proposition, not preferences over every arrangement for incorporating expertise.
 
-This dynamic is amplified in polarized settings. In polarized polities, even nominally non-partisan institutions are interpreted through partisan lenses. Polarization erodes a shared baseline of institutional trust and increases the likelihood that courts, bureaucracies, and expert agencies are seen as favoring one camp over another \parencite{Paltra2025}. As \textcite{Svolik2019} argues, intense polarization ``undermines the public's ability to serve as a democratic check'' by encouraging voters to trade democratic principles for partisan gains. Empirically, support for liberal-democratic constraints has become increasingly sorted by partisanship: in countries governed by right-populist parties, government supporters express weaker support for constraints while opponents value them more \parencite{Claassen2025}. The key implication is not simply winner--loser asymmetry, but conditionality: winners discount constraints and losers champion them, unless losers come to believe that the institutions themselves are captured. Under such conditions, institutions designed to function as neutral referees can instead be seen as instruments of incumbent advantage, which corrodes their legitimacy \parencite[p.~471]{Lieberman2019}.
+The attraction of that alternative rests on a distinctive justification of authority. Party government allows competing interests to be represented through competing programs; technocracy claims that sound decisions can be identified through \enquote{rational speculation and scientific procedures} \parencite[62]{Caramani:2017}. On this view, expertise promises to resolve disagreement through knowledge rather than partisan confrontation. Yet knowing more about the means of achieving an objective does not determine which objectives should prevail or who should bear a policy's costs. A preference for competent administration consequently leaves a question of representation unresolved: whose choices should experts be empowered to make?
 
-This account also helps bridge scholarship on technocracy, populism, and democratic representation. Populism and technocracy are often treated as opposing poles \parencite{Caramani2017}: the former valorizes rule by the people against elites, while the latter valorizes rule by experts against volatile mass preferences. Yet recent evidence suggests that citizens' orientations are more mixed than this dichotomy implies. Many voters combine populist and technocratic attitudes, endorsing expert involvement while rejecting party-mediated representation---a configuration sometimes described as ``technopopulism'' \parencite{Fernandez-Vazquez:2022}. Moreover, experience with populist parties in power appears to shape attitudes toward both populist and technocratic alternatives: when populist incumbents disappoint, some citizens become more favorable toward expert governance \parencite{VanderVeer2026}. Our theory exploits some heterogeneities within this literature. We do not argue that losers reject expert rule wholesale. Rather, support for technocratic delegation is conditional on perceived alignment. Electoral losers may be willing to delegate if expert institutions are credibly insulated, but they resist delegation when experts are perceived as aligned with the governing coalition. This is precisely the middle ground obscured by a simple populism-versus-technocracy dichotomy.
+That unresolved question is obscured if all favorable evaluations of experts are treated as a common disposition. Expertise, elitism, and anti-politics are empirically distinguishable, so a citizen's confidence in specialist knowledge need not entail rejection of party competition \parencite{BertsouCaramani2022}. Nor do doubts about ordinary citizens' competence settle the choice between politicians and experts. In Finnish evidence, such doubts accompany support for both representative and technocratic decision making \parencite{Rapeli:2023}. These doubts are therefore compatible with delegation away from ordinary citizens without uniquely determining its destination. To explain the elected-versus-expert choice, we must also consider what citizens value or expect from elected representation.
 
-The same point extends to the literature on institutional legitimacy and democratic conceptions. Research on citizen understandings of democracy shows substantial heterogeneity in how representative, participatory, and technocratic models are interpreted and valued. Citizens with weakly crystallized liberal-democratic attitudes do not necessarily reject technocratic delegation; instead, support for democratic norms often varies with partisan advantage and perceived representation \parencite{Wunsch:2025}. This makes perceived expert independence central. Opposition to delegation among electoral losers need not reflect principled hostility to expertise; it may instead reflect inferences about whose interests experts will ultimately serve. This framing links our argument to broader work on institutional legitimacy, which emphasizes that citizen acceptance of unelected authority depends on perceived independence \parencite{Dellmuth:2019}, appointment transparency \parencite{Miliuviene:2024}, and cross-partisan confidence in neutrality \parencite{Angelou:2024}.
+Party-specific evaluations provide one reason that choice may vary. In an Austrian experiment, a partisan minister's competence penalty contracts as respondents' sympathy for the minister's party, measured through propensity to vote, rises. The relevant judgment is \enquote{not generic anti-party sentiment, but the sentiment towards a specific party} \parencite[880]{Marlier2025}. Because partisan affiliation also conveys bargaining advantages, removing it can sacrifice something citizens value as well as remove something they dislike. This evidence concerns evaluations of ministers, not a general transfer of authority, but it supplies a premise for the present argument: the appeal of expertise must be assessed relative to citizens' relationship with the elected alternative.
 
-Given this theoretical background, our argument is straightforward. Electoral losers are most likely to oppose technocratic delegation when expert bodies carry ideological valence aligned with incumbents. By ideological valence we mean that expert institutions are \emph{perceived} as tilting toward one side of the political spectrum rather than operating neutrally. Expertise is never exercised in a vacuum: economic technocrats may adhere to market-liberal orthodoxies \parencite{Clarks2013,Clark2013}; legal and bureaucratic elites may share a regime's broader social outlook; scientific experts may prioritize values associated with one cultural camp. In polarized environments, such associations become politically salient \parencite[17]{Koiranen2025}. Losers may then come to view an ``independent'' central bank as effectively partisan, or a court as stacked with loyalists. Decisions that appear technocratic on their face---public-health directives, monetary tightening, regulatory enforcement---are reinterpreted as partisan acts: technocratic delegation comes to look less like neutral expertise and more like entrenchment under the cover of objectivity. 
+\subsection{Government proximity and the expected policy consequences of delegation}
 
-Partisans also apply a double standard to nominally neutral oversight. Support for checks is strongest when they constrain the out-party and weakens when they bind co-partisans \parencite{Svolik2019, Kingzette2021}. This is consistent with realist accounts of mass politics, in which group identity and perceived representation often matter more than abstract procedural commitments \parencite{Achen2016}. Both winners and losers, in other words, can champion checks when useful and discount them when costly. From this perspective, demands for accountability may sometimes reflect outcome concerns rather than procedural commitments: ``unelected bureaucrats'' or ``activist judges'' become targets when they are perceived as aligned with the rival camp. Our contribution is to connect this demand-side asymmetry to technocratic delegation. Just as incumbents may erode checks to entrench power, oppositions may withdraw support from institutions they perceive as compromised.%, making commitment to rules contingent on who controls state authority \parencite{Waldner2018}.
+Losers' consent supplies a starting point: citizens' experience of representation is related to their acceptance and evaluation of political authority \parencite{Anderson2005a}. In a multiparty cabinet, however, past electoral success and current government affinity need not coincide. A voter can support a junior coalition partner while remaining distant from the other cabinet parties, or feel close to a governing party without having voted for it. A binary vote classification loses these differences and cannot track changes in affinity between elections.
 
-The theory therefore points to two conditions under which resistance to technocratic delegation should be strongest. First, when polarization and partisan identity are strong, mutual mistrust is high and even independent institutions are easily coded as partisan. Under those conditions, the baseline for losers' consent---confidence that the system treats competing sides fairly---is weakened. Second, resistance should intensify when incumbents have politicized or captured nominally technocratic bodies. At the same time, our theory does not imply that electoral losers oppose expert rule in general. Support for technocratic delegation is conditional on perceived neutrality relative to partisan competition. This logic yields a clear empirical implication. Resistance to technocratic delegation should intensify in polarized and ideologically sorted systems, and especially during periods of sharp government--opposition conflict. The broader paradox is therefore political rather than institutional: bodies designed as impartial checks can support democratic stability only if they are \emph{seen} as impartial. Once they are perceived as instruments of those in power, the very actors whose consent matters most---electoral losers---may withdraw support.
+The appropriate comparison therefore encompasses the coalition rather than only a citizen's chosen party. A seat-weighted sympathy measure already has this rationale: \enquote{it captures representation by the entire government coalition} \parencite[210]{Erhardt2023}. Its stronger associations with democratic satisfaction, efficacy, and trust than those of retrospective winner--loser status show the value of a graded comparison. They do not determine whether those same citizens want to give experts political authority. Satisfaction concerns an evaluation of existing representation; delegation concerns replacing its decision maker. The latter comparison additionally depends on the alternative's expected competence, accountability, and policy.
 
+Having a party attachment also does not determine a citizen's relationship to the elected alternative: the preferred party may sit outside the cabinet. Finnish research already considers general party attachment alongside dissatisfaction with representative politics \parencite{Bengtsson2009,Rapeli2016}. Distinguishing affinity with the parties in power therefore sharpens that representation comparison rather than introducing partisanship as a new explanation. Whether its association is uniquely incumbent-specific remains an empirical question.
 
-%Where expert institutions enjoy cross-partisan trust, losers may delegate willingly; indeed, oppositions have at times strengthened independent authorities precisely to constrain executives \parencite{Keeper2003}. Likewise, citizens alienated from party politics (``structural losers'') may prefer technocratic governance to dysfunctional party competition \parencite{Bertsou2020}. These scenarios all depend on a credible separation between expertise and incumbent advantage. When that separation breaks down, technocratic delegation is no longer seen as a neutral solution but as a way to lock in the ruling coalition's program.
+These considerations can point in different directions. Distrust of politicians can make expert authority attractive as an alternative to elected control \parencite{BertsouPastorella2017}. At the same time, citizens may anticipate that delegated policy would favor actors or objectives they oppose. The resulting policy cost is relative to what they expect politicians to do, not simply to how much they dislike the government. A coalition's preferred position can differ from policy under elected control because bargaining, parliamentary constraints, and existing commitments limit what it can implement.
 
+The spatial argument makes this counterfactual explicit. When delegation shifts expected policy from the elected-control baseline in the coalition's direction and away from a citizen, greater distance raises the expected policy cost. When experts instead constrain the government or choose policy closer to the citizen, distance need not reduce support for delegation. This conditional logic allows confidence in expertise to coexist with opposition to transferring authority. It also explains why distance need not have a single unconditional association: distance can accompany dissatisfaction that favors delegation while entering the policy comparison in the opposite direction.
 
+\subsection{Party affect and alternative explanations}
 
-%Governments frequently use appointments and institutional reforms to bias independent agencies during episodes of democratic erosion \parencite{Luhrmann2019}. Once such moves become visible, they become focal points of conflict, and oppositions are more likely to resist further empowerment of those institutions.
+Partisan conflict offers a related but distinct explanation. Affective polarization concerns relative evaluations of partisan in-groups and out-groups, rather than uniformly negative feelings toward parties \parencite{Reiljan2020}. Citizens who dislike political opponents may prefer experts because expert governance promises to bypass confrontation. That implication is not uniform across constituencies, however: the association between affective polarization and technocratic governance differs by party. The authors interpret this pattern as suggesting that governance preferences are \enquote{not fully detached from the elite level} \parencite[7]{Engler2026}, without identifying a causal effect of elite framing. The desire to escape conflict thus cannot be assumed to generate the same institutional preference for every partisan public.
 
+Coalition affinity addresses a different relationship: how close a citizen feels to the parties currently exercising power. A person can dislike every governing party without being affectively polarized, and can be polarized while liking both governing and opposition parties within a preferred bloc. Our supplementary liking measure does not establish the requisite in-group--out-group contrast and should not be relabeled as affective polarization. It instead checks whether the coalition-affinity pattern extends from reported closeness in political opinions to feelings toward those same parties.
 
+Nor is coalition affinity the only source of political content in technocratic preferences. Support for expertise and elitism can coexist with substantive ideological commitments \parencite{Bertsou:2024}; generalized party affinity, beliefs about citizen competence, and stable institutional preferences may also produce the observed relationship. Because governing-party ratings can reflect broader feelings toward parties, an association with those ratings alone does not establish an incumbent-specific explanation. We therefore compare governing- and opposition-party affinity in the supplementary audit and treat the expected-policy mechanism as one conditional interpretation rather than an identified causal process.
 
+\subsection{Observable expectations and institutional evaluations}
 
-% It also helps explain why populist movements---often composed of recent electoral or globalization losers---frequently target technocratic institutions as part of a corrupt establishment \parencite{Caramani2017}. Conversely, in consensus-oriented settings, or where expert institutions retain cross-partisan legitimacy, backlash should be weaker. 
+The formal argument distinguishes the government's position from the position citizens expect experts to adopt. A direct test would measure a named expert body's perceived policy location and independence together with policy expected under elected control. The survey instead measures coalition affinity and agreement with a generic delegation proposition. Such generic delegation items \enquote{may be simply capturing dissatisfaction} \parencite[265]{Bertsou2022Experts}; it is therefore important to examine coalition affinity alongside evaluations of representative politics without interpreting adjustment as identification of a policy mechanism. Institutional-trust ratings supply further information, but they cannot locate experts in policy space.
 
+This distinction matters because trust and policy proximity describe different judgments. A Cabinet--Bank differential can reflect government approval, monetary-policy preferences, or confidence in independent institutions. The outcome also concerns experts generally, whereas the trust item names one institution with a specific mandate and relationship to the Eurosystem. We therefore treat the Bank analyses as exploratory institutional evaluations and retain them in the appendix. Their interpretation does not determine the primary coalition-distance result.
 
-\section{Spatial Policy Proximity under Perceived Government--Expert Alignment}
+The argument yields two explicit expectations. H1 concerns the central spatial configuration in which delegated policy moves toward government relative to elected control. H2 concerns directly perceived expert policy, which the present survey does not observe:
 
-Consider a one-dimensional policy space $[0,1]$. A voter $i$ has ideal point $\theta_i \in [0,1]$. The governing coalition (``government'') has position $\theta_g \in [0,1]$. A technocratic institution (``experts'') has perceived position $\theta_e \in [0,1]$. Let $F(\cdot)$ denote the cumulative distribution of voter ideal points.
+\begin{quote}
+\textbf{H1 (government distance).} In the central configuration where delegation is expected to move policy toward the governing coalition, respondents farther from the coalition will express less support for technocratic delegation.
+\end{quote}
 
-\paragraph{Distance and alignment.}
+\begin{quote}
+\textbf{H2 (perceived policy alignment).} When the citizen and the independent-expert benchmark lie on the same side of government, perceived movement of expert policy toward government makes the relationship between government distance and support for delegation more negative.
+\end{quote}
 
-Define voter--government distance
-\[
-d_i \;\equiv\; |\theta_i - \theta_g| \in [0,1],
-\]
-which corresponds to our empirical measure \texttt{Government distance} (\autoref{eq:govdist}). Perceived expert \emph{alignment} with government is summarized by $\alpha \in [0,1]$ via
-\[
-\theta_e(\alpha) \;=\; \alpha\,\theta_g + (1-\alpha)\,\bar\theta,
-\]
-where $\bar\theta$ is a non-partisan reference point (e.g., a technocratic consensus or the median policy). Full alignment means $\alpha=1$ (so $\theta_e=\theta_g$); lower $\alpha$ implies more neutral experts.
+H1 is evaluated with a reduced-form measure of coalition affinity. H2 states a measurable implication for research that directly observes perceived policy locations. The institutional-trust checks in this study can assess sensitivity to different evaluations of political institutions, but they do not provide a direct test of H2.
 
-\paragraph{Sequence.}
 
-Voter $i$ chooses between retaining elected--politician control ($S$) and delegating authority to experts ($D$). Under $D$, policy is set at $\theta_e(\alpha)$.
+\section{A Spatial Account of Support for Technocratic Delegation}
+\label{sec:formal-model}
 
-%Before stating preferences, it is useful to clarify how this formalization maps onto the empirical strategy. Recent work on institutional legitimacy emphasizes that de jure independence does not necessarily translate into de facto independence or perceived neutrality, especially in polarized settings \parencite{Awawda:2024}. Citizens infer alignment through multiple channels---appointments, turnover, institutional outputs, and public conflict between governments and agencies. For that reason, our empirical proxy for perceived alignment does not ask respondents directly whether experts are ``captured,'' which would be vulnerable to wording effects and social desirability bias. Instead, we use a comparative trust measure (Cabinet trust minus Bank of Finland trust) as an indirect proxy for inferred alignment. This strategy is consistent with a behavioral account in which respondents who trust the Cabinet more infer that government-linked experts will track the Cabinet's priorities, whereas respondents who trust the Bank of Finland more infer a greater degree of institutional insulation. As we note below, this proxy is imperfect and may also capture generalized regime affect; the formal model nevertheless clarifies the specific mechanism we seek to test.
+The model describes individual support for delegation rather than an aggregate institutional choice. This matches the survey outcome, which records each respondent's ordered level of agreement with expert rule.
 
-\paragraph{Preferences.}
+\subsection{Policy locations and perceived alignment}
 
-Utility is spatial. Under the status quo ($S$), policy is implemented at $\theta_S$ (the policy associated with elected--politician control). Under delegation ($D$), policy is implemented at $\theta_e(\alpha)$:
-\begin{align*}
-U_i(S) &= -(\theta_i - \theta_S)^2,\\
-U_i(D) &= -(\theta_i - \theta_e(\alpha))^2.
-\end{align*}
+Consider a one-dimensional policy space. Voter $i$ has ideal point $\theta_i$, the governing coalition has preferred position $\theta_g$, and continued elected--politician control is expected to produce policy $\theta_S$. The coalition's preferred position need not equal policy under elected control, which also reflects coalition bargaining, parliamentary constraints, and existing commitments. Let $m_i$ denote the policy respondent $i$ expects an independent expert to choose in the absence of government influence. These quantities are subjective expectations; the model does not require voters to locate institutions correctly or agree on a neutral expert benchmark.
 
-Delegation thus affects utility only through the location of the implemented policy.
-
-\paragraph{Indifferent voter.}
-
-The indifferent voter satisfies $U_i(D)=U_i(S)$, which implies
-\[
-(\theta_i - \theta_e(\alpha))^2 = (\theta_i - \theta_S)^2.
-\]
-Hence, the cutoff voter is the midpoint between the delegated policy and the status quo:
-\[
-\theta_i^\star(\alpha)
-=
-\frac{\theta_e(\alpha)+\theta_S}{2}.
-\]
-
-Substituting for $\theta_e(\alpha)$, gives
-\[
-\theta_i^\star(\alpha)
-=
-\frac{\alpha\theta_g+(1-\alpha)\bar{\theta}+\theta_S}{2}.
-\]
-
-Delegation is adopted under simple majority rule if and only if
-\[
-\begin{cases}
- \dfrac{1}{2} > F\!\left(\theta_i^\star(\alpha)\right)
-& \text{if } \theta_e(\alpha) > \theta_S, \\[8pt]
-\dfrac{1}{2} < F\!\left(\theta_i^\star(\alpha)\right)
-& \text{if } \theta_e(\alpha) < \theta_S.
-\end{cases}
-\]
-
-Graphically,
-
-\begin{itemize}
-    \item Case $\theta_S<\theta_e(\alpha)$
-
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}[scale=6]
-
-\draw[thick] (0,0) -- (1,0);
-
-\node[below] at (0,0) {$0$};
-\node[below] at (1,0) {$1$};
-
-\draw (0.35,0.02) -- (0.35,-0.02);
-\node[below] at (0.35,0) {$\theta_S$};
-
-\draw (0.5,0.02) -- (0.5,-0.02);
-\node[below] at (0.5,0) {$\theta^*$};
-
-\draw (0.7,0.02) -- (0.7,-0.02);
-\node[below] at (0.7,0) {$\theta_e(\alpha)$};
-
-\draw[decorate,decoration={brace,amplitude=6pt}]
-(0,0.08) -- (0.5,0.08)
-node[midway,above=8pt] {$S$};
-
-\draw[decorate,decoration={brace,amplitude=6pt}]
-(0.5,0.08) -- (1,0.08)
-node[midway,above=8pt] {$D$};
-
-\end{tikzpicture}
-\end{figure}
-
-\item Case $\theta_S>\theta_e(\alpha)$
-
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}[scale=6]
-
-\draw[thick] (0,0) -- (1,0);
-
-\node[below] at (0,0) {$0$};
-\node[below] at (1,0) {$1$};
-
-\draw (0.35,0.02) -- (0.35,-0.02);
-\node[below] at (0.35,0) {$\theta_e(\alpha)$};
-
-\draw (0.5,0.02) -- (0.5,-0.02);
-\node[below] at (0.5,0) {$\theta^*$};
-
-\draw (0.7,0.02) -- (0.7,-0.02);
-\node[below] at (0.7,0) {$\theta_S$};
-
-\draw[decorate,decoration={brace,amplitude=6pt}]
-(0,0.08) -- (0.5,0.08)
-node[midway,above=8pt] {$D$};
-
-\draw[decorate,decoration={brace,amplitude=6pt}]
-(0.5,0.08) -- (1,0.08)
-node[midway,above=8pt] {$S$};
-
-\end{tikzpicture}
-
-\end{figure}
-
-\end{itemize}
-
-\paragraph{When does an increase in $\alpha$ raise support for delegation?}
-
-The answer depends on the relative location of the delegated policy and the status quo.
-
-If $\theta_e(\alpha) > \theta_S$, voters with ideal points $\theta_i > \theta_i^\star(\alpha)$ support delegation. In this case, an increase in alignment raises support if and only if the indifferent voter shifts leftward:
-\[
-\frac{\partial \theta_i^\star(\alpha)}{\partial \alpha} < 0.
-\]
-Since
-\[
-\frac{\partial \theta_i^\star(\alpha)}{\partial \alpha}
-=
-\frac{1}{2}\big(\theta_g - \bar{\theta}\big),
-\]
-this occurs whenever
-\[
-\theta_g < \bar{\theta}.
-\]
-Intuitively, if the government lies to the left of the technocratic reference point, greater alignment shifts the delegated policy leftward. When the delegated policy is initially to the right of the status quo, this movement brings it closer to the electoral center and expands support for delegation.
-
-Conversely, if $\theta_e(\alpha) < \theta_S$, voters with $\theta_i < \theta_i^\star(\alpha)$ support delegation. In this case, an increase in alignment raises support if and only if
-\[
-\frac{\partial \theta_i^\star(\alpha)}{\partial \alpha} > 0,
-\]
-which holds whenever
-\[
-\theta_g > \bar{\theta}.
-\]
-If the government lies to the right of the technocratic benchmark, greater alignment shifts the delegated policy rightward. When the delegated policy is initially to the left of the status quo, this movement brings it closer to the electoral center and increases support for delegation.
-
-Taken together, these cases imply that alignment increases support for delegation precisely when it moves the delegated policy toward the side of the electorate that already prefers delegation relative to the status quo. When alignment instead pushes policy away from that side, support contracts.
-
-The model yields two broader implications that map directly onto our empirical expectations.\footnote{The formal model is intended to clarify the mechanism and generate broad empirical implications rather than to identify every formal object directly in the data. In particular, quantities such as $\theta_S$, $\bar{\theta}$, and the exact comparative statics of $\alpha$ are not observed directly in our survey. Our empirical section therefore evaluates the model at the level of its central implication: support for technocratic delegation should decline with voter--government distance when expert institutions are perceived as aligned with the governing coalition, and this distance penalty should attenuate when experts are perceived as more neutral.} First, when expert institutions are perceived as highly aligned with the government (higher $\alpha$, so $\theta_e(\alpha)$ moves toward $\theta_g$), support for technocratic delegation becomes more tightly linked to voter--government distance: voters farther from the government's position are less likely to prefer delegation because the delegated policy is expected to track the government. Second, this distance penalty attenuates when experts are perceived as more neutral (lower $\alpha$, so $\theta_e(\alpha)$ moves toward $\bar{\theta}$), because delegation is then evaluated less as an extension of the governing coalition and more as a spatial comparison between $\theta_e(\alpha)$ and the status quo $\theta_S$.
-
-% \paragraph{Mechanism and alternative explanations.} The model assumes that voters compare expected policy outcomes under alternative governance arrangements. Several alternative mechanisms could also generate a negative association between ideological distance and support for technocratic delegation. First, respondents might reject delegation because of generalized distrust in government and government-linked institutions, irrespective of expected policy outcomes. Second, some voters may hold a broadly populist rejection of expert rule, treating technocratic delegation as inherently illegitimate rather than conditionally acceptable \parencite{Caramani2017}. Third, respondents farther from government may have less exposure to, or familiarity with, state institutions and expert agencies, producing skepticism through distance from institutions rather than spatial policy expectations.
-
-% Our empirical strategy cannot fully adjudicate among these mechanisms, but the interaction analysis provides leverage. Specifically, the negative effect of government distance appears primarily when respondents infer that experts are government-aligned, and it attenuates when experts are perceived as more independent. This pattern is consistent with the spatial mechanism and less consistent with accounts based on generalized distrust or uniform populist rejection, which would predict a distance penalty regardless of perceived alignment. At the same time, our operationalization of perceived alignment through a trust differential is necessarily indirect. Future work should therefore collect direct measures of whether respondents expect experts to follow government preferences, combine these with measures of appointment legitimacy, and use experimental designs that manipulate both appointment transparency and partisan cues to better isolate the spatial mechanism from alternatives rooted in identity-protective cognition or populist orientation.
-
-
-\section{Data and Findings}
-
-The data come from an original survey conducted in Finland ($n = \Sexpr{formatC(as.numeric(nrow(dat.t)), format = "d", big.mark = ",")}$), with statistical quotas for age, gender, and region of residence.\footnote{Data collection took place between \Sexpr{paste(fieldwork_months_txt, fieldwork_year_txt)} through an online panel recruited by Qualtrics. This study complied with the ethical guidelines for survey research of the Finnish National Board on Research Integrity, including informed consent and respondent anonymity (\url{https://tenk.fi/en/ethical-review/ethical-review-human-sciences}).}
-
-
-\subsection{Measurement}
-
-Our main independent variable is \texttt{Government distance}, a respondent--government distance measure based on party-closeness ratings.
-
-Let $i$ index respondents and let $p \in G$ index parties in the governing coalition. Survey respondents rated their closeness to each parliamentary party on a $0$--$10$ scale. Let $C_{ip} \in [0,10]$ denote respondent $i$'s closeness to party $p$. Let $s_p$ be party $p$'s seat count in the \emph{Eduskunta} at the time of fieldwork,\footnote{KOK $=48$, PS $=46$, RKP $=9$, KD $=5$.} and define coalition seat weights
+Let $\alpha_i\in[0,1]$ summarize the degree to which respondent $i$ expects delegated expert policy to track the government. The expected expert policy is
 \begin{equation}
-w_p \equiv \frac{s_p}{\sum_{q \in G} s_q}.
-\label{eq:weights}
+\theta_{Ei}(\alpha_i)
+=
+(1-\alpha_i)m_i+\alpha_i\theta_g.
+\label{eq:expert-location}
+\end{equation}
+When $\alpha_i=0$, expected expert policy is $m_i$. When $\alpha_i=1$, the expert is expected to implement the government's position. Intermediate values place expected expert policy between these locations. This parameter concerns perceived policy proximity; it is not equivalent to institutional trust.
+
+\subsection{Competence, accountability, and individual support}
+
+Delegation can provide a perceived performance benefit while imposing an accountability cost. Let $b_i$ denote voter $i$'s expected competence or performance benefit from expert decision making, and let $c_i$ denote the cost attached to transferring authority away from electorally accountable politicians. Utilities under continued elected control, $S$, and delegation, $D$, are
+\begin{align}
+U_i(S)
+&=
+-(\theta_i-\theta_S)^2,
+\label{eq:utility-status-quo}
+\\
+U_i(D)
+&=
+b_i-c_i-(\theta_i-\theta_{Ei}(\alpha_i))^2.
+\label{eq:utility-delegation}
+\end{align}
+
+The latent advantage of delegation is therefore
+\begin{equation}
+\Delta_i
+\equiv
+U_i(D)-U_i(S)
+=
+b_i-c_i
++
+(\theta_i-\theta_S)^2
+-
+(\theta_i-\theta_{Ei}(\alpha_i))^2.
+\label{eq:delegation-advantage}
+\end{equation}
+Voter $i$ prefers delegation when $\Delta_i>0$. Higher expected competence raises support, whereas a larger accountability cost lowers it. Spatial considerations enter through the difference between the loss under continued elected control and the loss under expert rule.
+
+To connect the model to the five-category survey outcome, let
+\[
+Y_i^*=\Delta_i+\varepsilon_i
+\]
+be latent support for delegation. The observed response $Y_i\in\{1,\ldots,5\}$ satisfies
+\[
+Y_i=k
+\quad\text{if}\quad
+\tau_{k-1}<Y_i^*\leq\tau_k,
+\]
+where $\tau_0=-\infty$, $\tau_5=+\infty$, and the remaining thresholds are ordered. This mapping motivates the ordered-response robustness models. Treating the item as approximately continuous provides a simpler estimate of the same directional associations.
+
+\subsection{Government distance}
+
+Define absolute distance from the government as
+\[
+d_i=|\theta_i-\theta_g|
+\]
+and direction relative to government as
+\[
+s_i=\operatorname{sign}(\theta_i-\theta_g)\in\{-1,+1\}.
+\]
+For voters not located exactly at $\theta_g$,
+\[
+\theta_i=\theta_g+s_i d_i.
+\]
+Holding $b_i$, $c_i$, $\theta_S$, $\theta_g$, $m_i$, and $\alpha_i$ fixed, differentiation of \autoref{eq:delegation-advantage} gives
+\begin{equation}
+\frac{\partial\Delta_i}{\partial d_i}
+=
+2s_i\left[\theta_{Ei}(\alpha_i)-\theta_S\right].
+\label{eq:distance-derivative}
 \end{equation}
 
-Because of item nonresponse, we renormalize weights over the set of governing parties actually rated by respondent $i$:
+Equation \eqref{eq:distance-derivative} identifies the condition behind H1. Support for delegation decreases with government distance if and only if
 \begin{equation}
-\tilde w_{ip} \equiv
-\frac{w_p \,\mathbbm{1}\!\bigl\{\text{$C_{ip}$ observed}\bigr\}}
-{\sum_{q \in G} w_q \,\mathbbm{1}\!\bigl\{\text{$C_{iq}$ observed}\bigr\}}.
-\label{eq:renorm}
+s_i\left[\theta_{Ei}(\alpha_i)-\theta_S\right]<0.
+\label{eq:negative-distance-condition}
 \end{equation}
+Suppose the government lies to the right of a voter, so $s_i=-1$. Distance lowers support when delegated expert policy is expected to lie to the right of the policy produced under elected control. The mirrored result holds when the government lies to the left of the voter: distance lowers support when delegation is expected to shift policy leftward relative to elected control. In both cases, delegation moves policy in the government's direction and away from the voter.
 
-Seat-weighted coalition closeness is then
+The result is deliberately conditional. If expected expert policy and the elected-control policy coincide, government distance has no spatial effect. If delegation moves policy toward a citizen distant from government, the derivative is positive. In particular, if $\theta_S=\theta_g$ and independent experts are expected to be closer to that citizen, distance increases support for delegation. A negative sample-level association requires the configuration in \eqref{eq:negative-distance-condition} to be sufficiently prevalent; the survey does not establish that geometry.
+
+\subsection{Perceived government--expert proximity}
+
+The model also clarifies when perceived government--expert proximity should strengthen the distance gradient. Differentiating \eqref{eq:distance-derivative} with respect to $\alpha_i$ yields
 \begin{equation}
-{\texttt{Government closeness}}_i \equiv \sum_{p \in G} \tilde w_{ip}\, C_{ip} \;\in\; [0,10].
+\frac{\partial^2\Delta_i}
+{\partial d_i\,\partial\alpha_i}
+=
+2s_i(\theta_g-m_i)
+=
+-2s_i(m_i-\theta_g).
+\label{eq:interaction-derivative}
+\end{equation}
+The cross-partial is negative when
+\begin{equation}
+s_i(m_i-\theta_g)>0.
+\label{eq:negative-interaction-condition}
+\end{equation}
+This condition holds in the central geometry where the voter's ideal point and the independent-expert benchmark lie on the same side of the government. Increasing $\alpha_i$ then pulls expected expert policy away from that side and toward the government, making the relationship between government distance and support for delegation more negative. If the independent-expert benchmark lies on the other side of the government, the interaction can instead be zero or positive.
+
+Equations \eqref{eq:negative-distance-condition} and \eqref{eq:negative-interaction-condition} provide the foundations for H1 and H2. The empirical government-distance index is constructed from party-closeness ratings and does not directly observe $d_i$ or $s_i$. Institutional trust does not observe $\alpha_i$. The negative adjusted distance association can be consistent with H1 without identifying its policy mechanism; a direct test of H2 requires measures of perceived expert policy and the elected-control baseline.
+
+The model shows how competence benefits, accountability costs, expected policy under elected control, and perceived expert location jointly determine support for delegation. The survey evaluates the coalition-affinity association corresponding to H1 and explores institutional evaluations alongside it. It does not identify the model's structural parameters or establish that changes in political distance cause changes in support for expert rule.
+
+\section{Data and Empirical Strategy}
+
+\subsection{Survey and Finnish Institutional Context}
+
+The data come from an original online survey of adults living in Finland, fielded through a Qualtrics panel between January 9 and February 12, 2025. The analysis file contains 1,515 completed interviews. Recruitment used quotas for age, gender, and region of residence. The sample is nevertheless a non-probability panel: quota matching does not give every member of the target population a known probability of selection. We therefore do not apply survey weights or describe the sample as nationally representative. The materials available for this analysis do not include the number of invitations issued, so a conventional response rate cannot be calculated. Item nonresponse is handled through complete-case analysis separately for each model; no observations are removed as outliers.\footnote{The study followed the ethical guidelines for survey research of the Finnish National Board on Research Integrity, including informed consent and respondent anonymity. See \url{https://tenk.fi/en/ethical-review/ethical-review-human-sciences}.}
+
+Finland offers a useful setting in which to examine attitudes toward expert decision-making. It combines comparatively high institutional trust with a multiparty system in which governments normally consist of several parties \parencite{Soderlund2019,Kekkonen2021}. At the time of fieldwork, Prime Minister Petteri Orpo's government comprised the National Coalition Party (KOK), the Finns Party (PS), the Swedish People's Party (RKP), and the Christian Democrats (KD). These parties had won 48, 46, 9, and 5 seats, respectively, in the 2023 parliamentary election.\footnote{For the coalition composition, see the Finnish Government, \url{https://valtioneuvosto.fi/en/frontpage}; for the official election statistics, see Statistics Finland, \url{https://stat.fi/en/statistics/evaa}.} Coalition membership is therefore not equivalent to proximity to a single governing party, which motivates our coalition-level measures below.
+
+The Finnish institutional context also counsels against treating the Bank of Finland as an arm of the Cabinet. The Bank is Finland's national central bank and a member of the Eurosystem. It operates under parliamentary guarantee and supervision, and monetary-policy decisions are made within the Eurosystem rather than by the Finnish government. The Bank's governor is appointed by the President of the Republic on a proposal from the Parliamentary Supervisory Council; other board members are appointed by that council.\footnote{See the Bank of Finland's descriptions of its board and institutional organization at \url{https://www.suomenpankki.fi/en/bank-of-finland/board-and-organisation/board/} and of Eurosystem decision-making at \url{https://www.suomenpankki.fi/en/bank-of-finland/our-strategy/ECB-and-the-eurosystem/decision-making/}.} Respondents may nevertheless evaluate the Bank and the government through a common political lens. For that reason, we examine their relative trust ratings below, while explicitly avoiding the stronger claim that this difference directly measures perceived policy alignment or institutional capture.
+
+The questionnaire also contains an important ordering feature. Respondents first reported their vote in the 2023 parliamentary election. Before answering the technocracy item, voters for coalition parties received a factual reminder identifying the election winners and the governing coalition. Respondents who named an opposition party received a different reminder noting which parties finished behind the two largest parties or lost seats and then identifying the governing coalition. Assignment to these reminders followed reported vote choice and was not randomized. We return to this feature when presenting the direct vote-based comparison: because reminder wording and vote status are perfectly linked for these respondents, that comparison cannot isolate an effect of being an electoral winner or loser.
+
+\subsection{Outcome and Coalition-Distance Measures}
+
+The outcome is agreement with the statement: \enquote{Our country would work better if political decisions were left to independent, non-elected experts instead of politicians.} Responses range from 1 (\emph{strongly disagree}) to 5 (\emph{totally agree}); \enquote{I don't know} is coded as missing. The item is available for 1,397 respondents, with a mean of 3.226 and a standard deviation of 1.177. It captures a general preference for replacing political decision-making with independent expertise. It does not refer specifically to the Bank of Finland, a policy domain, or a particular act of delegation. It may therefore combine several considerations, including perceived competence, dissatisfaction with party politics, a desire to depoliticize conflict, and policy proximity \parencite{Caramani:2017,BertsouPastorella2017,BertsouCaramani2022}.
+
+Our principal explanatory variable is based on the question: \enquote{On a scale of 0--10, how close are the following parliamentary parties to your own political opinions?} Let $C_{ip}\in[0,10]$ denote respondent $i$'s reported closeness to governing party $p$, and let $s_p$ denote that party's parliamentary seat count. For the set $G_i$ of coalition parties rated by respondent $i$, seat-weighted coalition closeness is
+\begin{equation}
+C_i^{W}
+=
+\frac{\sum_{p\in G_i}s_p C_{ip}}
+     {\sum_{p\in G_i}s_p}.
 \label{eq:govclose}
 \end{equation}
-
-We scale this quantity to $[0,1]$ and define the complementary distance index:
+The corresponding measure of coalition distance is
 \begin{equation}
-{\texttt{Government distance}}_i \equiv 1 - \frac{{\texttt{Government closeness}}_i}{10}
-\;\in\; [0,1].
+D_i^{W}=1-\frac{C_i^{W}}{10}.
 \label{eq:govdist}
 \end{equation}
-By construction, larger values of ${\texttt{Government distance}}_i$ indicate greater ideological distance from the governing coalition.
+The respondent-specific denominator in \autoref{eq:govclose} renormalizes the seat weights when one or more coalition-party ratings are missing. The measure is set to missing only when the respondent rated none of the four coalition parties. It is observed for 1,464 respondents and has a mean of 0.629 and a standard deviation of 0.263.
 
-To assess whether the results depend on this particular aggregation rule, we also construct two conceptually adjacent distance measures. First, an \emph{unweighted} coalition proximity gives each governing party equal weight, abstracting from parliamentary strength and reducing dependence on the cabinet's seat distribution. Define
-
-
+We use two alternatives. The unweighted measure gives each rated coalition party equal importance,
 \begin{equation}
-\texttt{Government closeness (UW)}_i \;\equiv\;
-\frac{\sum_{p\in G} C_{ip}\,\mathbbm{1}\!\bigl\{\text{$C_{ip}$ observed}\bigr\}}
-     {\sum_{q\in G} \mathbbm{1}\!\bigl\{\text{$C_{iq}$ observed}\bigr\}}
-\;\in\;[0,10]
-\label{eq:govclose_u}
-\end{equation},
-
-
-with \texttt{NA} if no governing party was rated. The corresponding distance measure is
-
-\begin{equation}
-\texttt{Government distance (UW)}_i \;\equiv\;
-1 - \frac{\texttt{Government closeness (UW)}_i}{10}
-\;\in\;[0,1].
-\label{eq:govdist_u}
+D_i^{U}
+=
+1-\frac{1}{10}
+\left(
+\frac{\sum_{p\in G_i} C_{ip}}{|G_i|}
+\right),
+\label{eq:govdist-u}
 \end{equation}
-
-Second, a \emph{closest-party} distance measure captures the heuristic that respondents may anchor their evaluation on the governing party they feel closest to, and it is especially robust to selective nonresponse:
+whereas the closest-party measure uses the strongest reported affinity within the coalition,
 \begin{equation}
-\texttt{Government distance (Closest)}_i \;\equiv\;
-1 - \frac{\max_{p\in G}\, C_{ip}}{10}
-\;\in\;[0,1],
-\label{eq:govdist_min}
+D_i^{C}
+=
+1-\frac{\max_{p\in G_i}C_{ip}}{10}.
+\label{eq:govdist-c}
 \end{equation}
-set to \texttt{NA} when all $C_{ip}$ for $p\in G$ are missing.
+The unweighted and closest-party measures have means of 0.658 and 0.439 and standard deviations of 0.234 and 0.303, respectively. These measures capture reported political affinity with the governing coalition. They do not directly locate respondents and the government on a common policy scale, and they are not measures of electoral winner or loser status. We consequently use the term \emph{coalition distance}, rather than treating the measures as literal ideal-point distances.
 
-Taken together, the seat-weighted (\autoref{eq:govdist}), unweighted (\autoref{eq:govdist_u}), and closest-party (\autoref{eq:govdist_min}) measures capture influence-weighted proximity to the governing bloc, equal-weight proximity across coalition parties, and a strongest-affinity anchor, respectively. We use all three in the empirical analysis. As shown below, they yield substantively similar patterns, which suggests that our findings do not hinge on a particular aggregation rule or treatment of item nonresponse.
+For a supplementary measurement check, we construct the same three indices from a parallel item asking how much respondents like each parliamentary party, also on a $0$--$10$ scale. These party-affect indices measure liking rather than proximity of political opinions. Agreement across the two questions therefore shows whether the pattern extends across related forms of coalition affinity; it does not establish an affective-polarization mechanism.
 
-\subsection{Estimation Strategy}
+The survey does directly record vote choice in the 2023 parliamentary election. As a complementary measure, respondents who named KOK, PS, RKP, or KD are classified as government-coalition voters, while respondents who named SDP, the Centre Party, the Green League, the Left Alliance, or Movement Now are classified as opposition voters. \enquote{Other party}, \enquote{I don't know}, and \enquote{I did not vote} do not identify winner or loser status reliably and are left undefined. This produces 552 coalition voters and 648 named opposition voters; 315 respondents remain unclassified. Because the response-contingent reminders described above appeared between vote choice and the outcome, this measure is used as a descriptive robustness check rather than as an unconfounded test of losers' consent.
 
-We estimate the association between support for technocratic delegation (\texttt{Technocracy}) and ideological distance from the governing coalition (\texttt{Government distance}) using a linear specification. Let $\texttt{Technocracy}_i$ denote respondent $i$'s response to the technocracy survey item,\footnote{We treat the $1$--$5$ outcome as approximately continuous; ordered models are reported as robustness checks in \autoref{tab:ologit-models} and yield substantively similar conclusions. The survey question asked (originally in Finnish): ``What do you think about the following statements? [...] Our country would work better if political decisions were left to independent, non-elected experts instead of politicians.'' The response options were ``Strongly disagree'' (n=\Sexpr{as.numeric(table(dat.t$techno5)[1])}), ``Somewhat disagree'' (n=\Sexpr{as.numeric(table(dat.t$techno5)[2])}), ``Neither agree nor disagree'' (n=\Sexpr{as.numeric(table(dat.t$techno5)[3])}), ``Somewhat agree'' (n=\Sexpr{as.numeric(table(dat.t$techno5)[4])}), and ``Totally agree'' (n=\Sexpr{as.numeric(table(dat.t$techno5)[5])}). NA=\Sexpr{as.numeric(table(is.na(dat.t$techno5))[2])}.} and ${\texttt{Government distance}}_i$ the normalized index in \autoref{eq:govdist}.
-For exposition, we use the seat-weighted index as the primary measure because it most closely tracks the theoretical object of interest: proximity to the governing bloc as a policy-setting coalition. It also reduces noise from idiosyncratic ratings of very small coalition partners with limited bargaining influence. We then re-estimate all models using the unweighted and closest-party variants; the results are substantively unchanged (\autoref{tab:ols-models}). The baseline model is,\footnote{Following \textcite[434]{Armingeon2014} and \textcite[102]{Chiru2022}, we control for \texttt{Democratic satisfaction} (0-10; NA=\Sexpr{ifelse(is.na(table(is.na(dat.t$Q8_1))[2]), 0,1)}) and \texttt{Trust in politicians} (0-10; NA=\Sexpr{as.numeric(table(is.na(dat.t$Q9_4))[2])}). Because \texttt{Government distance} is constructed from respondents’ party-closeness ratings to governing parties, it already captures partisan orientation and its intensity in a continuous, coalition-specific form. In this sense, the measure indirectly incorporates partisan effects, which are central to support for democratic norm erosion \parencite{Kingzette2021,Foa2025}.}
+The raw survey export stored the verbally anchored endpoints of the $0$--$10$ trust and party-closeness scales as text, while storing interior values as numerals. We explicitly map the anchored responses back to 0 and 10 before numeric conversion and code only \enquote{I don't know} or a genuinely absent response as missing. This preserves valid endpoint responses in all coalition-distance, trust, and control variables.
 
+\subsection{Institutional Evaluations}
+
+Respondents rated their trust in the \enquote{Government of Finland (Council of State)} and the \enquote{Bank of Finland} on identical $0$--$10$ scales. Government trust is observed for 1,508 respondents and has a mean of 4.714 ($SD=2.977$); Bank of Finland trust is observed for 1,491 respondents and has a mean of 7.093 ($SD=2.417$). We define the scaled relative-trust gap as
+\begin{equation}
+R_i=\frac{T_i^{G}-T_i^{B}}{20},
+\label{eq:relative-trust}
+\end{equation}
+where $T_i^{G}$ is trust in the government and $T_i^{B}$ is trust in the Bank. The scale ranges from $-0.5$ to $0.5$, and zero indicates equal trust. Positive values indicate greater trust in the government, while negative values indicate greater trust in the Bank. Among the 1,487 respondents with both ratings, the unscaled difference has a mean of $-2.348$, a standard deviation of 2.695, and a range from $-10$ to 9. The scaled measure has a mean of $-0.117$, a standard deviation of 0.135, and a range from $-0.50$ to 0.45.
+
+This difference can reflect incumbent approval, economic preferences, or evaluations of institutional performance. We describe $R_i$ as \emph{relative institutional trust} and examine it as an exploratory moderator. To distinguish relative trust from overall confidence in the institutions, the interaction models also include the mean-centered sum
+\begin{equation}
+A_i=(T_i^{G}+T_i^{B})-\overline{(T^{G}+T^{B})},
+\label{eq:overall-trust}
+\end{equation}
+where zero denotes the sample mean of the two-item sum.
+
+\begin{table}[!htbp]
+\centering
+\caption{Descriptive Statistics for Continuous Analysis Variables}
+\label{tab:descriptives}
+\resizebox{\textwidth}{!}{\input{build/table_descriptives_continuous.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Coalition distance is based on reported closeness to the four governing parties. Relative trust equals Cabinet trust minus Bank of Finland trust, divided by 20. Valid anchored endpoints are retained; \enquote{I don't know} responses are missing.
+\end{table}
+
+\subsection{Estimation}
+
+We first estimate the association between technocracy support and each coalition-distance measure using ordinary least squares:
 \begin{equation}
 \begin{aligned}
-\texttt{Technocracy}_i \;=\;& \beta_0 \\[2pt]
-&\;+\; \beta_1\,\texttt{Government distance}_i \\[2pt]
-&\;+\; \beta_2\,\texttt{Democratic satisfaction}_i \\[2pt]
-&\;+\; \beta_3\,\texttt{Trust in politicians}_i \\[2pt]
-&\;+\; \boldsymbol{\gamma}'\,\mathbf{X}_i \\[2pt]
-&\;+\; \delta_{\text{region}(i)} \\[2pt]
-&\;+\; \varepsilon_i \, ,
+Y_i
+={}&
+\beta_0+\beta_1 D_i
++\beta_2\texttt{Democratic satisfaction}_i
++\beta_3\texttt{Trust in politicians}_i \\
+&+\boldsymbol{\gamma}'\mathbf{Z}_i
++\delta_{\mathrm{region}(i)}
++\varepsilon_i ,
 \end{aligned}
-\label{eq:model}
+\label{eq:baseline}
 \end{equation}
-where $\mathbf{X}_i$ includes education, age, and gender, and $\delta_{\text{region}(i)}$ are region fixed effects. Under the formal model's general expectation, the coefficient of interest, $\beta_1$, should be negative.
+where $Y_i$ is the five-category technocracy item, $\mathbf{Z}_i$ contains indicator sets for respondents' reported education category, age category, and gender, and $\delta_{\mathrm{region}(i)}$ denotes region fixed effects. We report heteroskedasticity-consistent HC1 standard errors. OLS makes coefficients directly interpretable on the observed 1--5 scale; ordered-logit models assess whether the conclusions depend on treating the outcome as approximately continuous.
 
-\subsection{Results}
+Because covariate adjustment turns out to be consequential, we report four nested specifications for the seat-weighted measure: a bivariate model; a model with demographic covariates and region fixed effects; a model with democratic satisfaction and trust in politicians; and the complete specification in \autoref{eq:baseline}. This sequence makes clear whether the observed relationship is present descriptively or emerges only after conditioning on political attitudes. Under H1, and subject to the formal model's location condition, $\beta_1$ should be negative. The regression is a reduced-form comparison rather than a structural estimate: the survey does not observe the status-quo policy, respondents' perceived expert position, or the model's individual benefit and accountability-cost terms.
 
-\autoref{fig:pred} plots marginal-standardized (average) predictions of support for technocratic delegation across the full range of distance from the current Finnish Government.\footnote{The solid line is the point estimate and the band is the 95\% confidence interval.} The estimated effects are modest but substantively meaningful in a hard case such as Finland. Across all three panels---seat-weighted, unweighted, and closest-party---the relationship is monotonically negative: moving from full proximity to maximal distance from the Government lowers the predicted score from roughly 3.5 to about 2.8 on the 1--5 scale. The near-identical slope in the unweighted panel indicates that the pattern does not depend on coalition seat shares or renormalization, and the closest-party panel reproduces the same decline.
+For the exploratory moderation analysis, we estimate
+\begin{equation}
+\begin{aligned}
+Y_i
+={}&
+\beta_0+\beta_1D_i+\beta_2R_i
++\beta_3(D_i\times R_i)+\beta_4A_i \\
+&+\beta_5\texttt{Democratic satisfaction}_i
++\beta_6\texttt{Trust in politicians}_i
++\boldsymbol{\gamma}'\mathbf{Z}_i
++\delta_{\mathrm{region}(i)}
++\varepsilon_i .
+\end{aligned}
+\label{eq:interaction}
+\end{equation}
+This model describes whether the coalition-distance association differs with relative institutional trust. Its interaction is not a direct estimate of the alignment cross-partial in H2. We also enter Cabinet and Bank trust separately, allow each to interact with distance, and examine quadratic terms. These alternatives test whether the difference-score restriction or linear functional form masks an institution-specific association.
 
-<<pred, fig.width=11, fig.height=4, out.width='\\textwidth', fig.cap='Average predicted: technocracy vs.\\ government distance (95\\% CIs).', echo=FALSE, message=FALSE, warning=FALSE>>=
+Finally, we replace continuous coalition distance with the direct opposition-voter indicator. We estimate both its adjusted association with technocracy support and its interaction with relative institutional trust. These models more closely match the language of electoral winners and losers but inherit the questionnaire-order limitation described above.
+
+The supplementary specification audit crosses two affinity questions, three aggregation rules, and four covariate sets, yielding 24 distance estimates. Within each question, all twelve models use the same complete-case sample. This distinguishes changes due to adjustment from changes in sample composition. The audit is exploratory, and we report every specification alongside raw and Holm-adjusted $p$-values. The original seat-weighted specification remains the primary comparison; the audit does not select a preferred model by its significance. Additional institutional-trust, vote, functional-form, and alternative-decision-maker models are documented in the appendix and the executable analysis record.
+
+
+\section{Results}
+
+\subsection{Descriptive Patterns}
+
+Support for technocratic delegation averages 3.226 on the 1--5 scale. Its bivariate linear correlations with coalition distance are close to zero: $-0.004$ for seat-weighted distance, $-0.007$ for unweighted distance, and $0.034$ for closest-party distance. The corresponding raw group comparison is also small. Among respondents with a defined vote group and a nonmissing outcome, government-coalition voters average 3.224 ($n=519$), compared with 3.183 among opposition voters ($n=606$).
+
+The vote groups nevertheless differ in politically expected ways. Named opposition voters have a mean seat-weighted coalition distance of 0.732, compared with 0.472 among government-coalition voters. They also report lower trust in the government (4.531 versus 5.515), while trust in the Bank of Finland is almost identical (7.315 versus 7.278). Their mean unscaled government-minus-Bank trust gap is consequently more negative ($-2.753$ versus $-1.748$). These differences establish that the affinity and vote measures distinguish political positions, but they do not by themselves establish a difference in support for technocratic delegation. Appendix Tables~\ref{tab:correlations} and~\ref{tab:vote-descriptives} report the full correlation matrix and group descriptives.
+
+\subsection{Coalition Distance}
+
+The adjusted estimates provide qualified support for H1. In the complete specification, seat-weighted coalition distance is negatively associated with support for technocratic delegation ($\hat\beta=-0.357$, HC1 $SE=0.146$, $p=0.015$, $n=1{,}352$). Moving from the minimum to the maximum of the index is thus associated with approximately 0.36 points less support on the five-point outcome scale, conditional on the included covariates. The unweighted measure produces a somewhat larger estimate ($\hat\beta=-0.495$, HC1 $SE=0.165$, $p=0.003$). The closest-party measure does not ($\hat\beta=-0.128$, HC1 $SE=0.125$, $p=0.306$).
+
+The nested specifications clarify the estimand. For seat-weighted distance, the bivariate coefficient is $-0.016$ ($p=0.898$, $n=1{,}367$), and the model with demographic covariates and region fixed effects remains close to zero ($\hat\beta=-0.036$, $p=0.795$, $n=1{,}354$). The coefficient becomes negative when democratic satisfaction and trust in politicians are included ($\hat\beta=-0.371$, $p=0.007$, $n=1{,}365$) and remains negative in the complete specification. Thus, the adjusted result compares respondents with similar observed evaluations of representative politics; it does not describe an unconditional gradient in the sample.
+
+\begin{table}[!htbp]
+\centering
+\caption{Nested OLS Specifications for Seat-Weighted Coalition Distance}
+\label{tab:nested-models}
+\resizebox{\textwidth}{!}{\input{build/table_nested_models_tabular.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. The columns add demographic covariates and region fixed effects, political-attitude controls, and both sets of controls, respectively.
+\end{table}
+
+\autoref{fig:pred} displays covariate-adjusted predictions from all three complete specifications. The coalition-wide measures slope downward, whereas the closest-party panel is flatter and less precise. The vertical window is $2$--$4$ on the $1$--$5$ outcome scale and contains all fitted values and confidence intervals. Marks along the horizontal axis show the predictor distribution, including the sparse support near zero distance.
+
+<<pred, fig.width=11, fig.height=4.4, out.width='\\textwidth', fig.cap='Adjusted support for delegating decisions to independent experts by coalition distance. Lines are average marginal predictions; ribbons are HC1 95\\% confidence intervals. Models adjust for democratic satisfaction, trust in politicians, education, age, gender, and region. The outcome ranges from 1 to 5; the displayed vertical range is 2--4 and contains every interval. Bottom marks show observed distances. Unadjusted linear associations are approximately zero.', echo=FALSE, message=FALSE, warning=FALSE>>=
 
 print(pred_plot_3panel)
 
 @
 
-In light of our voter-choice framework, these estimates are consistent with a spatial mechanism in which expected policy under delegation depends on perceived government--expert alignment. When experts are perceived as tracking the incumbent coalition, delegation implies a policy closer to the government's position, so respondents farther from the government in ideological space are less likely to prefer delegation to the status quo. Substantively, the negative slope indicates that support for technocratic delegation is concentrated among citizens who are closer to the governing bloc, consistent with our claim that technocratic delegation is evaluated as ideologically valenced rather than uniformly attractive across the electorate.
+Ordered-logit estimates yield the same cross-measure pattern. The distance coefficient is negative for the seat-weighted measure ($\hat\beta=-0.515$, $p=0.018$) and the unweighted measure ($\hat\beta=-0.725$, $p=0.004$), but not for the closest-party measure ($\hat\beta=-0.180$, $p=0.336$). These models show that the adjusted seat-weighted and unweighted results are not artifacts of treating the response categories as equally spaced. They do not resolve the sensitivity to covariate adjustment or distance operationalization (Appendix Tables~\ref{tab:ols-models} and~\ref{tab:ologit-models}).
 
-Although the survey does not directly ask whether respondents perceive experts as ideologically biased, the gradient in \autoref{fig:pred} is unlikely to be a simple artifact of measurement or aggregation. The pattern suggests that at least a nontrivial share of respondents inferred some alignment between expert bodies and the right-leaning cabinet, which reduced willingness to delegate among those farthest from the government in ideological space. The near-parallel slopes across the seat-weighted, unweighted, and closest-party panels, together with ordered-logit estimates that treat the outcome as ordinal (\autoref{tab:ologit-models}), further suggest that the core association is not driven by a specific proximity measure or outcome scaling choice.
+Average predicted probabilities give the magnitude a more familiar interpretation. Moving from the twenty-fifth to the seventy-fifth percentile of seat-weighted distance is associated with a decline in the probability of agreeing or totally agreeing from $48.4\%$ to $42.9\%$: a difference of $-5.4$ percentage points (95\% CI: $-9.9$ to $-1.0$). The corresponding equally weighted difference is $-6.4$ points (95\% CI: $-10.7$ to $-2.2$), whereas the closest-party difference is $-1.7$ points (95\% CI: $-5.2$ to $1.8$). These are covariate-standardized comparisons within the observed distance distribution, not effects of changing a respondent's position. Appendix Table~\ref{tab:audit-contrasts} reports the probability and scale contrasts.
 
+The adjustment pattern has a substantive interpretation, although it does not establish mediation. Coalition distance is negatively correlated with democratic satisfaction ($r=-0.318$) and trust in politicians ($r=-0.429$). These evaluations are themselves negatively correlated with support for expert delegation ($r=-0.155$ and $-0.146$). Greater distance therefore accompanies attitudes that are associated with \emph{more} support for experts, while the conditional distance coefficient points in the opposite direction. These opposing associations are consistent with suppression and help explain the flat descriptive relationship. Because all variables are measured in the same survey, the analysis cannot establish their temporal or causal ordering.
 
-%At the same time, the results do not imply that Finnish voters uniformly view experts as politicized. A more plausible interpretation is heterogeneous inference within a high-trust environment: many respondents appear broadly trusting of expert institutions, while others---disproportionately those farther from the governing coalition---are more sensitive to who is empowered and who appoints them.
+The supplementary audit assesses this pattern beyond one question and one estimation sample. The adjusted seat-weighted party-liking coefficient is $-0.390$ (HC1 $SE=0.142$, $p=0.006$), and the equally weighted coefficient is $-0.602$ ($SE=0.163$, $p<0.001$). The closest-party liking coefficient is smaller and less conclusive ($\hat\beta=-0.222$, $p=0.082$). The audit reports all 24 measurement, aggregation, and adjustment combinations, including their common-sample estimates and multiplicity adjustments (Appendix Table~\ref{tab:audit-distance}). This supports a modest claim about adjusted coalition-wide affinity rather than a universal distance effect.
 
+Coalition affinity need not be specific to incumbents. Supplementary models separating mean affinity with the governing and opposition blocs from their difference yield positive adjusted associations for the mean but inconclusive bloc contrasts for both questions. Thus, the data do not establish that governing-party affinity matters more than opposition-party affinity, leaving a broader relationship between party affinity and delegation support as a plausible explanation (Appendix \ref{sec:bloc-affinity}).
 
-This aggregate pattern likely masks meaningful heterogeneity in how citizens evaluate expert governance. Recent work using conjoint experiments and latent class analysis identifies distinct citizen profiles with respect to alternative forms of representation: some respondents favor technocratic approaches while rejecting populist politicians, others combine populist and technocratic sentiments, and others prioritize party-democratic representation \parencite{Bertsou:2024}. In a multiparty context such as Finland, where coalition politics and consensus norms remain central, ideological camps may hold different conceptions of legitimate governance even when all claim to support democracy. Research on democratic conceptions suggests precisely this possibility: citizens can endorse democracy while attaching that label to quite different institutional arrangements \parencite{Bryan:2023}. Some respondents may emphasize efficiency and policy performance, making them more receptive to technocratic delegation; others may prioritize representation and accountability, making them more skeptical of unelected authority. Our interactive results below help clarify this heterogeneity: the distance penalty attenuates when experts are perceived as more independent, which suggests that electoral losers are not uniformly hostile to expertise but are specifically reluctant to delegate to experts they expect to advance the government's agenda. This pattern is consistent with broader work on conditional institutional support, in which commitment to democratic rules and independent institutions depends in part on whether those institutions are perceived as constraining or advantaging political opponents \parencite{Gessler:2025, van-der-Brug:2021}.
+Functional-form checks qualify the interpretation of a linear slope. The equally weighted political-opinion index shows positive curvature in both bivariate and adjusted quadratic models, including after correction within twelve exploratory curvature tests. Its adjusted curve declines through much of the observed range before a modest rebound at high distance. Curvature is less consistent across the other aggregation rules and the liking question. The linear coefficients therefore summarize average gradients and should not be read as evidence of a monotonic relationship at every distance (Appendix Table~\ref{tab:audit-curvature} and Figure~\ref{fig:curvature}).
 
-\paragraph{Perceived Government-Expert Alignment}
+\subsection{Electoral Position and Supplementary Institutional Checks}
 
-Because we do not directly observe whether respondents believe expert bodies are aligned with the government, we proxy perceived alignment using a relative trust differential between the Cabinet and a flagship expert institution, the Bank of Finland.\footnote{The survey question asked (originally in Finnish): ``How much do you trust or distrust the following? Please rate each on a scale of 0 to 10, where 1 is `I don't at all' and 10 is `I trust completely' [Bank of Finland].'' The distribution is: 0 = \Sexpr{as.numeric(table(dat.t$Q9_7)[1])}, 1 = \Sexpr{as.numeric(table(dat.t$Q9_7)[2])}, 2 = \Sexpr{as.numeric(table(dat.t$Q9_7)[3])}, 3 = \Sexpr{as.numeric(table(dat.t$Q9_7)[4])}, 4 = \Sexpr{as.numeric(table(dat.t$Q9_7)[5])}, 5 = \Sexpr{as.numeric(table(dat.t$Q9_7)[6])}, 6 = \Sexpr{as.numeric(table(dat.t$Q9_7)[7])}, 7 = \Sexpr{as.numeric(table(dat.t$Q9_7)[8])}, 8 = \Sexpr{as.numeric(table(dat.t$Q9_7)[9])}, 9 = \Sexpr{as.numeric(table(dat.t$Q9_7)[10])}, 10 = \Sexpr{as.numeric(table(dat.t$Q9_7)[11])}.}
+The direct vote measure produces no evidence that named opposition voters are less supportive of technocratic delegation than government-coalition voters. In the adjusted model, the opposition-voter coefficient is $-0.024$ (HC1 $SE=0.074$, $p=0.743$, $n=1{,}111$). Its interaction with relative institutional trust is also statistically indistinguishable from zero ($\hat\beta=0.528$, HC1 $SE=0.597$, $p=0.376$, $n=1{,}100$).
 
-The logic is comparative. Respondents who trust the Cabinet more than the Bank of Finland are more likely to infer that expert agencies will follow the government's lead; respondents who trust the Bank of Finland more are more likely to infer institutional independence. This proxy rests on a behavioral assumption: citizens understand that governments appoint senior officials, influence mandates, and shape institutional environments, and they use relative trust to infer likely control. On this view, higher trust in the Cabinet implies greater expected alignment of expert bodies with the government's program, whereas higher trust in the Bank of Finland implies greater expected insulation. The measure is therefore not a direct observation of perceived capture, but an indirect indicator of how respondents locate expert authority relative to elected government.
+This comparison is substantively important because it directly operationalizes electoral position, unlike the party-closeness indices. It also sharpens the limits of the evidence: the adjusted coalition-distance association cannot be generalized into a claim about electoral losers as such. At the same time, the deterministic reminders prevent the vote comparison from serving as a clean causal test. Government and opposition voters received differently framed election information immediately before the outcome, and the survey contains no untreated respondents within those vote groups against whom to estimate the reminder's influence. Appendix Table~\ref{tab:vote-models} reports both vote-based models.
 
-Formally, let $T_i^G$ denote trust in the current government ($0$--$10$) and $T_i^E$ trust in the Bank of Finland. Define the signed gap
-\[
-\texttt{Align}_i \equiv T_i^G - T_i^E.
-\]
-For exposition we map this to the unit interval and, for estimation, center it at the indifference point:
-\[
-\texttt{Align}^{01}_i \in [0,1], \qquad
-\texttt{Align}^{01}_{i,c} \equiv \texttt{Align}^{01}_i - 0.5 \in [-0.5,0.5].
-\]
+Adding Cabinet and Bank trust separately leaves the adjusted seat-weighted distance association intact ($\hat\beta=-0.398$, HC1 $SE=0.154$, $p=0.010$, $n=1{,}333$). The data nevertheless do not establish Bank-related moderation. The Cabinet--Bank trust-gap interaction is $0.228$ ($SE=0.956$, $p=0.811$); allowing separate distance interactions with Cabinet and Bank trust also yields an inconclusive joint test ($\chi^2(2)=0.268$, $p=0.875$). Quadratic alternatives do not improve this conclusion. Appendix Tables~\ref{tab:interact-models} and~\ref{tab:audit-trust}, together with Figure~\ref{fig:pred.4}, document the checks. They assess institutional evaluations while leaving the policy-alignment implication in H2 for direct measurement.
 
-<<pred.4, fig.width=6, fig.height=4, out.width='0.65\\textwidth', fig.cap='Interactive OLS hypothesis: Technocracy $\\times$ Government distance moderated by Gov-Expert trust gap', fig.pos='H', echo=FALSE, message=FALSE, warning=FALSE>>=
-
-print(pint)
-
-@
-
-By construction, $\texttt{Align}^{01}_{i,c}=0$ indicates approximate indifference ($T_i^G \approx T_i^E$); positive values indicate a government-over-experts premium ($T_i^G>T_i^E$), and negative values indicate an experts-over-government premium ($T_i^E>T_i^G$). Using the gap rather than the levels $T_i^G$ and $T_i^E$ reduces sensitivity to response-style differences (e.g., $(8,7)$ and $(2,1)$ encode the same comparative orientation) and centers the analysis on perceived alignment rather than absolute institutional trust.
-
-We estimate
-\begin{equation}
-\begin{aligned}
-\texttt{Technocracy}_i \;=\;& \beta_0 \\[2pt]
-&\;+\; \beta_1\,\texttt{Government distance}_i \\[2pt]
-&\;+\; \beta_2\,\texttt{Align}^{01}_{i,c} \\[2pt]
-&\;+\; \beta_3\,\bigl(\texttt{Government distance}_i \times \texttt{Align}^{01}_{i,c}\bigr) \\[2pt]
-&\;+\; \boldsymbol{\gamma}'\,\mathbf{X}_i \\[2pt]
-&\;+\; \delta_{\text{region}(i)} \\[2pt]
-&\;+\; \varepsilon_i \, ,
-\end{aligned}
-\label{eq:model-interaction}
-\end{equation}
-
-and plot marginal predictions at $\texttt{Align}^{01}_{i,c} \in \{-0.25,\,0,\,+0.25\}$, labeled in the legend as ``Experts trusted'' (negative gap), ``Indifferent'' ($0$), and ``Government trusted'' (positive gap).\footnote{Following \textcite[73]{Brambor2006}, we interpret the interaction through marginal effects rather than coefficient signs in the regression table (\autoref{tab:interact-models}).}
-
-\autoref{fig:pred.4} supports the mechanism implied by the theory. Among respondents who trust the Government more than the Bank of Finland, the predicted relationship between \texttt{Government distance} and support for technocratic delegation is clearly negative: the farther respondents are from the Government, the less they support delegation to experts. Among respondents who are roughly indifferent, the slope is much flatter. Among respondents who trust the Bank of Finland more than the Government, the slope becomes slightly positive. Substantively, ideological distance depresses support for technocratic delegation primarily when respondents expect experts to follow the Government's lead; when experts are perceived as more independent, that distance penalty attenuates and may even reverse slightly. This is the core result of the paper. It suggests that losers' consent to technocratic delegation is conditional on perceived alignment and that ideological distance operates through inferred institutional positioning rather than as a uniform aversion to expertise.
 
 \section{Discussion and Limitations}
 
-This study argues that citizens evaluate technocratic delegation through an ideologically valenced lens. We formalize delegation as a spatial comparison between expected policy under elected--politician control and expected policy under expert rule, where the latter depends on perceived government--expert alignment. The model yields two central implications: support for technocratic delegation should decline with ideological distance from government when experts are perceived as aligned with incumbents, and this distance penalty should attenuate when experts are perceived as more neutral. Using a novel survey of Finnish adults, we find evidence consistent with both implications. Across multiple operationalizations of government distance and across linear and ordered-logit models, support for technocratic delegation declines monotonically as respondents move farther from the governing coalition. This negative association is then conditioned by perceived alignment: it is strongest among respondents who trust the Government more than the Bank of Finland and weakens substantially among respondents who trust the Bank of Finland more.
+Support for expert decision-making can be examined as a preference situated within party competition. In this Finnish survey, respondents farther from the governing coalition express less support for replacing politicians with experts when compared at similar levels of democratic satisfaction and political trust. The coalition-wide result appears in linear and ordered-response models and in two related affinity questions. Its estimated magnitude is modest: an interquartile increase in distance corresponds to roughly five to six percentage points less predicted agreement. This conditional pattern is the paper's central empirical contribution.
 
-Finland is a particularly demanding setting for this argument. High institutional trust, relatively low levels of polarization by comparative standards, and strong traditions of consensus-building should all make expert authority comparatively legitimate \parencite{Bengtsson2009,Rapeli2016,Saarinen2020,Kekkonen2021,Saikkonen2022}. The fact that we still observe ideologically conditional support for delegation suggests that the mechanism is not confined to low-trust or highly conflictual systems. At the same time, this does not imply that Finnish citizens broadly perceive experts as politicized. The evidence instead suggests heterogeneity within a high-trust polity: many respondents appear willing to support technocratic delegation, but support becomes conditional among those who infer that expert institutions align with the governing coalition. In that sense, the Finnish case is informative precisely because it sharpens the contrast between baseline trust in expertise and conditional withdrawal of support when alignment is inferred.
+The contribution extends a representation question rather than establishing that expertise has political content. Coalition sympathy already relates to evaluations of democratic representation \parencite{Erhardt2023}, while party-specific minister evaluations and heterogeneous partisan demand for technocracy already challenge a uniform anti-party explanation \parencite{Marlier2025,Engler2026}. The present outcome concerns replacing the decision maker rather than evaluating democratic satisfaction or an individual minister. Its conditional association with coalition affinity places that authority-transfer preference alongside, but does not equate it with, evaluations of being represented.
 
-The results also speak to a broader debate about whether opposition to institutional delegation reflects principled commitments or partisan strategy. One interpretation is consistent with our spatial model: respondents far from the Government oppose delegation because they expect delegated policy to track the incumbent coalition. A second interpretation emphasizes what recent scholarship labels \enquote{democratic hypocrisy}, namely the instrumental endorsement of democratic norms and institutional constraints when they disadvantage the out-party and their devaluation when they empower political opponents \parencite{McCoy:2020}. These mechanisms are not mutually exclusive. Indeed, the two may reinforce one another. If respondents infer that experts are aligned with incumbents, an expected policy loss and an institutional advantage for opponents might point in the same direction. This possibility is especially plausible in multiparty contexts such as Finland, where affective polarization can organize voters into \enquote{affective blocs} that generate layered patterns of affinity and hostility across several parties rather than a simple binary divide \parencite{Kekkonen2021}. The interaction results suggest that perceived alignment is a key mediator, but future work should incorporate direct measures of partisan animus and out-group threat to better distinguish policy-based objections from identity-based motivated reasoning \parencite{Simonovits:2022}.
+The distinction between coalition affinity and electoral status remains consequential. A respondent may have voted for a junior coalition partner while disliking the rest of the cabinet, and the closest-party measure records a strongest connection rather than affinity with the bloc as a whole. Yet the weaker closest-party result and the absence of a vote-group difference also limit generalization. More importantly, governing--opposition affinity contrasts are inconclusive even where mean affinity has a positive adjusted association. The evidence therefore does not show that the governing coalition has a unique role relative to broader party affinity. This alternative limits the policy interpretation and the novelty claim, not merely the robustness of one coefficient.
 
-Our findings also have implications for institutional design. If support for technocratic delegation depends on whether citizens perceive experts as aligned with incumbents, then formal independence is necessary but not sufficient. What matters politically is not only \emph{de jure} insulation but also the credibility of that insulation in the eyes of citizens. Comparative work on the appointment of judges, central bankers, prosecutors, and regulatory officials suggests that institutional features such as supermajority appointment rules, fixed non-renewable terms, transparent selection criteria, and involvement of multiple nomination bodies can strengthen both formal independence and public confidence \parencite{Miliuviene:2024}. In polarized contexts, the public-facing features of appointment design may be especially important. When appointments appear opaque, incumbent-dominated, or politically timed, electoral losers have reasons to infer alignment and to oppose delegation. By contrast, transparent and visibly cross-partisan procedures can reduce such inferences and improve the legitimacy of unelected institutions. This point connects to broader work on deliberation and institutional legitimacy: the communicative and procedural visibility of independence may matter nearly as much as legal protections on paper \parencite{Ganuza:2020}. %Finland's comparatively strong baseline trust in expert institutions may itself reflect this combination of formal design and visible consensus-oriented governance.
+The formal model offers an expected-policy interpretation, not an identified mechanism. The survey observes neither policy under elected control nor perceived expert locations, and the Bank checks do not fill that gap. Institutional trust is not policy similarity, while a central bank need not be the expert body respondents imagine. We retain perceived alignment as a theoretical implication for direct testing rather than an empirical conclusion.
 
-Several limitations remain. First, our key moderator---the trust differential between the Government and the Bank of Finland---is a proxy for perceived alignment, not a direct measure of whether respondents believe experts are government-aligned. The fact that the interaction behaves as the theory predicts provides suggestive construct validity, but the proxy may also absorb incumbency approval, generalized regime affect, or broader institutional sentiment. Second, the design is observational and cross-sectional. Ideological distance and the trust differential may both be shaped by latent predispositions, including anti-elitism, diffuse political trust, or stable partisan identities. The associations we document are therefore consistent with the theory but do not establish causal effects.
+Adjustment dependence also matters substantively. Dissatisfaction and distrust are associated with greater support for experts, while governing-party proximity has a positive conditional association. These patterns can offset each other descriptively without constituting separate causal pathways: trust, satisfaction, and affinity may shape one another or reflect common unobserved dispositions. The specification audit locates the conditional association and reports multiplicity adjustments. It supports a delimited finding, not a claim that distance predicts support under every plausible specification.
 
-More generally, the empirical analysis tests the formal model at the level of its broad implications rather than each of its formal objects or comparative statics. Although the evidence is consistent with the model's central prediction that perceived government--expert alignment conditions the effect of ideological distance on support for technocratic delegation, future research should collect direct measures of the status quo policy baseline, perceived expert location, and institutional alignment, and use experimental designs to test the model's finer-grained comparative statics more directly.
+The single outcome item also cannot distinguish confidence in expertise from a desire to bypass partisan conflict or dissatisfaction expressed through an institutional alternative. Its wording supplies a particular contrast, experts instead of politicians, but not an expert body, policy domain, or accountability arrangement. An exploratory comparison with the parallel business-leader item cautions against pooling all unelected alternatives: coalition distance has a substantially stronger negative association with delegation to business leaders than with delegation to experts (Appendix \ref{sec:additional-audit}). This item-specific evidence complements the main analysis without changing its outcome or supplying a test of the spatial mechanism.
 
-Third, our distance measure relies on self-reported party-closeness ratings and seat-share weights as a proxy for influence within the governing coalition. Although the results replicate with unweighted and closest-party variants, measurement error in party closeness or imperfect correspondence between seat shares and perceived agenda power could still affect estimates. Fourth, the technocracy outcome is a single ordered item. While ordered-logit robustness checks yield substantively similar conclusions, single-item measures remain vulnerable to wording effects and respondent-specific scale use. Fifth, although Finland is a valuable hard case, external validity remains an open question. The same mechanism may be stronger in settings with lower institutional trust or more visible politicization of expert bodies, but it may also interact with country-specific institutional histories and patterns of party competition. Finally, our analyses concern attitudes rather than behavior. We do not directly observe whether conditional support for technocratic delegation translates into electoral choices, support for institutional reform, or tolerance for weakening expert agencies.
+The research design imposes further limitations. First, the cross-sectional, observational data do not identify causal effects of coalition distance, electoral defeat, or relative trust. Second, party closeness is self-reported affinity rather than a common-space estimate of ideological distance, while seat shares are an analytic weighting rule rather than observed perceptions of coalition influence. Third, the response-contingent electoral reminders immediately precede the outcome. Because they were not randomized within vote groups, the vote comparison cannot separate pre-existing electoral status from possible framing or priming.
 
-These limitations also define the next steps. Future surveys should include direct measures of perceived expert alignment, appointment credibility, and perceived institutional capture. Experimental designs could randomize appointment procedures (e.g., partisan appointment vs.\ supermajority appointment), transparency, and ideological cues to identify how citizens infer alignment and when those inferences affect support for delegation. Panel designs around cabinet reshuffles, high-salience appointments, or conflicts between governments and independent agencies would further improve causal leverage. Comparative work is also needed. A cross-national design could test whether the negative effect of government distance on support for technocratic delegation intensifies where expert politicization is more salient and accountability concerns are more acute. Within-country analyses could examine whether the mechanism varies across parties, regions, or levels of political sophistication. Finally, linking these attitudes to behavior---support for institutional reform, willingness to delegate in specific policy domains, or tolerance for constraining expert agencies---would clarify the political consequences of ideologically valenced technocratic delegation.
+Fourth, the non-probability panel, absence of a response-rate denominator, and lack of post-stratification weights limit population inference. Age, gender, and regional quotas improve balance on those dimensions but do not correct selection on unobserved political characteristics. Fifth, Finland is one high-trust multiparty case. The results cannot establish whether the same patterns would appear under lower trust, clearer government control over expert agencies, or different party competition. Finally, the analysis evaluates reduced-form implications, not structural parameters, and does not observe accountability costs or perceived performance benefits.
 
-Taken together, the evidence suggests a broader point about democratic stability. Institutions designed to insulate policymaking from partisan conflict can support democratic governance only when they are perceived as credibly independent. When electoral losers infer that expert institutions are aligned with incumbents, support for delegation declines, even in a high-trust democracy. The challenge is therefore not only to design independent institutions, but also to sustain the cross-partisan legitimacy that makes delegation politically acceptable.
+Future surveys should locate expected policy under elected control, the government, and named experts on a common scale, distinguish competence and accountability motives, and measure expected government influence. Experiments could independently vary expert policy, appointment, formal independence, and partisan endorsement to test the alignment implication without relying on relative trust as a proxy.
+
+The findings connect a concrete authority-transfer preference to graded coalition affinity, conditional on evaluations of representative politics. The flat descriptive relationship and the inconclusive bloc contrasts delimit that connection. For research on public opinion in multiparty systems, the next step is to distinguish broader party affinity from representation by the incumbent coalition while measuring the policy citizens expect elected and expert decision makers to produce.
 
 
 \FloatBarrier
@@ -597,55 +590,10 @@ Taken together, the evidence suggests a broader point about democratic stability
 
 \clearpage
 \newpage
-\pagenumbering{roman}
-\setcounter{page}{1}
 \printbibliography
 \clearpage
 \newpage
 
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% WORD COUNT
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\clearpage
-<<wordcount, echo=FALSE, cache=FALSE, warning = FALSE>>=
-library(knitr)
-
-comma <- function (x, ...) {
-  format(x, ..., big.mark = ",", scientific = FALSE, trim = TRUE)
-}
-
-# To dynamically extract name of the current file, use code below
-nameoffile <- current_input() # get name of file
-nof2 <-  strsplit(nameoffile,"\\.")[[1]][1] # extract name, drop extension
-noftex <- paste(nof2, ".tex", sep="") # add .tex extension
-systemcall <- paste("system('texcount -inc -incbib -total -sum ", noftex, "', intern=TRUE)", sep="") # paste together texcount system command
-texcount.out <- eval(parse(text=systemcall)) # run texcount on current last compiled .tex file
-
-sum.row <- grep("Sum count", texcount.out, value=TRUE) # extract row
-pattern <- "(\\d)+" # regex pattern for digits
-
-count <- regmatches(sum.row, regexpr(pattern, sum.row) )
-# extract digits
-
-count <- comma(as.numeric(count)) # add comma
-@
-
-
-\begin{center}
-\vspace*{\stretch{1}}
-\dotfill
-\dotfill {\huge {\bf Word count}: \Sexpr{count}} \dotfill
-\dotfill
-\vspace*{\stretch{1}}
-\end{center}
-
-\clearpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% WORD COUNT
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 % Online Appendix
@@ -665,64 +613,171 @@ count <- comma(as.numeric(count)) # add comma
 
 
 \section{Appendix}
-\pagenumbering{roman}
-\setcounter{page}{1}
 
+\subsection{Descriptive Material}
 
-\subsection{Regression Table}
-
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
-\caption{OLS Estimates: Technocracy vs.\ Government Distance}
+\caption{Categorical Sample Characteristics}
+\label{tab:categorical-descriptives}
+\resizebox{\textwidth}{!}{\input{build/table_descriptives_categorical.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Percentages are calculated among valid responses within each variable. Missing counts are shown once for each variable.
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Pairwise Correlations among Core Analysis Variables}
+\label{tab:correlations}
+\resizebox{\textwidth}{!}{\input{build/table_core_correlations.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Pearson correlations use all pairwise-complete observations. The opposition-party-voter indicator is defined only for respondents naming a governing or opposition parliamentary party.
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Descriptive Statistics by Reported 2023 Vote Group}
+\label{tab:vote-descriptives}
+\resizebox{\textwidth}{!}{\input{build/table_vote_group_descriptives.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Government-party voters reported KOK, PS, RKP, or KD; opposition-party voters reported SDP, KESK, VIHR, VAS, or Movement Now. The trust gap is $(T_i^G-T_i^B)/20$.
+\end{table}
+
+\FloatBarrier
+\subsection{Coalition-Distance Models}
+
+\begin{table}[H]
+\centering
+\caption{OLS Estimates of Support for Technocratic Delegation}
 \label{tab:ols-models}
 \resizebox{\textwidth}{!}{\input{build/table_models_tabular.tex}}
-\par\vspace{0.5ex}
-\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. Models include education, age, gender, and region fixed effects (omitted for brevity). Missing values are as follows: \Sexpr{txt_missing_main}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. Education and age enter as categorical covariates; the models also include gender and region fixed effects. Complete cases are used separately for each model. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
 \end{table}
 
-
-\newpage
-\subsection{Regression Table with Outcome Variable treated as Ordered}
-\FloatBarrier
-
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
-\caption{Ordered logit (proportional odds) estimates: Government Distance}
+\caption{Ordered-Logit Estimates of Support for Technocratic Delegation}
 \label{tab:ologit-models}
-\setlength{\tabcolsep}{3.5pt} % tighten intercolumn spacing
 \resizebox{\textwidth}{!}{\input{build/table_models_ologit_tabular.tex}}
 \par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Model-based standard errors in parentheses. Cutpoints omitted. Models include education, age, gender, and region fixed effects (omitted for brevity). Missing values are as follows: \Sexpr{txt_missing_main}
+\footnotesize\emph{Notes:} Model-based standard errors in parentheses; response cutpoints are omitted. Education and age enter as categorical covariates; the models also include gender and region fixed effects. Complete cases are used separately for each model. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
 \end{table}
 
-\newpage
-\subsection{Government-Expert Gap: Interactive Models}
 \FloatBarrier
+\clearpage
+\subsection{Relative-Trust and Direct-Vote Models}
 
+\begin{table}[H]
+\centering
+\caption{Coalition Distance Conditional on Relative Government--Bank Trust}
+\label{tab:interact-models}
+\resizebox{\textwidth}{!}{\input{build/table_models_interact_tabular.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. Relative trust equals $(T_i^G-T_i^B)/20$; all models also include mean-centered overall trust, education and age categories, gender, and region fixed effects. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Direct Vote-Based Winner--Loser Models}
+\label{tab:vote-models}
+\resizebox{\textwidth}{!}{\input{build/table_models_vote_status_tabular.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. Government-party voters are the reference category. Respondents reporting another party, no vote, or uncertainty are not classified. Both models include education and age categories, gender, and region fixed effects; the interaction model also includes mean-centered overall government--Bank trust. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{table}
+
+\FloatBarrier
+\clearpage
+\subsection{Exploratory Specification Audit}
+\label{sec:additional-audit}
+
+The audit evaluates a bounded set of measurement and modeling alternatives; it is not preregistered. The distance family crosses political-opinion closeness (Q27) and party liking (Q26), three aggregation rules, and four adjustment sets. Within Q27 the estimation sample is fixed at $n=1{,}352$, and within Q26 at $n=1{,}362$. Every model in the family is retained. Holm-adjusted $p$-values account for its 24 tests; they are reported alongside the raw values and confidence intervals so readers can assess both the primary association and the additional exploration.
 
 \begin{table}[!htbp]
 \centering
-\caption{Interactive OLS models: Technocracy $\times$ Government distance moderated by Gov-Expert trust gap}
-\label{tab:interact-models}
-\resizebox{\textwidth}{!}{\input{build/table_models_interact_tabular.tex}}
-\footnotesize\emph{Notes:} Model-based standard errors in parentheses. Cutpoints omitted. Models include education, age, gender, and region fixed effects (omitted for brevity). Missing values are as follows: \Sexpr{n_excluded_int}.
+\caption{Additional Variables Used in the Exploratory Audit}
+\label{tab:audit-descriptives}
+\resizebox{\textwidth}{!}{\input{build/table_audit_descriptives.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Descriptives use all available responses, not the complete-case estimation samples. The two separate trust components are mean-centered after division by ten; the Bank--politician mean is not centered. Differences are constructed only when both component items are observed.
 \end{table}
 
+\begin{table}[!htbp]
+\centering
+\caption{Coalition-Distance Audit on Common Estimation Samples}
+\label{tab:audit-distance}
+\resizebox{\textwidth}{!}{\input{build/table_audit_distance.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Each row reports a separate OLS distance coefficient with HC1 uncertainty. Demographics include education, age, gender, and region; political attitudes include democratic satisfaction and trust in politicians. Holm adjustment covers all 24 distance tests. Samples are common within each affinity question, not across questions.
+\end{table}
+
+The equally weighted party-liking coefficient in the full model remains below $0.05$ after Holm adjustment across the family ($p_{\mathrm{Holm}}=0.005$). Several other nominally significant coefficients, including the primary seat-weighted estimate, do not pass that exploratory-family correction. Thus, agreement in direction across related measures should be distinguished from uniform evidence after multiplicity adjustment. The primary specification is reported because it operationalizes the original coalition-wide comparison, not because it has the smallest $p$-value.
+
+\begin{table}[!htbp]
+\centering
+\caption{Substantive Contrasts in Delegation Support}
+\label{tab:audit-contrasts}
+\resizebox{\textwidth}{!}{\input{build/table_audit_contrasts.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Contrasts compare the twenty-fifth and seventy-fifth percentiles of distance in each estimation sample. Ordered-logit contrasts concern the average probability of responding 4 or 5; intervals use the delta method and model-based covariance. OLS party-liking contrasts concern the 1--5 outcome scale and use HC1 covariance. All models include political attitudes, demographic covariates, and region.
+\end{table}
+
+\FloatBarrier
+\clearpage
+\subsection{Governing-Party Affinity versus Broader Party Affinity}
+\label{sec:bloc-affinity}
+
+To assess whether the coalition association is specific to incumbents, we construct seat-weighted affinity separately for the governing and opposition parties, each on a $0$--$1$ scale. A model entering both blocs can be rewritten in terms of their average, $M_i=(C_i^G+C_i^O)/2$, and opposition's relative affinity advantage, $G_i=C_i^O-C_i^G$. This decomposition distinguishes broadly favorable party evaluations from relative preference for the opposition bloc. It is not a party-identification-based measure of affective polarization.
+
+With political-opinion closeness, the fully adjusted mean coefficient is $0.576$ (HC1 $SE=0.225$, $p=0.010$, $n=1{,}349$), whereas the gap coefficient is $-0.096$ ($SE=0.104$, $p=0.353$). With party liking, the mean coefficient is $0.723$ ($SE=0.216$, $p<0.001$, $n=1{,}360$) and the gap coefficient is $-0.055$ ($SE=0.103$, $p=0.593$). These exploratory estimates suggest a relationship with broader party affinity but do not establish a stronger association for the governing bloc. The bloc contrast, rather than a comparison of whether two separate coefficients cross a significance threshold, supplies the relevant assessment. Complete formulas, component estimates, and intervals are retained in the analysis record.
+
+\FloatBarrier
+\subsection{Institutional-Trust Restrictions and Additional Checks}
+
+The difference-score model includes distance interacted with $(T^G-T^B)/20$ and an additive trust sum. It therefore constrains the separate distance--Cabinet and distance--Bank interaction coefficients to be equal and opposite. Allowing distance also to interact with the trust sum removes that restriction and is algebraically equivalent to estimating both institutional interactions separately. The unrestricted joint test remains inconclusive ($p=0.875$ for seat-weighted distance). The absence of moderation is consequently not explained by the equal-and-opposite restriction alone.
+
+We also examine a Bank-minus-politician trust gap because the outcome explicitly contrasts experts with politicians. Some versions yield small nominal $p$-values, but decomposition into the two institutional ratings identifies the more suggestive term as an interaction with politician trust rather than Bank trust. Direct distance--politician-trust interactions are negative in the seat-weighted and equally weighted Q27 models ($p=0.023$ and $p=0.015$), but they do not survive Holm adjustment across the six Q27/Q26 aggregation tests or replicate consistently with party liking. These exploratory findings therefore do not establish a new Bank mechanism.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exploratory Institutional-Trust and Functional-Form Checks}
+\label{tab:audit-trust}
+{\footnotesize\input{build/table_audit_trust.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Focal coefficients and joint Wald tests are reported with HC1 uncertainty. The first 36 rows form the institutional-trust/vote family (Holm adjustment over 36 tests); the final six rows form the direct politician-trust-interaction family (Holm over six). Separate Cabinet and Bank trust ratings are divided by ten and mean-centered; politician-trust interactions use the original 0--10 rating. Full formulas and confidence intervals are recorded in the replication script and analysis record.
+\end{table}
+
+\FloatBarrier
+
+<<pred.4, fig.width=7, fig.height=4.6, out.width='\\textwidth', fig.cap='Supplementary institutional-trust check. Average marginal predictions at Cabinet-minus-Bank gaps of -6, -2, and 0 points, with HC1 95\\% confidence intervals. The distance-by-gap interaction is 0.228 (SE = 0.956, p = 0.811). These overlapping predictions provide no evidence that the distance slopes differ by relative trust.', echo=FALSE, message=FALSE, warning=FALSE>>=
+
+print(pint)
+
+@
+
+\FloatBarrier
+\clearpage
+\subsection{Curvature and Alternative Decision Makers}
+
+The functional-form check fits distance and its square in bivariate and fully adjusted models for each of the six indices, using the same complete cases as the distance audit. It retains all twelve curvature tests and applies Holm adjustment within that family. The equally weighted Q27 curvature coefficient is $1.861$ (HC1 $SE=0.543$, $p<0.001$, $p_{\mathrm{Holm}}=0.007$) in the bivariate model and $1.668$ ($SE=0.556$, $p=0.003$, $p_{\mathrm{Holm}}=0.030$) after full adjustment. The equivalent Q26 full-model curvature is $1.101$ ($p=0.044$), but does not pass the family correction. An ordered-logit sensitivity reproduces the equally weighted Q27 curvature. Thus, the evidence for curvature is informative but specific to one affinity question and aggregation rule.
+
+\begin{table}[!htbp]
+\centering
+\caption{Bounded Quadratic-Distance Sensitivity Analysis}
+\label{tab:audit-curvature}
+\resizebox{\textwidth}{!}{\input{build/table_audit_curvature.tex}}
+\par\vspace{0.4ex}
+\footnotesize\emph{Notes:} Each model includes linear distance and its square. The table reports the squared-distance coefficient with HC1 uncertainty. The full specification includes democratic satisfaction, politician trust, demographics, and region. Holm adjustment covers twelve squared-distance tests; common samples are $n=1{,}352$ for Q27 and $n=1{,}362$ for Q26.
+\end{table}
+
+<<curvature, fig.width=11, fig.height=4.4, out.width='\\textwidth', fig.cap='Exploratory quadratic associations for political-opinion distance. Bivariate and fully adjusted curves use the same sample of 1,352 respondents; ribbons are HC1 95\\% confidence intervals. Bottom marks show observed distances. Curvature is clearest for the equally weighted index and does not establish a universal nonlinear relationship.', echo=FALSE, message=FALSE, warning=FALSE>>=
+
+print(pred_curvature_plot)
+
+@
+
+The analysis record additionally retains models of individual governing parties, relative affinity with government and opposition blocs, and the parallel proposition that decisions should be left to successful business leaders instead of politicians. For the latter, the adjusted seat-weighted distance coefficient is $-1.705$ (HC1 $SE=0.142$, $p<0.001$), compared with $-0.357$ for expert delegation. Among respondents answering both items, the coefficient for expert support minus business-leader support is $1.316$ ($SE=0.149$, 95\% CI: $1.025$ to $1.608$, $n=1{,}318$). The paired comparison accounts for covariance between the responses and indicates that the distance gradient differs across the two propositions. It neither equates their measurement properties nor changes the study's primary expert-delegation outcome. All tested formulas, samples, coefficients, and uncertainty estimates are retained in \texttt{build/audit\_details.txt} and can be regenerated from the R script.
+
+\FloatBarrier
 
 \end{document}
-
-
-TODO
-
-######### OUTLETS
-
-Political Behavior 
-
-9,000 words or fewer
-
-https://link.springer.com/collections/ebebbjjcij (Populism special issue)
-
-Submission to first decision (median): 10 days
-
-Others: European Journal of Political Research (EJPR)
-
