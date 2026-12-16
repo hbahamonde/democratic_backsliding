@@ -827,21 +827,25 @@ word_count <- function(doc) {
 }
 
 local({
-  placeholder <- "[word count is filled in when the .rnw is knitted]"
+  # The .rnw defines \wcmain, \wcrefs, \wcabstract and \wcappendix as "--";
+  # this hook replaces those definitions with the counts.
+  macro <- function(name, value) sprintf("\\newcommand{\\%s}{%s}", name, value)
   old_doc <- knitr::knit_hooks$get("document")
   knitr::knit_hooks$set(document = function(x) {
     if (is.function(old_doc)) x <- old_doc(x)
     doc <- paste(x, collapse = "\n")
-    if (!grepl(placeholder, doc, fixed = TRUE)) return(x)
+    if (!grepl(macro("wcmain", "--"), doc, fixed = TRUE)) return(x)
     wc <- word_count(doc)
     f <- function(n) if (is.na(n)) "n/a" else format(n, big.mark = ",")
-    txt <- sprintf("%s words (main text with notes, citations, captions and tables); %s with references. Abstract: %s words. Appendix: %s words.",
-                   f(wc[["main"]]), f(wc[["main"]] + wc[["references"]]), f(wc[["abstract"]]), f(wc[["appendix"]]))
+    vals <- c(wcmain = f(wc[["main"]]), wcrefs = f(wc[["main"]] + wc[["references"]]),
+              wcabstract = f(wc[["abstract"]]), wcappendix = f(wc[["appendix"]]))
+    for (k in names(vals)) doc <- sub(macro(k, "--"), macro(k, vals[[k]]), doc, fixed = TRUE)
     writeLines(c(paste0("Word count (", format(Sys.time(), "%Y-%m-%d %H:%M"), ")"),
                  paste(names(wc), wc, sep = ": "),
                  paste("main + references:", wc[["main"]] + wc[["references"]])), "build/word_count.txt")
-    message("Word count: ", txt)
-    sub(placeholder, txt, doc, fixed = TRUE)
+    message("Word count: main ", vals[["wcmain"]], "; with references ", vals[["wcrefs"]],
+            "; abstract ", vals[["wcabstract"]], "; appendix ", vals[["wcappendix"]])
+    doc
   })
 })
 ## ----

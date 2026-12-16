@@ -24,6 +24,9 @@
 \usepackage{placeins}
 \usepackage{enumitem}
 \usepackage{csquotes}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx}
 
 \newtheorem{proposition}{Proposition}
 \newtheorem*{remark}{Remark}
@@ -34,7 +37,7 @@
 \usepackage[backend=biber, style=authoryear, dashed=false, doi=false, isbn=false, url=false, eprint=false, maxcitenames=2, uniquelist=false, uniquename=false]{biblatex}
 \addbibresource{Dem_Backsliding_2.bib}
 
-\title{\textbf{\input{title.txt}\unskip}}
+\title{\vspace{-1.6cm}\textbf{\input{title.txt}\unskip}}
 
 \author[1,2]{\textsc{Hector Bahamonde}}
 \author[3]{\textsc{Andrea Canales}}
@@ -50,8 +53,24 @@
 \affil[3]{Assistant Professor, O'Higgins University, Chile}
 \affil[4]{Senior University Lecturer, {\AA}bo Akademi University, Finland}
 \affil[5]{Assistant Professor of Political Science, Tecnol\'ogico de Monterrey, Mexico}
-\date{\today}
-\newcommand{\wordcount}{[word count is filled in when the .rnw is knitted]}
+\date{}
+%---- Word-count card on the cover page. R fills in the four counts on every
+%     knit (word-count chunk in Dem_Backsliding_2.r).
+\newcommand{\wcmain}{--}
+\newcommand{\wcrefs}{--}
+\newcommand{\wcabstract}{--}
+\newcommand{\wcappendix}{--}
+\definecolor{wcaccent}{HTML}{0072B2}
+\newtcolorbox{wordcountbox}{enhanced, width=0.9\textwidth, center,
+  colback=white, colframe=wcaccent!85!black, boxrule=0.5pt, arc=2.5mm,
+  colbacktitle=wcaccent!85!black, coltitle=white,
+  fonttitle=\sffamily\bfseries\scriptsize,
+  title={WORD COUNT\hfill\mdseries updated on every compile \textbullet\ \today},
+  toptitle=0.8mm, bottomtitle=0.8mm, lefttitle=3.5mm, righttitle=3.5mm,
+  left=2mm, right=2mm, top=1.2mm, bottom=1mm, fontupper=\sffamily, before upper={\parindent=0pt},
+  drop fuzzy shadow=black!35}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\wcstat}[2]{{\large\bfseries\color{wcaccent!80!black}#1\par}{\scriptsize\color{black!60}#2\par}}
 
 \begin{document}
 
@@ -93,6 +112,16 @@ knitr::read_chunk("Dem_Backsliding_2.r")
 \endgroup
 \setcounter{footnote}{0}
 
+\vspace{-0.9cm}
+\begin{wordcountbox}
+\renewcommand{\arraystretch}{1.05}%
+\begin{tabularx}{\linewidth}{@{}Y!{\color{black!15}\vrule}Y!{\color{black!15}\vrule}Y!{\color{black!15}\vrule}Y@{}}
+\wcstat{\wcmain}{main text} & \wcstat{\wcrefs}{with references} & \wcstat{\wcabstract}{abstract} & \wcstat{\wcappendix}{appendix}
+\end{tabularx}\par\vspace{0.8mm}
+{\centering\color{black!50}\tiny Main text: Introduction to Conclusion, with notes, in-text citations, captions and tables; display equations not counted.\par}
+\end{wordcountbox}
+\vspace{0.2cm}
+
 \begin{abstract}
 \noindent{}\Sexpr{abstract_tex}\unskip
 \end{abstract}
@@ -100,8 +129,6 @@ knitr::read_chunk("Dem_Backsliding_2.r")
 \vspace{0.3cm}
 \noindent\textbf{\textit{Keywords:}} \input{keywords.txt}\unskip
 
-\vspace{0.2cm}
-\noindent\textbf{\textit{Word count:}} \wordcount
 
 \clearpage
 \setcounter{page}{1}
@@ -110,7 +137,7 @@ knitr::read_chunk("Dem_Backsliding_2.r")
 \section{Introduction}
 %==============================================================================
 
-In early 2025 we asked \Sexpr{rv$n} Finns whether \enquote{the government must be able to censor media that are unduly critical of the government.} Finland is not a place where one expects this question to divide anyone. The country receives a perfect score of \Sexpr{rv$fh_score} in Freedom House's ratings \parencite{FreedomHouse2025}, ranks \Sexpr{rv$rsf_rank} of \Sexpr{rv$rsf_n} countries in the World Press Freedom Index \parencite{RSF2025}, and reports some of the highest levels of institutional trust in the OECD \parencite{OECD2024}. Most respondents did reject the idea. But among the fifth of respondents who saw the governing parties as closest to their own political opinions, \Sexpr{rv$q5[["censor"]]} percent agreed. Among the fifth who saw them as furthest away, \Sexpr{rv$q1[["censor"]]} percent did. \Sexpr{rv$q5[["courts"]]} percent of the former, but only \Sexpr{rv$q1[["courts"]]} percent of the latter, agreed that the government \enquote{should be able to ignore court decisions that it considers politically biased.} And \Sexpr{rv$q5[["stretch"]]} percent of the former, against \Sexpr{rv$q1[["stretch"]]} percent of the latter, agreed that the government should be able to \enquote{stretch the limits of legislation to solve pressing social problems.}
+In \Sexpr{rv$fieldwork_short} we asked \Sexpr{rv$n} Finns whether \enquote{the government must be able to censor media that are unduly critical of the government.} Finland is not a place where one expects this question to divide anyone. The country receives a perfect score of \Sexpr{rv$fh_score} in Freedom House's ratings \parencite{FreedomHouse2025}, ranks \Sexpr{rv$rsf_rank} of \Sexpr{rv$rsf_n} countries in the World Press Freedom Index \parencite{RSF2025}, and reports some of the highest levels of institutional trust in the OECD \parencite{OECD2024}. Most respondents did reject the idea. But among the fifth of respondents who saw the governing parties as closest to their own political opinions, \Sexpr{rv$q5[["censor"]]} percent agreed. Among the fifth who saw them as furthest away, \Sexpr{rv$q1[["censor"]]} percent did. \Sexpr{rv$q5[["courts"]]} percent of the former, but only \Sexpr{rv$q1[["courts"]]} percent of the latter, agreed that the government \enquote{should be able to ignore court decisions that it considers politically biased.} And \Sexpr{rv$q5[["stretch"]]} percent of the former, against \Sexpr{rv$q1[["stretch"]]} percent of the latter, agreed that the government should be able to \enquote{stretch the limits of legislation to solve pressing social problems.}
 
 These three statements describe the toolkit of contemporary backsliding. Democracies now rarely die in coups. They erode through \emph{executive aggrandizement}: elected governments that weaken, one step at a time and usually within the law, the institutions that can challenge them \parencite{Bermeo2016, LevitskyZiblatt2018, HaggardKaufman2021}. Because aggrandizers need votes and act through legal channels, the last line of defense is the public. As \textcite{Svolik2019} asks, when can ordinary people be expected to \enquote{check the authoritarian ambitions of elected politicians}? A large literature has shown that, in polarized democracies, many will not \parencite{Svolik2020, GrahamSvolik2020, Simonovits2022}. Our numbers suggest that the problem is not confined to polarized democracies: even in Finland, citizens' willingness to let the government escape its constraints depends sharply on how close they feel to the government.
 
@@ -118,9 +145,11 @@ We argue that this is what one should expect if citizens value checks and balanc
 
 Finland is a hard case for this argument. It is the archetype of a consensual, high-trust democracy, in which losers have historically been more satisfied with democracy than losers elsewhere \parencite{AndersonGuillory1997} and in which, as Saikkonen and Christensen put it, the \enquote{dangers of democratic deconsolidation may appear even in consensus democracies} \parencite*[127]{SaikkonenChristensen2023}. Since June 2023 it has been governed by a coalition led by the conservative National Coalition Party (KOK) that includes the populist radical-right Finns Party (PS), the Swedish People's Party (RKP) and the Christian Democrats (KD). If an instrumental logic shapes how Finns think about checks on this government, it is unlikely to be absent where trust is lower, polarization deeper and populists stronger.
 
-Our survey of \Sexpr{rv$n} adults, fielded from \Sexpr{rv$fieldwork}, produces five findings. First, perceived proximity to the governing coalition is by far the strongest predictor of tolerance of executive aggrandizement, with a standardized coefficient (\Sexpr{rv$std_prox}) \Sexpr{rv$std_ratio} times as large as that of any other attitude we measure, including trust, satisfaction with democracy, evaluations of government performance and affective polarization. Second, the association is specific to the governing parties: closeness to opposition parties is unrelated to tolerance, and once proximity is known, whether a respondent voted for a governing party in 2023 adds nothing. Third, within the coalition, the association is concentrated on closeness to its populist radical-right and Christian-conservative members. Fourth, the gradient is steepest among the politically interested and the university-educated, reversing the classic expectation that the most attentive citizens are the most reliable guardians of democratic norms \parencite{McClosky1964}. Fifth, tolerance coexists with professed principle: in the most proximate fifth of the sample, \Sexpr{rv$q5_media_among_censors} percent of those who would let the government censor critical media also agree that it is important for Finland to have a free and politically independent media.
+To test these predictions we exploit a novel dataset: an original survey of \Sexpr{rv$n} Finnish adults that we designed and fielded from \Sexpr{rv$fieldwork}, midway through the Orpo government's term. Three features set it apart from the data behind most studies of winners, losers and democratic norms. First, instead of classifying respondents by their vote, it records how close each respondent feels to each of the nine parliamentary parties. This yields a continuous, coalition-wide measure of the distance $d_i$ at the heart of the model, and it lets us separate proximity to the government from partisanship in general. Second, it pairs three liberal-democratic principles---a free media, an independent judiciary and parliamentary scrutiny---with the three acts of executive aggrandizement that violate them, so we observe both what citizens endorse in the abstract and what they would let this government do. Third, it was fielded under a sitting coalition that includes a populist radical-right party, in a democracy where such tolerance should be hardest to find.
 
-The paper makes three contributions. It moves the study of winners and losers from diffuse support, typically measured by satisfaction with democracy \parencite{Anderson2005, SinghMayne2023}, to the specific institutions that aggrandizers target, and from a binary vote-based classification to a continuous measure of proximity to a multiparty coalition. It shows that partisan double standards about checks, documented mainly in polarized two-party or presidential systems \parencite{Singer2018, BartelsKramon2020, Simonovits2022}, appear in one of the world's most consensual democracies. And it offers a simple model that ties the spatial logic of proximity to institutional preferences, explains why attention sharpens rather than softens the gradient, and clarifies what a cross-section can and cannot say about whether supporters of a governing populist party are reacting to incumbency or to ideology \parencite{vanderBrug2021}.
+Exploiting variation in proximity across respondents and across the four parties of the coalition, we obtain five findings. First, perceived proximity to the governing coalition is by far the strongest predictor of tolerance of executive aggrandizement, with a standardized coefficient (\Sexpr{rv$std_prox}) \Sexpr{rv$std_ratio} times as large as that of any other attitude we measure, including trust, satisfaction with democracy, evaluations of government performance and affective polarization. Second, the association is specific to the governing parties: closeness to opposition parties is unrelated to tolerance, and once proximity is known, whether a respondent voted for a governing party in 2023 adds nothing. Third, within the coalition, the association is concentrated on closeness to its populist radical-right and Christian-conservative members. Fourth, the gradient is steepest among the politically interested and the university-educated, reversing the classic expectation that the most attentive citizens are the most reliable guardians of democratic norms \parencite{McClosky1964}. Fifth, tolerance coexists with professed principle: in the most proximate fifth of the sample, \Sexpr{rv$q5_media_among_censors} percent of those who would let the government censor critical media also agree that it is important for Finland to have a free and politically independent media.
+
+The paper makes four contributions. It introduces and exploits a novel dataset that measures how close citizens feel to each party of a multiparty coalition and pairs liberal-democratic principles with the specific acts that violate them. It moves the study of winners and losers from diffuse support, typically measured by satisfaction with democracy \parencite{Anderson2005, SinghMayne2023}, to the specific institutions that aggrandizers target, and from a binary vote-based classification to a continuous measure of proximity to a multiparty coalition. It shows that partisan double standards about checks, documented mainly in polarized two-party or presidential systems \parencite{Singer2018, BartelsKramon2020, Simonovits2022}, appear in one of the world's most consensual democracies. And it offers a simple model that ties the spatial logic of proximity to institutional preferences, explains why attention sharpens rather than softens the gradient, and clarifies what a cross-section can and cannot say about whether supporters of a governing populist party are reacting to incumbency or to ideology \parencite{vanderBrug2021}.
 
 Our data come from a single moment, with a right-leaning government in office. We cannot observe the same citizens under a left-wing government, and the governing coalition includes the parties whose voters are most skeptical of liberal checks. We therefore cannot fully separate incumbency from ideology. We show, however, that the gradient survives controls for ideology, vote choice, performance evaluations, polarization and trust; that it is anchored on the governing bloc rather than on partisanship in general; and that it appears among the voters of each of the six largest parties. Finland's next parliamentary election, due in 2027, offers the natural test.
 
@@ -234,7 +263,7 @@ Previous Finnish evidence also gives reason for caution. In a conjoint experimen
 \label{sec:data}
 %==============================================================================
 
-\paragraph{Survey.} The data come from an online survey of \Sexpr{rv$n} Finnish adults, fielded from \Sexpr{rv$fieldwork} through a Qualtrics panel with quotas for age, gender and region. The median respondent took \Sexpr{rv$median_minutes} minutes. The sample is not a probability sample. Among respondents who report a 2023 vote, supporters of the SDP and PS are over-represented and supporters of KOK and the Centre Party under-represented relative to the official result (\cref{tab:sample}); our results are unchanged when we weight respondents to the official 2023 vote. Item wordings below are our English translations of the questionnaire (\cref{app:wording}). The core expectation tested here---that citizens aligned with the governing parties would be more willing, and those in opposition less willing, to support proposals that weaken checks---was set out in the project's design memo before fieldwork, in December 2024. The study was not formally pre-registered, and the formal model, the measure of proximity, and the analyses of heterogeneity by party and by attention were developed after the data were collected.
+\paragraph{Survey.} We exploit a novel dataset: an original online survey of \Sexpr{rv$n} Finnish adults that we designed and fielded from \Sexpr{rv$fieldwork} through a Qualtrics panel with quotas for age, gender and region. The median respondent took \Sexpr{rv$median_minutes} minutes. The sample is not a probability sample. Among respondents who report a 2023 vote, supporters of the SDP and PS are over-represented and supporters of KOK and the Centre Party under-represented relative to the official result (\cref{tab:sample}); our results are unchanged when we weight respondents to the official 2023 vote. Item wordings below are our English translations of the questionnaire (\cref{app:wording}). The core expectation tested here---that citizens aligned with the governing parties would be more willing, and those in opposition less willing, to support proposals that weaken checks---was set out in the project's design memo before fieldwork, in December 2024. The study was not formally pre-registered, and the formal model, the measure of proximity, and the analyses of heterogeneity by party and by attention were developed after the data were collected.
 
 \paragraph{Tolerance of executive aggrandizement.} Near the end of the questionnaire, respondents rated three statements on a five-point scale from \enquote{totally disagree} to \enquote{totally agree}:
 \begin{itemize}[itemsep=0pt, topsep=3pt]
