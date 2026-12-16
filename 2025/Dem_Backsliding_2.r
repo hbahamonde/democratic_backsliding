@@ -109,6 +109,10 @@ inl <- function(s, digits = 2) {           # inline: b (SE, p)
   sprintf(paste0("$b=%.", digits, "f$ (SE $%.", digits, "f$, $%s$)"), s$b, s$se, p_txt(s$p))
 }
 pct <- function(x) sprintf("%.0f", 100 * x)
+num <- function(x, digits = 1) formatC(x, format = "f", digits = digits, big.mark = ",")
+ordinal <- function(k) paste0(k, ifelse(k %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[k %% 10 + 1]))
+ordinal_word <- function(k) c("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth")[k]
+date_txt <- function(x) paste(as.integer(format(x, "%d")), month.name[as.integer(format(x, "%m"))])
 
 write_tex <- function(lines, path) writeLines(enc2utf8(lines), path, useBytes = TRUE)
 kable_tex <- function(df, path, align) {
@@ -142,6 +146,16 @@ parties <- tibble::tribble(
   "Liike","Q27_9", "Q26_9",  1,      2.4,   FALSE, 8.10,    4.86,    "Movement Now"
 )
 gov <- parties$gov
+
+# Context figures quoted in the text (sources in brackets).
+context <- list(
+  parliament_seats = 200,                       # Eduskunta
+  fh_score = 100,                               # Freedom House 2025 [FreedomHouse2025]
+  rsf_rank = 5, rsf_n = 180,                    # World Press Freedom Index 2025 [RSF2025]
+  strike_hours = 24,                            # 2024 limit on political strikes
+  poll = c(SDP = 24.4, KOK = 19.9, PS = 15.0),  # Yle/Taloustutkimus, February 2025 [Yle2025]
+  prothro_grigg_year = 1960                     # [ProthroGrigg1960]
+)
 
 close_m <- sapply(parties$q27, function(v) recode_0_10(raw[[v]], "Not at all close to 0", "Very close to 10"))
 like_m  <- sapply(parties$q26, function(v) recode_0_10(raw[[v]], "I do not like at all 0", "I like very much 10"))
@@ -255,15 +269,17 @@ stopifnot(nrow(d) == 1515)
 # government (equation 3 in the paper): m = bite of checks, R = distance between
 # government and rival, delta = weight on the future, pi = probability the
 # government stays in power.
-model_value <- function(dist, m = 0.6, R = 2, delta, pi) {
+theory_par <- list(m = 0.6, r = 2, delta_myopic = 0, delta_forward = 1, pi_stay = 0.8, pi_lose = 0.2)
+model_value <- function(dist, m = theory_par$m, R = theory_par$r, delta, pi) {
   m^2 * (1 + delta) - 2 * m * dist * (1 - delta + 2 * delta * pi) - 2 * m * R * delta * (1 - pi)
 }
+dist_grid <- seq(0, theory_par$r, length.out = 101)
 theory_df <- bind_rows(
-  tibble::tibble(dist = seq(0, 2, 0.02), v = model_value(dist, delta = 0, pi = 0.5),
+  tibble::tibble(dist = dist_grid, v = model_value(dist_grid, delta = theory_par$delta_myopic, pi = 0.5),
                  scenario = "Myopic citizen"),
-  tibble::tibble(dist = seq(0, 2, 0.02), v = model_value(dist, delta = 1, pi = 0.8),
+  tibble::tibble(dist = dist_grid, v = model_value(dist_grid, delta = theory_par$delta_forward, pi = theory_par$pi_stay),
                  scenario = "Forward-looking, government expected to stay"),
-  tibble::tibble(dist = seq(0, 2, 0.02), v = model_value(dist, delta = 1, pi = 0.2),
+  tibble::tibble(dist = dist_grid, v = model_value(dist_grid, delta = theory_par$delta_forward, pi = theory_par$pi_lose),
                  scenario = "Forward-looking, government expected to lose")
 ) %>% mutate(scenario = factor(scenario, levels = unique(scenario)))
 
@@ -271,7 +287,7 @@ theory_plot <- ggplot(theory_df, aes(dist, v, linetype = scenario)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
   geom_line(linewidth = 0.9) +
   scale_linetype_manual(values = c("solid", "longdash", "dotted")) +
-  scale_x_continuous(breaks = c(0, 1, 2), labels = c("At the government", "Midpoint", "At the rival")) +
+  scale_x_continuous(breaks = c(0, theory_par$r / 2, theory_par$r), labels = c("At the government", "Midpoint", "At the rival")) +
   labs(x = "Citizen's position (distance from the government)",
        y = "Net value of loosening checks", linetype = NULL) +
   theme_paper + theme(legend.direction = "vertical", axis.text.y = element_blank())
@@ -419,7 +435,8 @@ m_std <- lm(tea ~ prox + satisfaction + trust_pol + trust_gov + trust_judiciary 
 std_coefs <- sort(abs(coef(m_std)[c("prox", "satisfaction", "trust_pol", "trust_gov", "trust_judiciary", "interest", "ap_spread", "gov_perf")]), decreasing = TRUE)
 
 # Adjusted shares agreeing at the 10th and 90th percentile of proximity (LPM).
-p10 <- stats::quantile(d$prox, 0.10, na.rm = TRUE); p90 <- stats::quantile(d$prox, 0.90, na.rm = TRUE)
+adj_q <- c(0.10, 0.90)
+p10 <- stats::quantile(d$prox, adj_q[1], na.rm = TRUE); p90 <- stats::quantile(d$prox, adj_q[2], na.rm = TRUE)
 adj_share <- function(k) {
   m <- ols(paste0(k, "_agree"), "prox"); mf <- stats::model.frame(m)
   lo <- mf; lo$prox <- p10; hi <- mf; hi$prox <- p90
@@ -597,10 +614,11 @@ robust_tab <- tibble::tibble(
 )
 kable_tex(robust_tab, "build/table_robustness.tex", align = c("l", "r", "r"))
 
-# Within the voters of each party (parties with at least 60 respondents).
+# Within the voters of each party (parties with at least min_party_n respondents).
+min_party_n <- 60
 by_party <- bind_rows(lapply(levels(d$party_vote), function(p) {
   s <- subset(d, party_vote == p)
-  if (sum(!is.na(s$tea) & !is.na(s$prox)) < 60) return(NULL)
+  if (sum(!is.na(s$tea) & !is.na(s$prox)) < min_party_n) return(NULL)
   e <- est(ols("tea", "prox", data = s), "prox")
   tibble::tibble(group = p, b = e$b, lo = e$lo, hi = e$hi, n = e$n)
 })) %>% mutate(group = ifelse(group %in% parties$party,
@@ -632,7 +650,20 @@ range_txt <- function(x) sprintf("%.2f to %.2f", min(x), max(x))
 
 rv <- list(
   n = format(nrow(d), big.mark = ","),
-  fieldwork = "9 January to 12 February 2025",
+  fieldwork = paste(date_txt(min(d$end_date)), "to", date_txt(max(d$end_date)), format(max(d$end_date), "%Y")),
+  fieldwork_short = paste0(month.name[as.integer(format(min(d$end_date), "%m"))], "--",
+                           month.name[as.integer(format(max(d$end_date), "%m"))], " ", format(max(d$end_date), "%Y")),
+  years_since_pg = as.integer(format(max(d$end_date), "%Y")) - context$prothro_grigg_year,
+  fh_score = context$fh_score, rsf_rank = ordinal_word(context$rsf_rank), rsf_n = context$rsf_n,
+  strike_hours = context$strike_hours, parliament_seats = context$parliament_seats,
+  poll = sapply(context$poll, num),
+  seats = setNames(parties$seats, parties$party), votes = setNames(num(parties$votes), parties$party),
+  galtan = setNames(num(parties$galtan), parties$party),
+  gov_seats = sum(parties$seats[gov]),
+  tan_seats = sum(parties$seats[parties$party %in% c("PS", "KD")]),
+  lib_seats = sum(parties$seats[parties$party %in% c("KOK", "RKP")]),
+  theory = lapply(theory_par, function(x) format(x)),
+  adj_q = sapply(100 * adj_q, ordinal), min_party_n = min_party_n,
   median_minutes = sprintf("%.1f", median(d$duration, na.rm = TRUE) / 60),
   alpha_tea = sprintf("%.2f", alpha(d[, c("censor", "courts", "stretch")])),
   mean_tea = sprintf("%.2f", mean(d$tea, na.rm = TRUE)),
@@ -659,8 +690,11 @@ rv <- list(
   q5_media_among_censors = pct(with(subset(d, prox_quintile == 5 & censor >= 4 & !is.na(free_media)), mean(free_media >= 4))),
   sd_effect = sprintf("%.2f", s_base$b * sd(d$prox, na.rm = TRUE) / sd(d$tea, na.rm = TRUE)),
   std_prox = sprintf("%.2f", std_coefs[["prox"]]), std_next = sprintf("%.2f", std_coefs[2]),
+  std_ratio = num(std_coefs[["prox"]] / std_coefs[2]),
+  base_in_sd = num(s_base$b / sd(d$tea, na.rm = TRUE)),
+  slope_ratio = num(mean(slopes_df$b[slopes_df$interest >= 3]) / mean(slopes_df$b[slopes_df$interest <= 2])),
   bloc_gov = inl(est(m_bloc$tea, "prox")), bloc_opp = inl(est(m_bloc$tea, "opp_close")),
-  bloc_p = sprintf("%.3f", wald_diff(m_bloc$tea, "prox", "opp_close")),
+  bloc_p = p_txt(wald_diff(m_bloc$tea, "prox", "opp_close")),
   tan = inl(est(m_partner$tea, "tan_close")), lib = inl(est(m_partner$tea, "lib_close")),
   gov_voters = inl(est(m_within$gov_voters$tea, "prox")), opp_voters = inl(est(m_within$opp_voters$tea, "prox")),
   no_reminder = inl(est(m_within$no_reminder$tea, "prox")), n_no_reminder = nobs(m_within$no_reminder$tea),
@@ -681,4 +715,133 @@ rv <- list(
   n_gov_voters = sum(d$gov_voter %in% 1), n_opp_voters = sum(d$gov_voter %in% 0),
   n_none = sum(d$reminder == "None")
 )
+
+# Abstract: abstract.txt may contain \Sexpr{} calls; fill them in here.
+fill_sexpr <- function(file, env = parent.frame()) {
+  s <- paste(readLines(file, encoding = "UTF-8", warn = FALSE), collapse = " ")
+  m <- gregexpr("\\\\Sexpr\\{[^}]*\\}", s)
+  regmatches(s, m) <- list(vapply(regmatches(s, m)[[1]], function(e)
+    as.character(eval(parse(text = sub("^\\\\Sexpr\\{(.*)\\}$", "\\1", e)), envir = env)), ""))
+  s
+}
+abstract_tex <- fill_sexpr("abstract.txt")
+
+## ---- word-count -------------------------------------------------------------
+
+# Dynamic word count. Each time the .rnw is knitted, a knitr document hook counts
+# the words of the finished LaTeX and fills in \wordcount on the cover page; the
+# counts are also written to build/word_count.txt.
+#   Main text: Introduction to Conclusion, with section titles, footnotes,
+#     in-text citations as printed (names and year), figure and table captions,
+#     table notes and the tables themselves (read from build/).
+#   Display equations are not counted; each piece of inline math counts as one word.
+#   References: the reference list from the .bbl of the last biber run.
+
+wc_tokens <- function(s) {
+  s <- gsub("\\\\\\\\", " ", s)                       # line breaks
+  s <- gsub("---", " ", s, fixed = TRUE)              # em dashes join no words
+  s <- gsub("\\\\[a-zA-Z@]+\\*?", " ", s)             # remaining commands (arguments kept)
+  s <- gsub("\\\\.", " ", s)                          # escaped characters: \% \& \,
+  s <- gsub("[{}&~]", " ", s)
+  tok <- strsplit(s, "[[:space:]]+")[[1]]
+  sum(grepl("[[:alnum:]]", tok))
+}
+
+# Number of words a citation of each bibliography key prints (authoryear style,
+# at most two names): "Bermeo 2016", "Levitsky and Ziblatt 2018", "Luo et al. 2023".
+wc_cite_words <- local({
+  bib <- paste(readLines("Dem_Backsliding_2.bib", encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  entries <- strsplit(bib, "\n@", fixed = TRUE)[[1]]
+  brace_value <- function(e, field) {
+    st <- regexpr(paste0("\\b", field, "\\s*=\\s*\\{"), e, perl = TRUE)
+    if (st < 0) return(NA_character_)
+    i <- st + attr(st, "match.length"); depth <- 1; j <- i
+    while (depth > 0 && j <= nchar(e)) {
+      ch <- substr(e, j, j); depth <- depth + (ch == "{") - (ch == "}"); j <- j + 1
+    }
+    substr(e, i, j - 2)
+  }
+  out <- vapply(entries, function(e) {
+    who <- brace_value(e, "author"); if (is.na(who)) who <- brace_value(e, "editor")
+    if (is.na(who)) return(3)
+    nm <- trimws(strsplit(who, "\\s+and\\s+")[[1]])
+    fam <- vapply(nm, function(x) if (grepl("^\\{.*\\}$", x)) x else if (grepl(",", x)) sub(",.*", "", x)
+                  else sub(".*\\s", "", x), "")
+    fw <- vapply(fam, wc_tokens, 1)
+    unname(if (length(nm) == 1) fw[1] + 1 else if (length(nm) == 2) fw[1] + fw[2] + 2 else fw[1] + 3)
+  }, 1)
+  names(out) <- sub("^@?[A-Za-z]+\\{([^,]+),.*", "\\1", sub("\n.*", "", entries))
+  out
+})
+
+wc_text <- function(s) {
+  s <- gsub("(?<!\\\\)%[^\n]*", "", s, perl = TRUE)                                    # comments
+  s <- gsub("\\\\begin\\{(equation|align|gather|multline)(\\*?)\\}.*?\\\\end\\{\\1\\2\\}", " ", s, perl = TRUE)
+  s <- gsub("\\\\\\[.*?\\\\\\]", " ", s, perl = TRUE)                                  # display math
+  s <- gsub("\\$[^$]+\\$", " M ", s)                                                    # inline math
+  # Tables: count the cells of every \input{build/...} table.
+  m <- gregexpr("\\\\input\\{(build/[^}]+)\\}", s)
+  regmatches(s, m) <- list(vapply(regmatches(s, m)[[1]], function(x) {
+    f <- sub("\\\\input\\{(.*)\\}", "\\1", x)
+    n <- if (file.exists(f)) wc_text(paste(readLines(f, encoding = "UTF-8", warn = FALSE), collapse = " ")) else 0
+    paste(rep("w", n), collapse = " ")
+  }, ""))
+  # Citations, as printed.
+  cite_re <- "\\\\(?:[pP]aren|[tT]ext|foot|)cite(\\*?)((?:\\[[^]]*\\]){0,2})\\{([^}]*)\\}"
+  m <- gregexpr(cite_re, s, perl = TRUE)
+  regmatches(s, m) <- list(vapply(regmatches(s, m)[[1]], function(x) {
+    p <- regmatches(x, regexec(cite_re, x, perl = TRUE))[[1]]
+    keys <- trimws(strsplit(p[4], ",")[[1]])
+    n <- if (p[2] == "*") length(keys) else sum(ifelse(is.na(wc_cite_words[keys]), 3, wc_cite_words[keys]))
+    n <- n + wc_tokens(gsub("[][]", " ", p[3]))
+    paste(rep("w", n), collapse = " ")
+  }, ""))
+  s <- gsub("\\\\[cC]ref\\{([^}]*)\\}", " w w ", s)                                     # "Table 1"
+  s <- gsub("\\\\(eq)?ref\\{[^}]*\\}", " w ", s)
+  s <- gsub("\\\\(label|includegraphics|input|setlength|setcounter|vspace|hspace|thispagestyle)\\*?(\\[[^]]*\\])?(\\{[^}]*\\})*", " ", s)
+  s <- gsub("\\\\(begin|end)\\{[^}]*\\}(\\[[^]]*\\])?(\\{[^}]*\\})?", " ", s)
+  wc_tokens(s)
+}
+
+wc_refs <- function(bbl) {
+  if (!file.exists(bbl)) return(NA_integer_)
+  l <- readLines(bbl, encoding = "UTF-8", warn = FALSE)
+  l <- gsub("\\\\bibrangedash\\s*", "-", l); l <- gsub("\\\\bibnamedelim[a-z]*", " ", l)
+  keep <- c(sub(".*\\b(family|given)=\\{(.*)\\},?\\}*%?$", "\\2", grep("^\\s*(family|given)=\\{", l, value = TRUE)),
+            sub("^\\s*\\\\field\\{[a-z]+\\}\\{(.*)\\}$", "\\1",
+                grep("^\\s*\\\\field\\{(title|subtitle|journaltitle|booktitle|maintitle|volume|number|year|pages|edition|note|howpublished|type|series)\\}", l, value = TRUE)),
+            sub("^\\s*\\{(.*)\\}%$", "\\1", grep("^\\s*\\{[^{}]*\\}%$", l, value = TRUE)))
+  sum(vapply(keep, wc_tokens, 1))
+}
+
+word_count <- function(doc) {
+  between <- function(a, b) {
+    i <- regexpr(a, doc, fixed = TRUE); j <- regexpr(b, doc, fixed = TRUE)
+    if (i < 0 || j < 0) "" else substr(doc, i, j - 1)
+  }
+  wc <- c(abstract = wc_text(between("\\begin{abstract}", "\\end{abstract}")),
+          main = wc_text(between("\\section{Introduction}", "\\printbibliography")),
+          references = wc_refs("Dem_Backsliding_2.bbl"),
+          appendix = wc_text(between("\\appendix", "\\end{document}")))
+  wc
+}
+
+local({
+  placeholder <- "[word count is filled in when the .rnw is knitted]"
+  old_doc <- knitr::knit_hooks$get("document")
+  knitr::knit_hooks$set(document = function(x) {
+    if (is.function(old_doc)) x <- old_doc(x)
+    doc <- paste(x, collapse = "\n")
+    if (!grepl(placeholder, doc, fixed = TRUE)) return(x)
+    wc <- word_count(doc)
+    f <- function(n) if (is.na(n)) "n/a" else format(n, big.mark = ",")
+    txt <- sprintf("%s words (main text with notes, citations, captions and tables); %s with references. Abstract: %s words. Appendix: %s words.",
+                   f(wc[["main"]]), f(wc[["main"]] + wc[["references"]]), f(wc[["abstract"]]), f(wc[["appendix"]]))
+    writeLines(c(paste0("Word count (", format(Sys.time(), "%Y-%m-%d %H:%M"), ")"),
+                 paste(names(wc), wc, sep = ": "),
+                 paste("main + references:", wc[["main"]] + wc[["references"]])), "build/word_count.txt")
+    message("Word count: ", txt)
+    sub(placeholder, txt, doc, fixed = TRUE)
+  })
+})
 ## ----

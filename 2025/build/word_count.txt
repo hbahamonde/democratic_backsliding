@@ -1,0 +1,6 @@
+Word count (2026-12-16 18:29)
+abstract: 201
+main: 9139
+references: 2206
+appendix: 1677
+main + references: 11345
