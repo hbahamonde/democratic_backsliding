@@ -36,19 +36,20 @@
 
 \title{\textbf{\input{title.txt}\unskip}}
 
-\author[1]{\textsc{Hector Bahamonde}}
-\author[2]{\textsc{Andrea Canales}}
-\author[3]{\textsc{Inga Saikkonen}}
-\author[4]{\textsc{Mart Trasberg}}
+\author[1,2]{\textsc{Hector Bahamonde}}
+\author[3]{\textsc{Andrea Canales}}
+\author[4]{\textsc{Inga Saikkonen}}
+\author[5]{\textsc{Mart Trasberg}}
 \affil[ ]{\small
   \href{mailto:hector.bahamonde@utu.fi}{hector.bahamonde@utu.fi} \,|\,
   \href{mailto:andrea.canales@uoh.cl}{andrea.canales@uoh.cl} \,|\,
   \href{mailto:inga.saikkonen@abo.fi}{inga.saikkonen@abo.fi} \,|\,
   \href{mailto:mart.trasberg@tec.mx}{mart.trasberg@tec.mx} \vspace{0.6cm}}
 \affil[1]{Senior Researcher, INVEST Research Flagship Centre, University of Turku, Finland}
-\affil[2]{Assistant Professor, O'Higgins University, Chile}
-\affil[3]{Senior University Lecturer, {\AA}bo Akademi University, Finland}
-\affil[4]{Assistant Professor of Political Science, Tecnol\'ogico de Monterrey, Mexico}
+\affil[2]{Project Researcher, Social Science Research Institute, {\AA}bo Akademi University, Finland}
+\affil[3]{Assistant Professor, O'Higgins University, Chile}
+\affil[4]{Senior University Lecturer, {\AA}bo Akademi University, Finland}
+\affil[5]{Assistant Professor of Political Science, Tecnol\'ogico de Monterrey, Mexico}
 \date{\today}
 
 \begin{document}
