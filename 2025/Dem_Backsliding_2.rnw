@@ -1,783 +1,538 @@
 % !Rnw weave = knitr
 % !TeX program = pdflatex
 
-%========================
-% paper.tex
-%========================
 \documentclass[11pt]{article}
 
-%---- Page & fonts
+%---- Page and fonts
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\DeclareUnicodeCharacter{2013}{--}   % en dash
-\DeclareUnicodeCharacter{2014}{---}  % em dash
-\DeclareUnicodeCharacter{2212}{-}    % unicode minus
 \usepackage{lmodern}
 \usepackage[american]{babel}
 \usepackage{microtype}
 \usepackage{authblk}
+\usepackage{setspace}
+\onehalfspacing
 
-
-\usepackage{tabularray}
-\UseTblrLibrary{booktabs}
-\UseTblrLibrary{siunitx} % tinytable uses \num from siunitx; you already load siunitx
-% also add this to be safe for the multiplication sign in labels
-\DeclareUnicodeCharacter{00D7}{\times}
-
-%---- Math & symbols
-\usepackage{amsmath, amssymb, mathtools}
-\usepackage{bbm}          % for \mathbbm{1} indicator
-\usepackage{siunitx}
-\usepackage{dcolumn}   % needed for stargazer's D{.}{.}{-3} columns
-\usepackage{csquotes}  % recommended with biblatex (silences that warning)
-
-%---- Graphics, tables, floats
+%---- Math, tables, figures
+\usepackage{amsmath, amssymb, amsthm, mathtools}
 \usepackage{graphicx}
-\graphicspath{{fig/}{figures/}{build/}} % adjust as needed
 \usepackage{booktabs, threeparttable}
 \usepackage{caption}
-\usepackage{subcaption}
+\captionsetup{font=small, labelfont=bf}
 \usepackage{float}
 \usepackage{placeins}
-\usepackage{tikz}
-\usetikzlibrary{decorations.pathreplacing}
+\usepackage{enumitem}
+\usepackage{csquotes}
 
+\newtheorem{proposition}{Proposition}
+\newtheorem*{remark}{Remark}
 
-%---- % Allows abstract customization
-\usepackage{abstract} 
-\renewcommand{\abstractnamefont}{\normalfont\bfseries} % Set the "Abstract" text to bold
-%\renewcommand{\abstracttextfont}{\normalfont\small\itshape} % Set the abstract itself to small italic text
-
-
-
-%---- Links & clever refs
+%---- Links and references
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalize,noabbrev]{cleveref}
+\usepackage[backend=biber, style=authoryear, dashed=false, doi=false, isbn=false, url=false, eprint=false, maxcitenames=2, uniquelist=false, uniquename=false]{biblatex}
+\addbibresource{Dem_Backsliding_2.bib}
 
-%---- Citations & bib
-\usepackage[backend=biber,style=authoryear,dashed=false,doi=false,isbn=false,url=false,arxiv=false]{biblatex}
-\addbibresource{/Users/hectorbahamonde/Bibliografia_PoliSci/library.bib}  % your .bib file
-\addbibresource{/Users/hectorbahamonde/Bibliografia_PoliSci/Bahamonde_BibTex2013.bib}  % your .bib file
-\addbibresource{/Users/hectorbahamonde/research/democratic_backsliding/2025/Dem_Backsliding_2.bib}  % your .bib file
+\title{\textbf{\input{title.txt}\unskip}}
 
-
-%---- Custom macros (edit as you like)
-\newcommand{\govdist}{\texttt{Government distance}}
-\newcommand{\govclose}{\texttt{gov\_closeness\_w\_01}}
-\newcommand{\techno}{\texttt{Technocracy}}
-\newcommand{\demsat}{\texttt{Q8\_1}}      % democratic satisfaction
-\newcommand{\trustpol}{\texttt{Q9\_4}}    % trust in Finnish politicians
-\newcommand{\ind}[1]{\mathbbm{1}\!\left\{#1\right\}}
-
-\vspace{-1cm}\title{\textbf{\input{title.txt}\unskip}} % Article title
-
-% --- Authors (emails on one line)
 \author[1]{\textsc{Hector Bahamonde}}
 \author[2]{\textsc{Andrea Canales}}
 \author[3]{\textsc{Inga Saikkonen}}
 \author[4]{\textsc{Mart Trasberg}}
-
-% one-line email row (no superscript)
 \affil[ ]{\small
-  \href{mailto:hector.bahamonde@utu.fi}{hector.bahamonde@utu.fi} \,|\, 
-  \href{mailto:andrea.canales@uoh.cl}{andrea.canales@uoh.cl} \,|\, 
-  \href{mailto:inga.saikkonen@abo.fi}{inga.saikkonen@abo.fi} \,|\, 
-  \href{mailto:mart.trasberg@tec.mx}{mart.trasberg@tec.mx} \vspace{1cm}
-}
-
-
-
-\affil[1]{Senior Researcher, University of Turku, Finland}
+  \href{mailto:hector.bahamonde@utu.fi}{hector.bahamonde@utu.fi} \,|\,
+  \href{mailto:andrea.canales@uoh.cl}{andrea.canales@uoh.cl} \,|\,
+  \href{mailto:inga.saikkonen@abo.fi}{inga.saikkonen@abo.fi} \,|\,
+  \href{mailto:mart.trasberg@tec.mx}{mart.trasberg@tec.mx} \vspace{0.6cm}}
+\affil[1]{Senior Researcher, INVEST Research Flagship Centre, University of Turku, Finland}
 \affil[2]{Assistant Professor, O'Higgins University, Chile}
 \affil[3]{Senior University Lecturer, {\AA}bo Akademi University, Finland}
-\affil[4]{Assistant Professor of Political Science, School of Social Sciences and Government, Tecnol\'ogico de Monterrey, Mexico}
-
-% \href{http://www.hectorbahamonde.com}{\texttt{www.HectorBahamonde.com}}
-% \href{https://sites.google.com/view/andrea-canales-g/home}{\texttt{sites.google.com/view/andrea-canales-g/home}}
-% \href{https://research.abo.fi/en/persons/inga-saikkonen}{\texttt{research.abo.fi/en/persons/inga-saikkonen}}
-% \href{https://sites.google.com/view/marttrasberg/home}{\texttt{sites.google.com/view/marttrasberg/home}}
-
-
-\newcommand{\dpartial}[2]{\frac{\partial #1}{\partial #2}}
-
-
+\affil[4]{Assistant Professor of Political Science, Tecnol\'ogico de Monterrey, Mexico}
 \date{\today}
 
 \begin{document}
 
-\hypersetup{pageanchor=false}
+<<knitr-options, include=FALSE>>=
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, cache = FALSE,
+                      fig.align = "center", fig.path = "figure/", dev = "pdf")
+options(scipen = 999)
+knitr::read_chunk("Dem_Backsliding_2.r")
+@
+
+<<setup, include=FALSE>>=
+@
+<<data, include=FALSE>>=
+@
+<<theory-figure, include=FALSE>>=
+@
+<<descriptives, include=FALSE>>=
+@
+<<main-models, include=FALSE>>=
+@
+<<government-specificity, include=FALSE>>=
+@
+<<attention, include=FALSE>>=
+@
+<<beyond-checks, include=FALSE>>=
+@
+<<robustness, include=FALSE>>=
+@
+<<inline, include=FALSE>>=
+@
 
 \maketitle
+\thispagestyle{empty}
 \begingroup
 \renewcommand\thefootnote{}%
-\footnotetext[0]{\textbf{Authors are listed in alphabetical order; all authors contributed equally.}
-We would like to thank Juha Ylisalo and Aki Koivula for their comments and suggestions. All errors are our own. This research was supported by the Research Council of Finland (grant \#316897). Replication code accompanies the manuscript; access to the survey data is subject to the panel provider's applicable data-sharing terms.}
+\footnotetext{Authors are listed in alphabetical order; all authors contributed equally. We thank Juha Ylisalo and Aki Koivula for comments. This research was supported by the Research Council of Finland (grant \#316897). Replication code accompanies the manuscript.}
 \endgroup
 \setcounter{footnote}{0}
 
-\thispagestyle{empty}
-
-
-
-<<setup, include=FALSE>>=
-# Fail fast if knitr is missing; install it once *outside* the .Rnw
-if (!requireNamespace("knitr", quietly = TRUE)) {
-  stop("Please install knitr once before compiling: install.packages('knitr')")
-}
-knitr::opts_chunk$set(
-  echo = FALSE, message = FALSE, warning = FALSE,
-  fig.align = "center", fig.width = 6, fig.height = 4,
-  cache = FALSE
-)
-options(scipen = 999)  # large enough; avoids overflows or odd behavior
-@
-
-
-
-<<echo=FALSE, cache=FALSE, warning=FALSE, message=FALSE>>=
-knitr::read_chunk('/Users/hectorbahamonde/research/democratic_backsliding/2025/Dem_Backsliding_2.r')
-@
-
-<<loadings, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='loadings'>>=
-
-@
-
-<<reg_table, include=FALSE, eval=TRUE, ref.label='reg_table'>>=
-
-@
-
-<<reg_table_ologit, include=FALSE, eval=TRUE, ref.label='reg_table_ologit'>>=
-
-@
-
-<<align, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='align'>>=
-
-@
-
-<<vote_status, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='vote_status'>>=
-
-@
-
-<<audit, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='audit'>>=
-
-@
-
-<<descriptives, include=FALSE, cache=FALSE, eval=TRUE, error=FALSE, results='hide', ref.label='descriptives'>>=
-
-@
-
-<<missingness, echo=FALSE, comment=NA, warning=FALSE, message=FALSE, include = FALSE, cache=FALSE, eval=TRUE>>=
-
-@
-
-<<abstract, echo=FALSE, comment=NA, warning=FALSE, message=FALSE, include = FALSE, cache=FALSE, eval=TRUE>>=
-
-@
-
-<<abstract.length, echo=FALSE, comment=NA, warning=FALSE, message=FALSE, include = FALSE, cache=FALSE, eval=TRUE>>=
-
-@
-
-
-%\newpage
-\vspace{-1cm}
 \begin{abstract}
-\input{abstract.txt}\unskip
+\noindent\input{abstract.txt}\unskip
 \end{abstract}
 
-
-
-\vspace*{0.5cm}
-\centerline{\providecommand{\keywords}[1]{\textbf{\textit{Keywords---}} #1} % keywords.  
-\keywords{{\input{keywords.txt}\unskip}}}
-
-
+\vspace{0.3cm}
+\noindent\textbf{\textit{Keywords:}} \input{keywords.txt}\unskip
 
 \clearpage
-\hypersetup{pageanchor=true}
-\pagenumbering{arabic}
 \setcounter{page}{1}
 
+%==============================================================================
 \section{Introduction}
+%==============================================================================
 
-How does proximity to the parties in government relate to citizens' willingness to let independent experts make political decisions? Expert competence can make delegation attractive, but replacing politicians also changes who controls policy and whom citizens can sanction. Because those changes have political consequences, confidence in expertise does not settle whether citizens want experts to exercise authority. The question is therefore not only whether citizens dislike representative politics, but how they evaluate delegation from their own position within it.
+In early 2025 we asked \Sexpr{rv$n} Finns whether \enquote{the government must be able to censor media that are unduly critical of the government.} Finland is not a place where one expects this question to divide anyone. The country receives a perfect score of 100 in Freedom House's ratings \parencite{FreedomHouse2025}, ranks fifth of 180 countries in the World Press Freedom Index \parencite{RSF2025}, and reports some of the highest levels of institutional trust in the OECD \parencite{OECD2024}. Most respondents did reject the idea. But among the fifth of respondents who saw the governing parties as closest to their own political opinions, \Sexpr{rv$q5[["censor"]]} percent agreed. Among the fifth who saw them as furthest away, \Sexpr{rv$q1[["censor"]]} percent did. Half of the former (\Sexpr{rv$q5[["courts"]]} percent), but fewer than one in five of the latter (\Sexpr{rv$q1[["courts"]]} percent), agreed that the government \enquote{should be able to ignore court decisions that it considers politically biased.} And \Sexpr{rv$q5[["stretch"]]} percent of the former, against \Sexpr{rv$q1[["stretch"]]} percent of the latter, agreed that the government should be able to \enquote{stretch the limits of legislation to solve pressing social problems.}
 
-Research already establishes that expert-rule preferences are politically situated. Expertise, elitism, and anti-politics are distinct components of technocratic attitudes, not a single rejection of parties \parencite{BertsouCaramani2022}. Expertise itself can serve ideological goals \parencite{Bertsou:2024}, and the competence penalty attached to a minister's party affiliation diminishes among citizens sympathetic to that party \parencite{Marlier2025}. Affective polarization also has different associations with technocratic governance across partisan constituencies \parencite{Engler2026}. These findings rule out assuming that citizens evaluate expertise outside party politics. They instead motivate asking how citizens' relationship to the parties currently exercising power relates to a preference for transferring decision-making authority.
+These three statements describe the toolkit of contemporary backsliding. Democracies now rarely die in coups. They erode through \emph{executive aggrandizement}: elected governments that weaken, one step at a time and usually within the law, the institutions that can challenge them \parencite{Bermeo2016, LevitskyZiblatt2018, HaggardKaufman2021}. Because aggrandizers need votes and act through legal channels, the last line of defense is the public. As \textcite{Svolik2019} asks, when can ordinary people be expected to \enquote{check the authoritarian ambitions of elected politicians}? A large literature has shown that, in polarized democracies, many will not \parencite{Svolik2020, GrahamSvolik2020, Simonovits2022}. Our numbers suggest that the problem is not confined to polarized democracies: even in Finland, citizens' willingness to let the government escape its constraints depends sharply on how close they feel to the government.
 
-Research on representation supplies the relevant distinction. Electoral winners and losers differ in their evaluations of democracy, but a past vote need not capture a citizen's current relationship to an entire multiparty cabinet \parencite{Anderson2005a}. Coalition-wide sympathy already shows stronger associations with democratic satisfaction, efficacy, and institutional trust than binary electoral status \parencite{Erhardt2023}. We extend that question from evaluations of representation to a preference about who should decide. The extension is not automatic: dissatisfaction can favor an alternative to politicians, while the expected policy consequences of delegation can make proximity to those politicians relevant in a different way.
+We argue that this is what one should expect if citizens value checks and balances partly for whom they constrain. Courts, a critical press and legislative scrutiny moderate whoever governs. A citizen who sees the government as close to her own views pays the cost of these checks today and enjoys their protection only if a government she dislikes takes office tomorrow. We formalize this intuition in a simple spatial model. The model yields four predictions: tolerance of aggrandizement should rise with proximity to the government; the relationship should be anchored on the parties in office rather than on partisanship in general; it should be steeper among citizens who believe checks actually bite, such as the politically attentive; and, at any given proximity, it should be higher among citizens whose ideology discounts checks in the first place. In short, incumbency supplies the motive; ideology supplies the license.
 
-We develop a conditional spatial account of this tension. Citizens compare policy expected under elected control with policy expected from experts, while weighing competence benefits and accountability costs. When delegation is expected to shift policy from the elected-control baseline in the government's direction and away from a citizen, greater distance raises the expected policy cost. If experts instead constrain the government or choose policy closer to the citizen, the relationship can weaken or reverse. The formal model specifies these conditions; the survey examines a reduced-form association rather than identifying the expected-policy mechanism.
+Finland is a hard case for this argument. It is the archetype of a consensual, high-trust democracy, in which losers have historically been more satisfied with democracy than losers elsewhere \parencite{AndersonGuillory1997} and in which, as Saikkonen and Christensen put it, the \enquote{dangers of democratic deconsolidation may appear even in consensus democracies} \parencite*[127]{SaikkonenChristensen2023}. Since June 2023 it has been governed by a coalition led by the conservative National Coalition Party (KOK) that includes the populist radical-right Finns Party (PS), the Swedish People's Party (RKP) and the Christian Democrats (KD). If an instrumental logic shapes how Finns think about checks on this government, it is unlikely to be absent where trust is lower, polarization deeper and populists stronger.
 
-An original online survey of 1,515 Finnish adults conducted in early 2025 allows us to examine this association in a high-trust multiparty setting. Finland combines an established constituency for expert decision making with coalition government and increasingly salient affective divisions among party blocs \parencite{Soderlund2019,Rapeli2016,Kekkonen2021}. Our outcome asks whether political decisions should be left to independent, non-elected experts instead of politicians. The principal predictor summarizes reported closeness to governing parties, weighted by parliamentary seats. Equally weighted and closest-party measures, parallel party-liking ratings, and reported vote provide alternative comparisons. These measures capture coalition affinity and electoral position; they do not constitute a direct measure of affective polarization.
+Our survey of \Sexpr{rv$n} adults, fielded from \Sexpr{rv$fieldwork}, produces five findings. First, perceived proximity to the governing coalition is by far the strongest predictor of tolerance of executive aggrandizement, with a standardized coefficient more than twice as large as that of any other attitude we measure, including trust, satisfaction with democracy, evaluations of government performance and affective polarization. Second, the association is specific to the governing parties: closeness to opposition parties is unrelated to tolerance, and once proximity is known, whether a respondent voted for a governing party in 2023 adds nothing. Third, within the coalition, the association is concentrated on closeness to its populist radical-right and Christian-conservative members. Fourth, the gradient is steepest among the politically interested and the university-educated, reversing the classic expectation that the most attentive citizens are the most reliable guardians of democratic norms \parencite{McClosky1964}. Fifth, tolerance coexists with professed principle: in the most proximate fifth of the sample, \Sexpr{rv$q5_media_among_censors} percent of those who would let the government censor critical media also agree that it is important for Finland to have a free and politically independent media.
 
-The central result is a modest negative linear association between coalition distance and delegation support conditional on democratic satisfaction, trust in politicians, demographics, and region. It appears with coalition-wide measures in linear and ordered-response models and with party-liking measures, but the closest-party result is less conclusive. Before political-attitude adjustment, the linear association is approximately zero. Nested models and a common-sample specification audit make that dependence explicit. Dissatisfaction and distrust accompany greater coalition distance and greater support for experts, whereas adjusted distance points in the opposite direction; these opposing associations help explain the flat descriptive relationship without establishing separate causal pathways.
+The paper makes three contributions. It moves the study of winners and losers from diffuse support, typically measured by satisfaction with democracy \parencite{Anderson2005, SinghMayne2023}, to the specific institutions that aggrandizers target, and from a binary vote-based classification to a continuous measure of proximity to a multiparty coalition. It shows that partisan double standards about checks, documented mainly in polarized two-party or presidential systems \parencite{Singer2018, BartelsKramon2020, Simonovits2022}, appear in one of the world's most consensual democracies. And it offers a simple model that ties the spatial logic of proximity to institutional preferences, explains why attention sharpens rather than softens the gradient, and clarifies what a cross-section can and cannot say about whether supporters of a governing populist party are reacting to incumbency or to ideology \parencite{vanderBrug2021}.
 
-The evidence also limits the contribution. The government--opposition vote comparison does not reproduce the affinity result, and institutional-trust specifications do not establish moderation involving the Bank of Finland. Moreover, contrasts between affinity with governing and opposition parties remain inconclusive, leaving broader party affinity as an alternative interpretation. We therefore do not claim a uniquely incumbent-specific mechanism. The paper extends research on coalition representation to a concrete delegation preference, documents the importance of distinguishing descriptive from adjusted relationships, and uses the formal model to identify the policy expectations a direct mechanism test would need to observe.
+Our data come from a single moment, with a right-leaning government in office. We cannot observe the same citizens under a left-wing government, and the governing coalition includes the parties whose voters are most skeptical of liberal checks. We therefore cannot fully separate incumbency from ideology. We show, however, that the gradient survives controls for ideology, vote choice, performance evaluations, polarization and trust; that it is anchored on the governing bloc rather than on partisanship in general; and that it appears among the voters of each of the six largest parties. Finland's next parliamentary election, due in 2027, offers the natural test.
 
+%==============================================================================
+\section{Executive aggrandizement and the public}
+\label{sec:literature}
+%==============================================================================
 
-\section{Technocratic Delegation, Government Proximity, and Alternative Explanations}
+\subsection{Backsliding from within}
 
-% Short quotations checked against complete texts and published pagination:
-% Caramani 2017 p.62; Marlier et al.2025 p.880; Erhardt 2023 p.210;
-% Engler et al.2026 p.7; Bertsou 2022 (Bring in the experts?) p.265.
+The modal threat to democracy has changed. \textcite{Bermeo2016} shows that open-ended coups, executive coups and blatant election-day fraud have declined since the end of the Cold War, while promissory coups, executive aggrandizement and strategic manipulation of elections have become more common. \Textcite{LuhrmannLindberg2019} describe the resulting \enquote{third wave of autocratization} as one of gradual setbacks under a legal fa\c{c}ade, and \textcite{WaldnerLust2018} emphasize that backsliding takes place \emph{within} regimes, through incremental changes that are hard to date or classify. \Textcite{HaggardKaufman2021} trace a common sequence in which elected rulers capture legislatures, weaken checks on executive power and curtail political and civil liberties. The legal literature has named the same pattern \enquote{abusive constitutionalism} \parencite{Landau2013} and \enquote{autocratic legalism} \parencite{Scheppele2018}, and \textcite{Khaitan2019} shows that it is not confined to young democracies. As \textcite[434]{Helmke2022} put it, \enquote{In contemporary democracies, backsliding typically occurs through legal machinations.}
 
-\subsection{Competence, independence, and the authority to decide}
+The targets are remarkably consistent. \Textcite{LevitskyZiblatt2018} describe aggrandizers who capture the referees (the courts and other oversight bodies), sideline key players (above all the independent media) and rewrite the rules in their favor. In Hungary, the Fidesz supermajority elected in 2010 rewrote the constitutional order within two years, packing and curbing the Constitutional Court and placing loyalists in long-term positions \parencite{Bankuti2012}; \textcite{Vachudova2021} shows that ethnopopulist governments across Europe combined harsh \enquote{us-versus-them} appeals with misinformation and democratic backsliding. Older diagnoses anticipated the same logic: O'Donnell's \parencite*{ODonnell1994} delegative democracy, in which elected presidents treat horizontal accountability as an obstacle to their mandate, and Zakaria's \parencite*{Zakaria1997} illiberal democracy, in which elected governments routinely ignore constitutional limits on their power. The three items at the center of this paper---censoring critical media, ignoring court decisions and stretching the limits of legislation---correspond to these three targets: diagonal accountability through the press, horizontal accountability through the courts, and the rule of law itself. They are the institutional embodiment of Madison's principle that \enquote{Ambition must be made to counteract ambition} \parencite{Madison1788}.
 
-Technocratic delegation differs from consulting experts. Elected officials can use expert advice while retaining authority and electoral responsibility; replacing those officials transfers the right to choose. This distinction matters empirically because preferences for expert participation vary across stages of policymaking: support for expert involvement in policy design or implementation does not imply equivalent support for final decision-making authority \parencite{Bertsou2022Experts}. The item studied here describes the stronger alternative, leaving political decisions to independent, non-elected experts \emph{instead of} politicians. It measures agreement with that proposition, not preferences over every arrangement for incorporating expertise.
+\subsection{The public as a check, and why it fails}
 
-The attraction of that alternative rests on a distinctive justification of authority. Party government allows competing interests to be represented through competing programs; technocracy claims that sound decisions can be identified through \enquote{rational speculation and scientific procedures} \parencite[62]{Caramani:2017}. On this view, expertise promises to resolve disagreement through knowledge rather than partisan confrontation. Yet knowing more about the means of achieving an objective does not determine which objectives should prevail or who should bear a policy's costs. A preference for competent administration consequently leaves a question of representation unresolved: whose choices should experts be empowered to make?
+Because aggrandizement proceeds through legal channels and elected majorities, whether it succeeds depends in part on what citizens will tolerate. Theories of self-enforcing democracy locate the ultimate check in the public's willingness to coordinate against transgressions. \Textcite[245]{Weingast1997} argues that democratic stability requires that it be \enquote{in the interests of political officials to respect democracy's limits on their behavior,} which in turn requires citizens to agree on what those limits are and to punish violations. For \textcite[1661]{Fearon2011}, competitive elections become self-enforcing when \enquote{today's losers may win in the future}; for \textcite[10]{Przeworski1991}, \enquote{Democracy is a system in which parties lose elections.} Cross-national evidence suggests that public support matters: \textcite{Claassen2020} finds that higher aggregate support for democracy predicts its subsequent endurance. Whether that support is eroding is contested. \Textcite{FoaMounk2016} warn that citizens of mature democracies have become \enquote{surprisingly open to nondemocratic alternatives,} whereas \textcite{Wuttke2022} find that Europeans continue to endorse self-government.
 
-That unresolved question is obscured if all favorable evaluations of experts are treated as a common disposition. Expertise, elitism, and anti-politics are empirically distinguishable, so a citizen's confidence in specialist knowledge need not entail rejection of party competition \parencite{BertsouCaramani2022}. Nor do doubts about ordinary citizens' competence settle the choice between politicians and experts. In Finnish evidence, such doubts accompany support for both representative and technocratic decision making \parencite{Rapeli:2023}. These doubts are therefore compatible with delegation away from ordinary citizens without uniquely determining its destination. To explain the elected-versus-expert choice, we must also consider what citizens value or expect from elected representation.
+A newer literature asks not whether citizens support democracy in the abstract, but whether they will defend it when doing so is costly. \Textcite{Svolik2019} answers that \enquote{In polarized electorates, voters are willing to trade off democratic principles for partisan interests,} and \textcite{Svolik2020} formalizes why polarization makes the punishment of incumbents incredible. In a candidate-choice experiment, \textcite{GrahamSvolik2020} find that only a small fraction of American voters punish candidates who violate democratic principles when that requires voting for the other party. Across Europe, \textcite{Svolik2023} conclude that \enquote{Europe's authoritarian potential, both overt and hidden, is located on its electorates' far-right flanks.} Partisans in Canada and the United States proved \enquote{willing to choose candidates who would loosen legislative and judicial restraints on the executive} \parencite[901]{Gidengil2022}, and \textcite[1282]{Braley2023} observe that \enquote{citizens are voting away the democracies they claim to cherish,} in part because they fear the other side will dismantle democracy first. Other findings are more reassuring. \Textcite{Carey2022} find that both voters and donors punish candidates who endorse democratic violations irrespective of party, and \textcite{Frederiksen2022} shows that undemocratic behavior costs candidates support across five countries, although competence does not soften the penalty.
 
-Party-specific evaluations provide one reason that choice may vary. In an Austrian experiment, a partisan minister's competence penalty contracts as respondents' sympathy for the minister's party, measured through propensity to vote, rises. The relevant judgment is \enquote{not generic anti-party sentiment, but the sentiment towards a specific party} \parencite[880]{Marlier2025}. Because partisan affiliation also conveys bargaining advantages, removing it can sacrifice something citizens value as well as remove something they dislike. This evidence concerns evaluations of ministers, not a general transfer of authority, but it supplies a premise for the present argument: the appeal of expertise must be assessed relative to citizens' relationship with the elected alternative.
+Even when citizens recognize violations, recognition need not translate into sanctions. In Poland, \textcite[455]{Jacob2025} finds that citizens dislike attacks on electoral institutions, but \enquote{neither the electorate's nor any segment's dissent translates into revised vote choices.} \Textcite[407]{Aarslew2023} shows that \enquote{partisans do not apply double standards when evaluating malpractice,} yet still refuse to defect because they hold the opposing parties in such low esteem. In other cases, citizens avoid the dilemma by redefining democracy: when a politician acts undemocratically to advance policies they like, \enquote{citizens muster up arguments for considering it democratic} \parencite[474]{Krishnarajan2023}. Many voters also hold a majoritarian conception of democracy and \enquote{view popularly elected leaders' actions as inherently democratic} \parencite[36]{Grossman2022}. \Textcite{Wunsch2025} find that respondents with weaker liberal-democratic commitments \enquote{tolerate democratic violations more readily,} and in Hungary \textcite[914]{WunschGessler2023} describe citizens as \enquote{the last bulwark against the systematic dismantling of checks and balances} while showing how unevenly that bulwark holds.
 
-\subsection{Government proximity and the expected policy consequences of delegation}
+Polarization is the most common explanation for these failures. Affectively polarized partisans oppose constitutional protections when their party governs and support them when it does not \parencite{Kingzette2021}; polarization predicts support for undemocratic politicians across countries \parencite{Orhan2022}; and elite cues can move citizens' views of democratic norms \parencite{Clayton2021, Fossati2022}. Yet experimental reductions in affective polarization do not make Americans more committed to democratic norms \parencite{Broockman2023}, and in Hungary a long episode of backsliding has produced a government--opposition \enquote{democratic divide} in which polarization may help to unite the opposition around democracy \parencite{GesslerWunsch2025}. This raises a question our study can address: does tolerance of aggrandizement require polarization, or does it follow from something more basic---who holds power?
 
-Losers' consent supplies a starting point: citizens' experience of representation is related to their acceptance and evaluation of political authority \parencite{Anderson2005a}. In a multiparty cabinet, however, past electoral success and current government affinity need not coincide. A voter can support a junior coalition partner while remaining distant from the other cabinet parties, or feel close to a governing party without having voted for it. A binary vote classification loses these differences and cannot track changes in affinity between elections.
+\subsection{Winners, losers and the instrumental value of checks}
 
-The appropriate comparison therefore encompasses the coalition rather than only a citizen's chosen party. A seat-weighted sympathy measure already has this rationale: \enquote{it captures representation by the entire government coalition} \parencite[210]{Erhardt2023}. Its stronger associations with democratic satisfaction, efficacy, and trust than those of retrospective winner--loser status show the value of a graded comparison. They do not determine whether those same citizens want to give experts political authority. Satisfaction concerns an evaluation of existing representation; delegation concerns replacing its decision maker. The latter comparison additionally depends on the alternative's expected competence, accountability, and policy.
+One of the best-established regularities in political behavior is that electoral winners are more satisfied with democracy than losers \parencite{AndersonGuillory1997, Anderson2005, NadeauBlais1993, BlaisGelineau2007, Singh2012, Esaiasson2011}; \textcite{SinghMayne2023} count hundreds of studies of satisfaction with democracy. Recent work shows that \enquote{winning} is a matter of degree. Satisfaction depends on ideological distance from the government \parencite{Curini2012} and on whether citizens subjectively feel that their side won \parencite{Plescia2019, Stiers2018}. Using Dutch panel data, \textcite[202]{Erhardt2023} measures \enquote{how close citizens are to the government coalition as a whole} and finds that representation by the government raises satisfaction, efficacy and trust. Our proximity measure follows this lead.
 
-Having a party attachment also does not determine a citizen's relationship to the elected alternative: the preferred party may sit outside the cabinet. Finnish research already considers general party attachment alongside dissatisfaction with representative politics \parencite{Bengtsson2009,Rapeli2016}. Distinguishing affinity with the parties in power therefore sharpens that representation comparison rather than introducing partisanship as a new explanation. Whether its association is uniquely incumbent-specific remains an empirical question.
+Satisfaction, however, is a summary judgment of how democracy works, not a view about which constraints a government should face. A smaller literature studies preferences over institutions directly and finds them strikingly instrumental. Citizens support referendums when they expect to win them \parencite{Werner2020, LandwehrHarms2020}, and losers' support for referendums falls after they lose \parencite{Brummel2020}. Applied to checks on the executive, the same logic predicts that winners should want fewer of them. \Textcite[1754]{Singer2018} shows that Latin Americans who voted for the ruling party, or who think the economy is doing well, are more \enquote{willing to let the president bypass the legislature and court.} In 34 African countries, \enquote{presidential co-partisans are less supportive of horizontal judicial power over the president} \parencite[144]{BartelsKramon2020}. In Europe and Ukraine, \enquote{Winners and losers of elections have different stakes in protecting democratic institutions,} so that \enquote{citizens' support for checks and balances is contingent and volatile} \parencite[1271]{MazepusToshkov2022}. In Brazil, Bolsonaro's election \enquote{exacerbated their tolerance for institutional ruptures such as executive-led coups} among his supporters \parencite[261]{Cohen2023}, and in the United States \enquote{support for norm-eroding policies increases when their own party is in power} \parencite[1806]{Simonovits2022}, while \enquote{the public constraint on presidential unilateral action is far from automatic} \parencite[335]{ChristensonKriner2017}. Such findings sit uneasily with the classic view that institutions such as courts enjoy diffuse support that insulates them from dissatisfaction with particular outputs \parencite{Easton1975, Gibson1998}.
 
-These considerations can point in different directions. Distrust of politicians can make expert authority attractive as an alternative to elected control \parencite{BertsouPastorella2017}. At the same time, citizens may anticipate that delegated policy would favor actors or objectives they oppose. The resulting policy cost is relative to what they expect politicians to do, not simply to how much they dislike the government. A coalition's preferred position can differ from policy under elected control because bargaining, parliamentary constraints, and existing commitments limit what it can implement.
+Formal theory has begun to explain why voters might consent to the erosion of the constraints that protect them. In \textcite{Acemoglu2013}, voters dismantle checks because checks make politicians cheaper for organized elites to influence; in \textcite{Aghion2004}, societies choose how far to insulate leaders from checks by trading off the risk of abuse against the risk of gridlock. \Textcite[105]{LuoPrzeworski2023} show that backsliding can occur when \enquote{citizens knowingly consent to erosion of democracy because they find the incumbent highly appealing.} \Textcite[71]{GrilloPrato2023} show that \enquote{backsliding can occur even when most citizens and most politicians intrinsically value democracy,} and \textcite[1272]{Chiopris2025} that \enquote{citizen support for incumbents can give rise to democratic backsliding} when citizens are uncertain about the incumbent's intentions. Our model is simpler than these. It isolates the one feature they share---citizens evaluate checks partly by their effect on the policies of the government in office---and derives what that implies for the cross-sectional pattern of tolerance.
 
-The spatial argument makes this counterfactual explicit. When delegation shifts expected policy from the elected-control baseline in the coalition's direction and away from a citizen, greater distance raises the expected policy cost. When experts instead constrain the government or choose policy closer to the citizen, distance need not reduce support for delegation. This conditional logic allows confidence in expertise to coexist with opposition to transferring authority. It also explains why distance need not have a single unconditional association: distance can accompany dissatisfaction that favors delegation while entering the policy comparison in the opposite direction.
+Three gaps remain. Most evidence comes from presidential systems or from highly polarized cases---the United States, Latin America, Hungary, Poland, Ukraine---in which winning means control of the executive by one party. We know much less about consensual parliamentary democracies governed by multiparty coalitions, where \enquote{winning} is shared and diffuse. Most studies also rely on a binary classification of winners and losers based on vote choice, which cannot distinguish a lukewarm supporter of a governing party from an enthusiast. Finally, when evidence of incumbent-aligned tolerance comes from countries governed by populists, it is unclear whether it reflects incumbency or the illiberal views of populist voters, as \textcite[131]{vanderBrug2021} note in asking whether the pattern is \enquote{an incumbency effect and not an ideology effect.}
 
-\subsection{Party affect and alternative explanations}
+\subsection{Populists in power}
 
-Partisan conflict offers a related but distinct explanation. Affective polarization concerns relative evaluations of partisan in-groups and out-groups, rather than uniformly negative feelings toward parties \parencite{Reiljan2020}. Citizens who dislike political opponents may prefer experts because expert governance promises to bypass confrontation. That implication is not uniform across constituencies, however: the association between affective polarization and technocratic governance differs by party. The authors interpret this pattern as suggesting that governance preferences are \enquote{not fully detached from the elite level} \parencite[7]{Engler2026}, without identifying a causal effect of elite framing. The desire to escape conflict thus cannot be assumed to generate the same institutional preference for every partisan public.
+The question matters because populist parties increasingly govern. In Mudde's \parencite*{Mudde2004} definition, populism is a thin-centered ideology that pits a pure people against a corrupt elite and holds that politics should express the general will of the people. Its tension with liberal democracy follows directly: if the government embodies the will of the people, courts, independent media and opposition parties are at best obstacles and at worst enemies \parencite{Muller2016, Mudde2007}. Citizens differ in the extent to which they hold such views \parencite{Akkerman2014, RoviraKaltwasser2020}, and authoritarian and populist voters are \enquote{more willing to trade off policy representation against support for liberal democracy} \parencite[39]{LewandowskyJankowski2023}.
 
-Coalition affinity addresses a different relationship: how close a citizen feels to the parties currently exercising power. A person can dislike every governing party without being affectively polarized, and can be polarized while liking both governing and opposition parties within a preferred bloc. Our supplementary liking measure does not establish the requisite in-group--out-group contrast and should not be relabeled as affective polarization. It instead checks whether the coalition-affinity pattern extends from reported closeness in political opinions to feelings toward those same parties.
+In office, \enquote{populist parties consistently pursued policies that clashed with fundamental tenets of liberal democracy} \parencite[343]{AlbertazziMueller2013}. Cross-national studies find that populists in government lower the quality of democracy, especially its liberal components, whereas populists in opposition can act as a corrective \parencite{HuberSchimpf2016, RuthLovellGrahn2023}. Radical-right populist parties have moved into the mainstream of Western European politics, often as junior coalition partners \parencite{AkkermanDeLange2016}. The Finns Party is a case in point. Founded in 1995 as the successor to the agrarian-populist Finnish Rural Party, it is now classified as a populist radical-right party with \enquote{Finnishness} as its pivotal concept \parencite{Arter2010}. Like its Nordic counterparts it has converged on a profile that is \enquote{socioeconomically centrist and socioculturally authoritarian} \parencite[215]{JungarJupskas2014}, and its supporters have built an ecosystem of countermedia that contests mainstream epistemic authorities \parencite{YlaAnttila2018}. Its entry into government in 2023 makes Finland a setting in which a populist party governs alongside mainstream partners---a configuration in which the incumbency and ideology accounts make partly different predictions.
 
-Nor is coalition affinity the only source of political content in technocratic preferences. Support for expertise and elitism can coexist with substantive ideological commitments \parencite{Bertsou:2024}; generalized party affinity, beliefs about citizen competence, and stable institutional preferences may also produce the observed relationship. Because governing-party ratings can reflect broader feelings toward parties, an association with those ratings alone does not establish an incumbent-specific explanation. We therefore compare governing- and opposition-party affinity in the supplementary audit and treat the expected-policy mechanism as one conditional interpretation rather than an identified causal process.
+\subsection{Principles, applications and the attentive public}
 
-\subsection{Observable expectations and institutional evaluations}
+Finally, our argument speaks to an old finding about how citizens apply democratic principles. \Textcite{ProthroGrigg1960} showed that Americans agreed almost universally on abstract democratic principles but disagreed widely on their application to concrete cases. \Textcite[361]{McClosky1964} reported Dahl's conjecture that \enquote{agreement on democratic norms is greater among the politically active and aware} and found that political elites were indeed more committed to democratic procedures than the general public. The implication, which remains influential, is that the most attentive citizens are the most reliable guardians of democratic norms.
 
-The formal argument distinguishes the government's position from the position citizens expect experts to adopt. A direct test would measure a named expert body's perceived policy location and independence together with policy expected under elected control. The survey instead measures coalition affinity and agreement with a generic delegation proposition. Such generic delegation items \enquote{may be simply capturing dissatisfaction} \parencite[265]{Bertsou2022Experts}; it is therefore important to examine coalition affinity alongside evaluations of representative politics without interpreting adjustment as identification of a policy mechanism. Institutional-trust ratings supply further information, but they cannot locate experts in policy space.
+Research on political cognition points the other way. Politically aware citizens are better at connecting their predispositions to the political messages they receive \parencite{Zaller1992}, partisan biases in perception are strong \parencite{Bartels2002}, and motivated reasoning is strongest \enquote{among those with the strongest priors and highest levels of political sophistication} \parencite[755]{TaberLodge2006}. If tolerance of aggrandizement is instrumental, attentive citizens are not necessarily guardians; they may instead be the citizens best able to work out whom checks constrain. Our model gives a third, complementary reason: attentive citizens are more likely to believe that checks actually bite.
 
-This distinction matters because trust and policy proximity describe different judgments. A Cabinet--Bank differential can reflect government approval, monetary-policy preferences, or confidence in independent institutions. The outcome also concerns experts generally, whereas the trust item names one institution with a specific mandate and relationship to the Eurosystem. We therefore treat the Bank analyses as exploratory institutional evaluations and retain them in the appendix. Their interpretation does not determine the primary coalition-distance result.
+%==============================================================================
+\section{A simple model of instrumental checks}
+\label{sec:model}
+%==============================================================================
 
-The argument yields two explicit expectations. H1 concerns the central spatial configuration in which delegated policy moves toward government relative to elected control. H2 concerns directly perceived expert policy, which the present survey does not observe:
+Consider a one-dimensional policy space. The government ($G$) has ideal point $0$ and its main rival, the alternative government ($R$), has ideal point $r>0$. Citizen $i$ has ideal point $x_i\in[0,r]$ and quadratic utility $-(p-x_i)^2$ over the policy $p$ that is implemented; her distance from the government is therefore $d_i\equiv x_i$.\footnote{Citizens beyond the government ($x_i<0$) gain even more from aggrandizement than citizens at $x_i=0$ (\cref{app:proofs}).} There are two periods. $G$ governs today and stays in office tomorrow with probability $\pi$; otherwise $R$ governs. Citizens weight tomorrow by $\delta\in[0,1]$.
 
-\begin{quote}
-\textbf{H1 (government distance).} In the central configuration where delegation is expected to move policy toward the governing coalition, respondents farther from the coalition will express less support for technocratic delegation.
-\end{quote}
+Checks and balances---courts, a critical press, legislative scrutiny---moderate whoever governs. Under checks, the incumbent implements its ideal point shifted toward the other side by $m\in(0,r/2)$: $G$ implements $m$ and $R$ implements $r-m$. The parameter $m$ is the \emph{bite} of checks. Executive aggrandizement removes the checks, so that each incumbent implements its ideal point. Two features of aggrandizement are central. It is a decision about institutions, not about policy, and so it is taken behind a veil of uncertainty about who will hold power next. And it is sticky: powers accumulated by one government are inherited by its successors \parencite{Bankuti2012, GinsburgHuq2018}. Finally, citizens may value checks for their own sake. We capture this principled commitment to liberal democracy with $\kappa_i\geq 0$.
 
-\begin{quote}
-\textbf{H2 (perceived policy alignment).} When the citizen and the independent-expert benchmark lie on the same side of government, perceived movement of expert policy toward government makes the relationship between government distance and support for delegation more negative.
-\end{quote}
-
-H1 is evaluated with a reduced-form measure of coalition affinity. H2 states a measurable implication for research that directly observes perceived policy locations. The institutional-trust checks in this study can assess sensitivity to different evaluations of political institutions, but they do not provide a direct test of H2.
-
-
-\section{A Spatial Account of Support for Technocratic Delegation}
-\label{sec:formal-model}
-
-The model describes individual support for delegation rather than an aggregate institutional choice. This matches the survey outcome, which records each respondent's ordered level of agreement with expert rule.
-
-\subsection{Policy locations and perceived alignment}
-
-Consider a one-dimensional policy space. Voter $i$ has ideal point $\theta_i$, the governing coalition has preferred position $\theta_g$, and continued elected--politician control is expected to produce policy $\theta_S$. The coalition's preferred position need not equal policy under elected control, which also reflects coalition bargaining, parliamentary constraints, and existing commitments. Let $m_i$ denote the policy respondent $i$ expects an independent expert to choose in the absence of government influence. These quantities are subjective expectations; the model does not require voters to locate institutions correctly or agree on a neutral expert benchmark.
-
-Let $\alpha_i\in[0,1]$ summarize the degree to which respondent $i$ expects delegated expert policy to track the government. The expected expert policy is
+Comparing citizen $i$'s expected utility with and without checks gives the net value of aggrandizement (derivation in \cref{app:proofs}):
 \begin{equation}
-\theta_{Ei}(\alpha_i)
-=
-(1-\alpha_i)m_i+\alpha_i\theta_g.
-\label{eq:expert-location}
+\Delta_i \;=\; \underbrace{(1+\delta)\,m^2}_{\text{freedom to govern}} \;-\; \underbrace{2m\,(1-\delta+2\delta\pi)\,d_i}_{\text{proximity}} \;-\; \underbrace{2\delta(1-\pi)\,m\,r}_{\text{insurance}} \;-\; \underbrace{\kappa_i}_{\text{principle}} .
+\label{eq:delta}
 \end{equation}
-When $\alpha_i=0$, expected expert policy is $m_i$. When $\alpha_i=1$, the expert is expected to implement the government's position. Intermediate values place expected expert policy between these locations. This parameter concerns perceived policy proximity; it is not equivalent to institutional trust.
+Citizen $i$ tolerates aggrandizement if $\Delta_i+\varepsilon_i>0$, where $\varepsilon_i$ is an idiosyncratic shock, so that tolerance is increasing in $\Delta_i$.\footnote{We state predictions for the latent net value $\Delta_i$. With a linear or locally linear link between $\Delta_i$ and observed tolerance, as in the linear models we estimate, they carry over to observed tolerance.} Each term has a natural interpretation. Removing checks lets the government govern without moderation, which helps citizens close to it (the first two terms); it also frees tomorrow's government, which hurts everyone if that government is the rival (the third term); and it destroys something some citizens value for its own sake (the fourth term). Four predictions follow.
 
-\subsection{Competence, accountability, and individual support}
+\begin{proposition}[Proximity]\label{prop:proximity}
+$\partial\Delta_i/\partial d_i = -2m(1-\delta+2\delta\pi)\leq 0$, with strict inequality unless $\delta=1$ and $\pi=0$. Tolerance of executive aggrandizement rises with proximity to the government.
+\end{proposition}
 
-Delegation can provide a perceived performance benefit while imposing an accountability cost. Let $b_i$ denote voter $i$'s expected competence or performance benefit from expert decision making, and let $c_i$ denote the cost attached to transferring authority away from electorally accountable politicians. Utilities under continued elected control, $S$, and delegation, $D$, are
-\begin{align}
-U_i(S)
-&=
--(\theta_i-\theta_S)^2,
-\label{eq:utility-status-quo}
-\\
-U_i(D)
-&=
-b_i-c_i-(\theta_i-\theta_{Ei}(\alpha_i))^2.
-\label{eq:utility-delegation}
-\end{align}
+\begin{proposition}[Incumbency]\label{prop:incumbency}
+Citizens' views enter \cref{eq:delta} only through their distance from the party in office. The model contains no general taste for partisanship: holding proximity to the government constant, attachment to parties outside government should not raise tolerance.
+\end{proposition}
 
-The latent advantage of delegation is therefore
-\begin{equation}
-\Delta_i
-\equiv
-U_i(D)-U_i(S)
-=
-b_i-c_i
-+
-(\theta_i-\theta_S)^2
--
-(\theta_i-\theta_{Ei}(\alpha_i))^2.
-\label{eq:delegation-advantage}
-\end{equation}
-Voter $i$ prefers delegation when $\Delta_i>0$. Higher expected competence raises support, whereas a larger accountability cost lowers it. Spatial considerations enter through the difference between the loss under continued elected control and the loss under expert rule.
+\begin{proposition}[Attention]\label{prop:attention}
+$\partial^2\Delta_i/\partial d_i\,\partial m = -2(1-\delta+2\delta\pi)\leq 0$. The gradient is steeper the more citizens believe checks bite. Citizens who follow politics closely are more likely to see how courts, the press and parliament constrain the government; for citizens who do not, $m$ is small and proximity matters little.
+\end{proposition}
 
-To connect the model to the five-category survey outcome, let
-\[
-Y_i^*=\Delta_i+\varepsilon_i
-\]
-be latent support for delegation. The observed response $Y_i\in\{1,\ldots,5\}$ satisfies
-\[
-Y_i=k
-\quad\text{if}\quad
-\tau_{k-1}<Y_i^*\leq\tau_k,
-\]
-where $\tau_0=-\infty$, $\tau_5=+\infty$, and the remaining thresholds are ordered. This mapping motivates the ordered-response robustness models. Treating the item as approximately continuous provides a simpler estimate of the same directional associations.
+\begin{proposition}[License]\label{prop:license}
+$\partial\Delta_i/\partial\kappa_i=-1$. At any given proximity, tolerance is higher among citizens who place less intrinsic value on checks. If populist and authoritarian ideologies, which treat checks as illegitimate obstacles to the popular will, lower $\kappa_i$, then the association should be strongest for closeness to governing parties with such ideologies, and closeness to such parties in opposition should raise tolerance less than when they govern.
+\end{proposition}
 
-\subsection{Government distance}
+\begin{remark}[Insurance]
+For $\delta>0$ the gradient flattens as the government's expected tenure shortens: $\partial|\partial\Delta_i/\partial d_i|/\partial\pi=4m\delta\geq 0$. A fully forward-looking citizen ($\delta=1$) who expects the government to lose ($\pi=0$) evaluates checks identically wherever she stands, because every power she grants her side today will pass to the other side tomorrow. This is the logic of self-enforcing democracy \parencite{Przeworski1991, Weingast1997, Fearon2011}. It implies that steep gradients are a sign of short time horizons.
+\end{remark}
 
-Define absolute distance from the government as
-\[
-d_i=|\theta_i-\theta_g|
-\]
-and direction relative to government as
-\[
-s_i=\operatorname{sign}(\theta_i-\theta_g)\in\{-1,+1\}.
-\]
-For voters not located exactly at $\theta_g$,
-\[
-\theta_i=\theta_g+s_i d_i.
-\]
-Holding $b_i$, $c_i$, $\theta_S$, $\theta_g$, $m_i$, and $\alpha_i$ fixed, differentiation of \autoref{eq:delegation-advantage} gives
-\begin{equation}
-\frac{\partial\Delta_i}{\partial d_i}
-=
-2s_i\left[\theta_{Ei}(\alpha_i)-\theta_S\right].
-\label{eq:distance-derivative}
-\end{equation}
+\Cref{fig:theory} illustrates. For a myopic citizen (solid line), only today's government matters, and tolerance falls steadily with distance from it. A forward-looking citizen who expects the government to stay (dashed line) has an even steeper gradient. A forward-looking citizen who expects it to lose (dotted line) has a much flatter one, and is less tolerant wherever she stands.
 
-Equation \eqref{eq:distance-derivative} identifies the condition behind H1. Support for delegation decreases with government distance if and only if
-\begin{equation}
-s_i\left[\theta_{Ei}(\alpha_i)-\theta_S\right]<0.
-\label{eq:negative-distance-condition}
-\end{equation}
-Suppose the government lies to the right of a voter, so $s_i=-1$. Distance lowers support when delegated expert policy is expected to lie to the right of the policy produced under elected control. The mirrored result holds when the government lies to the left of the voter: distance lowers support when delegation is expected to shift policy leftward relative to elected control. In both cases, delegation moves policy in the government's direction and away from the voter.
-
-The result is deliberately conditional. If expected expert policy and the elected-control policy coincide, government distance has no spatial effect. If delegation moves policy toward a citizen distant from government, the derivative is positive. In particular, if $\theta_S=\theta_g$ and independent experts are expected to be closer to that citizen, distance increases support for delegation. A negative sample-level association requires the configuration in \eqref{eq:negative-distance-condition} to be sufficiently prevalent; the survey does not establish that geometry.
-
-\subsection{Perceived government--expert proximity}
-
-The model also clarifies when perceived government--expert proximity should strengthen the distance gradient. Differentiating \eqref{eq:distance-derivative} with respect to $\alpha_i$ yields
-\begin{equation}
-\frac{\partial^2\Delta_i}
-{\partial d_i\,\partial\alpha_i}
-=
-2s_i(\theta_g-m_i)
-=
--2s_i(m_i-\theta_g).
-\label{eq:interaction-derivative}
-\end{equation}
-The cross-partial is negative when
-\begin{equation}
-s_i(m_i-\theta_g)>0.
-\label{eq:negative-interaction-condition}
-\end{equation}
-This condition holds in the central geometry where the voter's ideal point and the independent-expert benchmark lie on the same side of the government. Increasing $\alpha_i$ then pulls expected expert policy away from that side and toward the government, making the relationship between government distance and support for delegation more negative. If the independent-expert benchmark lies on the other side of the government, the interaction can instead be zero or positive.
-
-Equations \eqref{eq:negative-distance-condition} and \eqref{eq:negative-interaction-condition} provide the foundations for H1 and H2. The empirical government-distance index is constructed from party-closeness ratings and does not directly observe $d_i$ or $s_i$. Institutional trust does not observe $\alpha_i$. The negative adjusted distance association can be consistent with H1 without identifying its policy mechanism; a direct test of H2 requires measures of perceived expert policy and the elected-control baseline.
-
-The model shows how competence benefits, accountability costs, expected policy under elected control, and perceived expert location jointly determine support for delegation. The survey evaluates the coalition-affinity association corresponding to H1 and explores institutional evaluations alongside it. It does not identify the model's structural parameters or establish that changes in political distance cause changes in support for expert rule.
-
-\section{Data and Empirical Strategy}
-
-\subsection{Survey and Finnish Institutional Context}
-
-The data come from an original online survey of adults living in Finland, fielded through a Qualtrics panel between January 9 and February 12, 2025. The analysis file contains 1,515 completed interviews. Recruitment used quotas for age, gender, and region of residence. The sample is nevertheless a non-probability panel: quota matching does not give every member of the target population a known probability of selection. We therefore do not apply survey weights or describe the sample as nationally representative. The materials available for this analysis do not include the number of invitations issued, so a conventional response rate cannot be calculated. Item nonresponse is handled through complete-case analysis separately for each model; no observations are removed as outliers.\footnote{The study followed the ethical guidelines for survey research of the Finnish National Board on Research Integrity, including informed consent and respondent anonymity. See \url{https://tenk.fi/en/ethical-review/ethical-review-human-sciences}.}
-
-Finland offers a useful setting in which to examine attitudes toward expert decision-making. It combines comparatively high institutional trust with a multiparty system in which governments normally consist of several parties \parencite{Soderlund2019,Kekkonen2021}. At the time of fieldwork, Prime Minister Petteri Orpo's government comprised the National Coalition Party (KOK), the Finns Party (PS), the Swedish People's Party (RKP), and the Christian Democrats (KD). These parties had won 48, 46, 9, and 5 seats, respectively, in the 2023 parliamentary election.\footnote{For the coalition composition, see the Finnish Government, \url{https://valtioneuvosto.fi/en/frontpage}; for the official election statistics, see Statistics Finland, \url{https://stat.fi/en/statistics/evaa}.} Coalition membership is therefore not equivalent to proximity to a single governing party, which motivates our coalition-level measures below.
-
-The Finnish institutional context also counsels against treating the Bank of Finland as an arm of the Cabinet. The Bank is Finland's national central bank and a member of the Eurosystem. It operates under parliamentary guarantee and supervision, and monetary-policy decisions are made within the Eurosystem rather than by the Finnish government. The Bank's governor is appointed by the President of the Republic on a proposal from the Parliamentary Supervisory Council; other board members are appointed by that council.\footnote{See the Bank of Finland's descriptions of its board and institutional organization at \url{https://www.suomenpankki.fi/en/bank-of-finland/board-and-organisation/board/} and of Eurosystem decision-making at \url{https://www.suomenpankki.fi/en/bank-of-finland/our-strategy/ECB-and-the-eurosystem/decision-making/}.} Respondents may nevertheless evaluate the Bank and the government through a common political lens. For that reason, we examine their relative trust ratings below, while explicitly avoiding the stronger claim that this difference directly measures perceived policy alignment or institutional capture.
-
-The questionnaire also contains an important ordering feature. Respondents first reported their vote in the 2023 parliamentary election. Before answering the technocracy item, voters for coalition parties received a factual reminder identifying the election winners and the governing coalition. Respondents who named an opposition party received a different reminder noting which parties finished behind the two largest parties or lost seats and then identifying the governing coalition. Assignment to these reminders followed reported vote choice and was not randomized. We return to this feature when presenting the direct vote-based comparison: because reminder wording and vote status are perfectly linked for these respondents, that comparison cannot isolate an effect of being an electoral winner or loser.
-
-\subsection{Outcome and Coalition-Distance Measures}
-
-The outcome is agreement with the statement: \enquote{Our country would work better if political decisions were left to independent, non-elected experts instead of politicians.} Responses range from 1 (\emph{strongly disagree}) to 5 (\emph{totally agree}); \enquote{I don't know} is coded as missing. The item is available for 1,397 respondents, with a mean of 3.226 and a standard deviation of 1.177. It captures a general preference for replacing political decision-making with independent expertise. It does not refer specifically to the Bank of Finland, a policy domain, or a particular act of delegation. It may therefore combine several considerations, including perceived competence, dissatisfaction with party politics, a desire to depoliticize conflict, and policy proximity \parencite{Caramani:2017,BertsouPastorella2017,BertsouCaramani2022}.
-
-Our principal explanatory variable is based on the question: \enquote{On a scale of 0--10, how close are the following parliamentary parties to your own political opinions?} Let $C_{ip}\in[0,10]$ denote respondent $i$'s reported closeness to governing party $p$, and let $s_p$ denote that party's parliamentary seat count. For the set $G_i$ of coalition parties rated by respondent $i$, seat-weighted coalition closeness is
-\begin{equation}
-C_i^{W}
-=
-\frac{\sum_{p\in G_i}s_p C_{ip}}
-     {\sum_{p\in G_i}s_p}.
-\label{eq:govclose}
-\end{equation}
-The corresponding measure of coalition distance is
-\begin{equation}
-D_i^{W}=1-\frac{C_i^{W}}{10}.
-\label{eq:govdist}
-\end{equation}
-The respondent-specific denominator in \autoref{eq:govclose} renormalizes the seat weights when one or more coalition-party ratings are missing. The measure is set to missing only when the respondent rated none of the four coalition parties. It is observed for 1,464 respondents and has a mean of 0.629 and a standard deviation of 0.263.
-
-We use two alternatives. The unweighted measure gives each rated coalition party equal importance,
-\begin{equation}
-D_i^{U}
-=
-1-\frac{1}{10}
-\left(
-\frac{\sum_{p\in G_i} C_{ip}}{|G_i|}
-\right),
-\label{eq:govdist-u}
-\end{equation}
-whereas the closest-party measure uses the strongest reported affinity within the coalition,
-\begin{equation}
-D_i^{C}
-=
-1-\frac{\max_{p\in G_i}C_{ip}}{10}.
-\label{eq:govdist-c}
-\end{equation}
-The unweighted and closest-party measures have means of 0.658 and 0.439 and standard deviations of 0.234 and 0.303, respectively. These measures capture reported political affinity with the governing coalition. They do not directly locate respondents and the government on a common policy scale, and they are not measures of electoral winner or loser status. We consequently use the term \emph{coalition distance}, rather than treating the measures as literal ideal-point distances.
-
-For a supplementary measurement check, we construct the same three indices from a parallel item asking how much respondents like each parliamentary party, also on a $0$--$10$ scale. These party-affect indices measure liking rather than proximity of political opinions. Agreement across the two questions therefore shows whether the pattern extends across related forms of coalition affinity; it does not establish an affective-polarization mechanism.
-
-The survey does directly record vote choice in the 2023 parliamentary election. As a complementary measure, respondents who named KOK, PS, RKP, or KD are classified as government-coalition voters, while respondents who named SDP, the Centre Party, the Green League, the Left Alliance, or Movement Now are classified as opposition voters. \enquote{Other party}, \enquote{I don't know}, and \enquote{I did not vote} do not identify winner or loser status reliably and are left undefined. This produces 552 coalition voters and 648 named opposition voters; 315 respondents remain unclassified. Because the response-contingent reminders described above appeared between vote choice and the outcome, this measure is used as a descriptive robustness check rather than as an unconfounded test of losers' consent.
-
-The raw survey export stored the verbally anchored endpoints of the $0$--$10$ trust and party-closeness scales as text, while storing interior values as numerals. We explicitly map the anchored responses back to 0 and 10 before numeric conversion and code only \enquote{I don't know} or a genuinely absent response as missing. This preserves valid endpoint responses in all coalition-distance, trust, and control variables.
-
-\subsection{Institutional Evaluations}
-
-Respondents rated their trust in the \enquote{Government of Finland (Council of State)} and the \enquote{Bank of Finland} on identical $0$--$10$ scales. Government trust is observed for 1,508 respondents and has a mean of 4.714 ($SD=2.977$); Bank of Finland trust is observed for 1,491 respondents and has a mean of 7.093 ($SD=2.417$). We define the scaled relative-trust gap as
-\begin{equation}
-R_i=\frac{T_i^{G}-T_i^{B}}{20},
-\label{eq:relative-trust}
-\end{equation}
-where $T_i^{G}$ is trust in the government and $T_i^{B}$ is trust in the Bank. The scale ranges from $-0.5$ to $0.5$, and zero indicates equal trust. Positive values indicate greater trust in the government, while negative values indicate greater trust in the Bank. Among the 1,487 respondents with both ratings, the unscaled difference has a mean of $-2.348$, a standard deviation of 2.695, and a range from $-10$ to 9. The scaled measure has a mean of $-0.117$, a standard deviation of 0.135, and a range from $-0.50$ to 0.45.
-
-This difference can reflect incumbent approval, economic preferences, or evaluations of institutional performance. We describe $R_i$ as \emph{relative institutional trust} and examine it as an exploratory moderator. To distinguish relative trust from overall confidence in the institutions, the interaction models also include the mean-centered sum
-\begin{equation}
-A_i=(T_i^{G}+T_i^{B})-\overline{(T^{G}+T^{B})},
-\label{eq:overall-trust}
-\end{equation}
-where zero denotes the sample mean of the two-item sum.
-
-\begin{table}[!htbp]
+\begin{figure}[!htbp]
 \centering
-\caption{Descriptive Statistics for Continuous Analysis Variables}
-\label{tab:descriptives}
-\resizebox{\textwidth}{!}{\input{build/table_descriptives_continuous.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Coalition distance is based on reported closeness to the four governing parties. Relative trust equals Cabinet trust minus Bank of Finland trust, divided by 20. Valid anchored endpoints are retained; \enquote{I don't know} responses are missing.
-\end{table}
+<<fig-theory, fig.width=6.2, fig.height=3.5, out.width='0.78\\textwidth'>>=
+print(theory_plot)
+@
+\caption{\textbf{The model.} Net value of executive aggrandizement ($\Delta_i$ in \cref{eq:delta}, with $\kappa_i=0$) by a citizen's distance from the government. Myopic: $\delta=0$. Forward-looking: $\delta=1$ with retention probability $\pi=0.8$ (stays) or $\pi=0.2$ (loses). Values above zero favor removing checks. Parameters: $m=0.6$, $r=2$.}
+\label{fig:theory}
+\end{figure}
 
-\subsection{Estimation}
+The model is deliberately stripped down, and two simplifications deserve comment. First, it treats the governing coalition as a single actor. In a multiparty coalition, government policy is a compromise, and proximity to the coalition is best measured as proximity to its members weighted by their influence; we use seat shares. Second, the model takes $m$ and $\kappa_i$ as given. In reality both are shaped by elites. Governments that attack the courts or the press as partisan can persuade their supporters that checks bite unfairly \parencite{Clayton2021}, and populist ideology may lower $\kappa_i$ precisely among the citizens closest to a populist government. The model does not need these channels to generate a gradient, but they would amplify it.
 
-We first estimate the association between technocracy support and each coalition-distance measure using ordinary least squares:
-\begin{equation}
-\begin{aligned}
-Y_i
-={}&
-\beta_0+\beta_1 D_i
-+\beta_2\texttt{Democratic satisfaction}_i
-+\beta_3\texttt{Trust in politicians}_i \\
-&+\boldsymbol{\gamma}'\mathbf{Z}_i
-+\delta_{\mathrm{region}(i)}
-+\varepsilon_i ,
-\end{aligned}
-\label{eq:baseline}
-\end{equation}
-where $Y_i$ is the five-category technocracy item, $\mathbf{Z}_i$ contains indicator sets for respondents' reported education category, age category, and gender, and $\delta_{\mathrm{region}(i)}$ denotes region fixed effects. We report heteroskedasticity-consistent HC1 standard errors. OLS makes coefficients directly interpretable on the observed 1--5 scale; ordered-logit models assess whether the conclusions depend on treating the outcome as approximately continuous.
+%==============================================================================
+\section{Finland as a hard case}
+\label{sec:case}
+%==============================================================================
 
-Because covariate adjustment turns out to be consequential, we report four nested specifications for the seat-weighted measure: a bivariate model; a model with demographic covariates and region fixed effects; a model with democratic satisfaction and trust in politicians; and the complete specification in \autoref{eq:baseline}. This sequence makes clear whether the observed relationship is present descriptively or emerges only after conditioning on political attitudes. Under H1, and subject to the formal model's location condition, $\beta_1$ should be negative. The regression is a reduced-form comparison rather than a structural estimate: the survey does not observe the status-quo policy, respondents' perceived expert position, or the model's individual benefit and accountability-cost terms.
+Finland combines nearly every feature that the literature associates with democratic resilience. It is a consensual democracy with a fragmented multiparty system and a tradition of broad, ideologically heterogeneous coalitions \parencite{Lijphart2012, Karvonen2014}. Its democratic institutions receive the highest possible ratings \parencite{FreedomHouse2025}, its press is among the freest in the world \parencite{RSF2025}, and institutional trust is high by international standards \parencite{OECD2024, KestilaKekkonen2016}. Ideological polarization is low, although affective polarization has increased, driven mainly by dislike of voters' least favorite party \parencite{Kekkonen2021}. In consensual systems such as this, losers have historically been more satisfied with democracy than in majoritarian ones; in Anderson and Guillory's words, \enquote{losers in systems that are more consensual display higher levels of satisfaction} \parencite*[66]{AndersonGuillory1997}.
 
-For the exploratory moderation analysis, we estimate
-\begin{equation}
-\begin{aligned}
-Y_i
-={}&
-\beta_0+\beta_1D_i+\beta_2R_i
-+\beta_3(D_i\times R_i)+\beta_4A_i \\
-&+\beta_5\texttt{Democratic satisfaction}_i
-+\beta_6\texttt{Trust in politicians}_i
-+\boldsymbol{\gamma}'\mathbf{Z}_i
-+\delta_{\mathrm{region}(i)}
-+\varepsilon_i .
-\end{aligned}
-\label{eq:interaction}
-\end{equation}
-This model describes whether the coalition-distance association differs with relative institutional trust. Its interaction is not a direct estimate of the alignment cross-partial in H2. We also enter Cabinet and Bank trust separately, allow each to interact with distance, and examine quadratic terms. These alternatives test whether the difference-score restriction or linear functional form masks an institution-specific association.
+At the same time, Finland's institutional safeguards depend unusually heavily on political self-restraint. The country has no constitutional court. Constitutional review takes place mainly ex ante, in Parliament's Constitutional Law Committee, and courts may set aside an act of Parliament only when its application would be in evident conflict with the Constitution. \Textcite[505]{Lavapuro2011} conclude that \enquote{a weak-form theory is applicable to the current mode of Finnish constitutionalism.} Under weak-form review, the protection that courts and constitutional norms offer depends on governments' willingness to respect them---and on whether citizens would punish them for not doing so.
 
-Finally, we replace continuous coalition distance with the direct opposition-voter indicator. We estimate both its adjusted association with technocracy support and its interaction with relative institutional trust. These models more closely match the language of electoral winners and losers but inherit the questionnaire-order limitation described above.
+The government in office during our fieldwork tested these norms. The April 2023 election produced a coalition of KOK (48 seats), PS (46), RKP (9) and KD (5), with 108 of 200 seats, led by Prime Minister Petteri Orpo. The coalition's program included measures that critics argued pushed against constitutional and international limits. In 2024, Parliament restricted political strikes to 24 hours, and it enacted, through the procedure reserved for laws that deviate from the Constitution, a temporary act allowing border authorities to refuse asylum applications at the eastern border in response to instrumentalized migration. We do not claim that these measures amount to executive aggrandizement. They illustrate that questions about how far a government may stretch the law were live political questions in Finland during our fieldwork.
 
-The supplementary specification audit crosses two affinity questions, three aggregation rules, and four covariate sets, yielding 24 distance estimates. Within each question, all twelve models use the same complete-case sample. This distinguishes changes due to adjustment from changes in sample composition. The audit is exploratory, and we report every specification alongside raw and Holm-adjusted $p$-values. The original seat-weighted specification remains the primary comparison; the audit does not select a preferred model by its significance. Additional institutional-trust, vote, functional-form, and alternative-decision-maker models are documented in the appendix and the executable analysis record.
+Previous Finnish evidence also gives reason for caution. In a conjoint experiment, \textcite[127]{SaikkonenChristensen2023} found that some Finns were \enquote{willing to condone authoritarian behavior if this brings them political benefits,} and that satisfied rather than critical citizens were the more willing to do so. Our design complements theirs. Instead of asking how citizens evaluate hypothetical leaders, we ask how far they would let the actual government go, and we relate the answer to how close they see that government to their own views.
 
+%==============================================================================
+\section{Data and measures}
+\label{sec:data}
+%==============================================================================
 
+\paragraph{Survey.} The data come from an online survey of \Sexpr{rv$n} Finnish adults, fielded from \Sexpr{rv$fieldwork} through a Qualtrics panel with quotas for age, gender and region. The median respondent took \Sexpr{rv$median_minutes} minutes. The sample is not a probability sample. Among respondents who report a 2023 vote, supporters of the SDP and PS are over-represented and supporters of KOK and the Centre Party under-represented relative to the official result (\cref{tab:sample}); our results are unchanged when we weight respondents to the official 2023 vote. Item wordings below are our English translations of the questionnaire (\cref{app:wording}). The core expectation tested here---that citizens aligned with the governing parties would be more willing, and those in opposition less willing, to support proposals that weaken checks---was set out in the project's design memo before fieldwork, in December 2024. The study was not formally pre-registered, and the formal model, the measure of proximity, and the analyses of heterogeneity by party and by attention were developed after the data were collected.
+
+\paragraph{Tolerance of executive aggrandizement.} Near the end of the questionnaire, respondents rated three statements on a five-point scale from \enquote{totally disagree} to \enquote{totally agree}:
+\begin{itemize}[itemsep=0pt, topsep=3pt]
+\item \emph{Censor}: \enquote{The government must be able to censor media that are unduly critical of the government.}
+\item \emph{Courts}: \enquote{The government should be able to ignore court decisions that it considers politically biased.}
+\item \emph{Stretch}: \enquote{Government should be able to stretch the limits of legislation to solve pressing social problems.}
+\end{itemize}
+The \emph{tolerance index} is the mean of the answered items (at least two of three; \enquote{don't know} is treated as missing). It has mean \Sexpr{rv$mean_tea} and standard deviation \Sexpr{rv$sd_tea} on the 1--5 scale (Cronbach's $\alpha=\Sexpr{rv$alpha_tea}$, $N=\Sexpr{rv$n_tea}$). The order of the statements in the battery was randomized (forward or reverse).
+
+\paragraph{Liberal-democratic principles.} Each aggrandizement item has a counterpart that endorses the corresponding principle: \enquote{It is important that Finland has a free and politically independent media}; \enquote{There should be no political pressure on the judiciary}; and \enquote{Members of parliament should be able to question and scrutinise government decisions, even if it slows down their implementation.} Because the principles are worded in the pro-democratic direction and the aggrandizement items in the anti-democratic direction, an \emph{acquiescence-balanced index}---the average of the tolerance index and the reversed principles index---is robust to the tendency of some respondents to agree with any statement \parencite{Billiet2000}. We also use an explicitly authoritarian item, \enquote{Democracy is not an effective form of government, and it would be better if Finland were led by a strong leader who did not have to care about elections,} which respondents answered earlier in the questionnaire, before any question about their vote.
+
+\paragraph{Coalition proximity.} Respondents rated each of the nine parliamentary parties on the question \enquote{On a scale of 0--10, how close are the following parliamentary parties to your own political opinions?} This is a direct measure of the perceived distance $d_i$ in our model. \emph{Coalition proximity} is the seat-weighted mean of the ratings of the four governing parties (KOK 48, PS 46, RKP 9, KD 5 seats), averaged over the parties a respondent rated and rescaled to 0--1.\footnote{In the raw data export, the endpoints of all 0--10 scales are stored as text labels (for instance, \enquote{Not at all close 0}); we recode them to 0 and 10.} It has mean \Sexpr{rv$mean_prox} and standard deviation \Sexpr{rv$sd_prox} ($N=\Sexpr{rv$n_prox}$). Closeness to the five opposition parties is constructed in the same way. In the appendix we show that results are similar with equal weights, with closeness to the closest governing party, and with a seat-weighted measure based on how much respondents \emph{like} each party.
+
+\paragraph{Controls.} The baseline specification controls for satisfaction with democracy in Finland and trust in politicians (both 0--10), education (six categories), age group (five categories), gender and region. Additional specifications add fixed effects for the party voted for in 2023; closeness-weighted ideology, computed by weighting the 2024 Chapel Hill Expert Survey positions of the nine parties on the economic left--right and GAL--TAN dimensions by the respondent's closeness ratings \parencite{CHES2024, Hooghe2002}; evaluations of government performance (the mean of twelve evaluations of whether policy areas have improved or worsened under the current government); trust in the government; general party affinity (mean closeness to all nine parties); affective polarization, measured as the vote-weighted spread of party likes \parencite{Wagner2021}; political interest (four points); and trust in the judiciary. We estimate linear models with heteroskedasticity-robust (HC1) standard errors. Because proximity runs from 0 to 1, its coefficient is the difference in predicted tolerance between respondents who see the governing parties as not at all and as very close to their views.
+
+\paragraph{Vote reminders.} Before the battery containing the three aggrandizement items, respondents who reported voting for a governing party read a short text noting that KOK and PS had won the 2023 election and naming the parties in government; respondents who reported voting for an opposition or another party read a text noting that the SDP had come third and that the Greens, the Left Alliance and the Centre Party had lost seats. Respondents who did not vote or did not remember saw no text. Because these reminders could have primed winner or loser identities, we show that the results hold among respondents who saw no reminder, within the voters of each party (who all saw the same text), and for the strong-leader item, which preceded any question about the vote.
+
+%==============================================================================
 \section{Results}
+\label{sec:results}
+%==============================================================================
 
-\subsection{Descriptive Patterns}
+\subsection{The proximity gradient}
 
-Support for technocratic delegation averages 3.226 on the 1--5 scale. Its bivariate linear correlations with coalition distance are close to zero: $-0.004$ for seat-weighted distance, $-0.007$ for unweighted distance, and $0.034$ for closest-party distance. The corresponding raw group comparison is also small. Among respondents with a defined vote group and a nonmissing outcome, government-coalition voters average 3.224 ($n=519$), compared with 3.183 among opposition voters ($n=606$).
+\Cref{fig:items} shows that Finns endorse liberal-democratic principles in the abstract. \Sexpr{rv$agree[["free_media"]]} percent agree that a free and politically independent media is important, \Sexpr{rv$agree[["indep_judiciary"]]} percent that there should be no political pressure on the judiciary, and \Sexpr{rv$agree[["scrutiny"]]} percent that MPs should be able to scrutinize government decisions. Agreement with the corresponding acts of aggrandizement is much lower, but far from negligible: \Sexpr{rv$agree[["censor"]]} percent would let the government censor unduly critical media, \Sexpr{rv$agree[["courts"]]} percent would let it ignore court decisions it considers politically biased, and \Sexpr{rv$agree[["stretch"]]} percent---nearly half---would let it stretch the limits of legislation.
 
-The vote groups nevertheless differ in politically expected ways. Named opposition voters have a mean seat-weighted coalition distance of 0.732, compared with 0.472 among government-coalition voters. They also report lower trust in the government (4.531 versus 5.515), while trust in the Bank of Finland is almost identical (7.315 versus 7.278). Their mean unscaled government-minus-Bank trust gap is consequently more negative ($-2.753$ versus $-1.748$). These differences establish that the affinity and vote measures distinguish political positions, but they do not by themselves establish a difference in support for technocratic delegation. Appendix Tables~\ref{tab:correlations} and~\ref{tab:vote-descriptives} report the full correlation matrix and group descriptives.
+\begin{figure}[!htbp]
+\centering
+<<fig-items, fig.width=8, fig.height=3.3, out.width='\\textwidth'>>=
+print(items_plot)
+@
+\caption{\textbf{Principles and their violation.} Distribution of responses to three liberal-democratic principles and the three corresponding acts of executive aggrandizement. Unweighted; $N=\Sexpr{rv$n}$, with \enquote{don't know} and skipped answers shown separately.}
+\label{fig:items}
+\end{figure}
 
-\subsection{Coalition Distance}
+\Cref{fig:gradient} shows how agreement varies with proximity to the governing coalition. The left panel is the central finding of the paper. Agreement with each act of aggrandizement rises steeply and almost monotonically across quintiles of proximity. In the least proximate quintile, \Sexpr{rv$q1[["censor"]]} percent would allow censorship of critical media, \Sexpr{rv$q1[["courts"]]} percent would let the government ignore the courts, and \Sexpr{rv$q1[["stretch"]]} percent would let it stretch the law. In the most proximate quintile, the figures are \Sexpr{rv$q5[["censor"]]}, \Sexpr{rv$q5[["courts"]]} and \Sexpr{rv$q5[["stretch"]]} percent. The right panel shows that support for the principles falls far less: from \Sexpr{rv$q1_principles[["free_media"]]} to \Sexpr{rv$q5_principles[["free_media"]]} percent for a free media, from \Sexpr{rv$q1_principles[["indep_judiciary"]]} to \Sexpr{rv$q5_principles[["indep_judiciary"]]} percent for an independent judiciary, and from \Sexpr{rv$q1_principles[["scrutiny"]]} to \Sexpr{rv$q5_principles[["scrutiny"]]} percent for parliamentary scrutiny. Agreement that democracy is better than any other form of government is the same at both ends (\Sexpr{rv$q1_principles[["demo_best"]]} and \Sexpr{rv$q5_principles[["demo_best"]]} percent). Proximity to the government, in other words, predicts modest differences in whether citizens endorse democratic principles, and much larger differences in whether they would let the government set them aside. In the most proximate quintile, \Sexpr{rv$q5_media_among_censors} percent of those who would allow the government to censor critical media also agree that a free and politically independent media is important---Prothro and Grigg's \parencite*{ProthroGrigg1960} gap between principle and application, sixty-five years later and in one of the world's most consolidated democracies.
 
-The adjusted estimates provide qualified support for H1. In the complete specification, seat-weighted coalition distance is negatively associated with support for technocratic delegation ($\hat\beta=-0.357$, HC1 $SE=0.146$, $p=0.015$, $n=1{,}352$). Moving from the minimum to the maximum of the index is thus associated with approximately 0.36 points less support on the five-point outcome scale, conditional on the included covariates. The unweighted measure produces a somewhat larger estimate ($\hat\beta=-0.495$, HC1 $SE=0.165$, $p=0.003$). The closest-party measure does not ($\hat\beta=-0.128$, HC1 $SE=0.125$, $p=0.306$).
+\begin{figure}[!htbp]
+\centering
+<<fig-gradient, fig.width=8, fig.height=4.3, out.width='\\textwidth'>>=
+print(gradient_plot)
+@
+\caption{\textbf{The proximity gradient.} Share agreeing (\enquote{somewhat} or \enquote{totally}) with each statement by quintile of proximity to the governing coalition, with 95\% confidence intervals. Unweighted, no controls.}
+\label{fig:gradient}
+\end{figure}
 
-The nested specifications clarify the estimand. For seat-weighted distance, the bivariate coefficient is $-0.016$ ($p=0.898$, $n=1{,}367$), and the model with demographic covariates and region fixed effects remains close to zero ($\hat\beta=-0.036$, $p=0.795$, $n=1{,}354$). The coefficient becomes negative when democratic satisfaction and trust in politicians are included ($\hat\beta=-0.371$, $p=0.007$, $n=1{,}365$) and remains negative in the complete specification. Thus, the adjusted result compares respondents with similar observed evaluations of representative politics; it does not describe an unconditional gradient in the sample.
+\Cref{tab:main} shows that the gradient is not an artifact of who sits in each quintile. With the baseline controls, moving from the lowest to the highest proximity raises the tolerance index by \Sexpr{rv$base}, or more than one and a half standard deviations of the index. A one-standard-deviation increase in proximity raises tolerance by \Sexpr{rv$sd_effect} standard deviations. In a model that includes all attitudinal predictors, the standardized coefficient of proximity is \Sexpr{rv$std_prox}; the next largest, for affective polarization, is \Sexpr{rv$std_next}. Translated into probabilities with linear probability models and the same controls, a respondent at the 10th percentile of proximity has a \Sexpr{rv$adj_low[["censor"]]} percent probability of agreeing that the government must be able to censor unduly critical media, against \Sexpr{rv$adj_high[["censor"]]} percent at the 90th percentile; the corresponding figures are \Sexpr{rv$adj_low[["courts"]]} and \Sexpr{rv$adj_high[["courts"]]} percent for ignoring the courts, and \Sexpr{rv$adj_low[["stretch"]]} and \Sexpr{rv$adj_high[["stretch"]]} percent for stretching the law.
 
 \begin{table}[!htbp]
 \centering
-\caption{Nested OLS Specifications for Seat-Weighted Coalition Distance}
-\label{tab:nested-models}
-\resizebox{\textwidth}{!}{\input{build/table_nested_models_tabular.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. The columns add demographic covariates and region fixed effects, political-attitude controls, and both sets of controls, respectively.
+\begin{threeparttable}
+\caption{Coalition proximity and tolerance of executive aggrandizement}
+\label{tab:main}
+\small\setlength{\tabcolsep}{3pt}
+\input{build/table_main.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Each cell reports the coefficient of coalition proximity (0--1) from a separate OLS model, with HC1 standard errors in parentheses. Outcomes: tolerance index (censor, courts, stretch; 1--5); acquiescence-balanced index (1--5); strong leader (1--5), asked before the vote question. Baseline controls: satisfaction with democracy, trust in politicians, education, age group, gender and region; all later rows add the listed variables to the baseline. $N$ refers to the tolerance index. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
-\autoref{fig:pred} displays covariate-adjusted predictions from all three complete specifications. The coalition-wide measures slope downward, whereas the closest-party panel is flatter and less precise. The vertical window is $2$--$4$ on the $1$--$5$ outcome scale and contains all fitted values and confidence intervals. Marks along the horizontal axis show the predictor distribution, including the sparse support near zero distance.
+The estimate is stable across specifications. It shrinks only modestly when we add fixed effects for the party voted for in 2023 (\Sexpr{rv$votefe}), closeness-weighted ideology (\Sexpr{rv$ideo}), evaluations of government performance and trust in the government (\Sexpr{rv$perf}), general party affinity (\Sexpr{rv$aff}) or affective polarization, and it remains large when vote, ideology, performance, trust, polarization and interest controls enter together (\Sexpr{rv$joint}). Proximity, then, is not a proxy for right-wing or authoritarian ideology as experts place the parties, for satisfaction with what the government has delivered, for partisanship in general, or for polarization. The same holds for the acquiescence-balanced index (\Sexpr{rv$bal} in the baseline) and for the strong-leader item (\Sexpr{rv$lead}), which respondents answered before any question about their vote: \Sexpr{rv$q5[["strong_leader"]]} percent of the most proximate quintile, against \Sexpr{rv$q1[["strong_leader"]]} percent of the least proximate, agree that Finland would be better led by a strong leader who did not have to care about elections.
 
-<<pred, fig.width=11, fig.height=4.4, out.width='\\textwidth', fig.cap='Adjusted support for delegating decisions to independent experts by coalition distance. Lines are average marginal predictions; ribbons are HC1 95\\% confidence intervals. Models adjust for democratic satisfaction, trust in politicians, education, age, gender, and region. The outcome ranges from 1 to 5; the displayed vertical range is 2--4 and contains every interval. Bottom marks show observed distances. Unadjusted linear associations are approximately zero.', echo=FALSE, message=FALSE, warning=FALSE>>=
+\subsection{Incumbency, not partisanship}
 
-print(pred_plot_3panel)
+\Cref{prop:incumbency} holds that the gradient should be anchored on the parties in office. Panel A of \cref{tab:government} tests this by entering proximity to the governing parties and closeness to the opposition parties together. Proximity to the government is strongly associated with tolerance (\Sexpr{rv$bloc_gov}); closeness to the opposition is not (\Sexpr{rv$bloc_opp}). The two coefficients differ clearly ($p<0.001$). A general taste for partisanship, or a disposition among strong partisans of any party to see institutions as weapons, would produce positive coefficients for both. The two closeness measures are nearly uncorrelated in our data ($r=\Sexpr{rv$cor_prox_opp}$), so this is not a mechanical consequence of one being the mirror image of the other.
 
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Incumbency, partisanship and the proximity gradient}
+\label{tab:government}
+\small
+\input{build/table_government.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} OLS with baseline controls; HC1 standard errors in parentheses. Panels A and B: closeness measures entered jointly (0--1). Panel B splits the coalition into its two most socially conservative members (PS, KD: GAL--TAN 8.9 and 8.8 in CHES 2024) and its two more liberal members (KOK, RKP: 5.3 and 3.1). Panel C: coefficient of coalition proximity within each group, with the number of respondents in brackets. Government-party voters received a reminder that KOK and PS won the 2023 election; opposition-party voters received a reminder that the SDP came third and that VIHR, VAS and KESK lost seats; non-voters and respondents who did not remember their vote received none. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The usual way to study winners and losers is through vote choice. Respondents who voted for a governing party in 2023 score higher on the tolerance index than respondents who voted for an opposition party (\Sexpr{rv$gov_mean_tea} against \Sexpr{rv$opp_mean_tea}; \Sexpr{rv$vote_only} with baseline controls). Once proximity enters the model, however, the vote coefficient vanishes (\Sexpr{rv$vote_joint}). The winner--loser gap in tolerance of aggrandizement is a proximity gap: what matters is not whether citizens helped the government into office, but how close they now see it to their views. Panel C shows that the gradient holds within each group: among government voters, among opposition voters, and among the respondents who did not vote or did not remember, who saw no reminder at all (\Sexpr{rv$no_reminder}). The gradient is, if anything, steeper among opposition voters, so it does not simply reflect differences between the two camps.
+
+Panel B and \cref{fig:parties} ask which governing parties drive the association. The answer is clear. Holding closeness to the other parties constant, closeness to PS and KD is strongly associated with tolerance (\Sexpr{rv$tan}), while closeness to KOK and RKP is much more weakly so (\Sexpr{rv$lib}). When the nine parties enter separately (\cref{fig:parties}), the largest coefficients belong to KD and PS. The only opposition party with a clearly positive coefficient is Movement Now (Liike Nyt), a small right-wing populist party; its coefficient is smaller than those of the two governing TAN parties. Closeness to the Left Alliance has the most negative coefficient.
+
+\begin{figure}[!htbp]
+\centering
+<<fig-parties, fig.width=6.8, fig.height=3.8, out.width='0.85\\textwidth'>>=
+print(nine_plot)
 @
+\caption{\textbf{Which parties?} Coefficients from a single OLS model of the tolerance index on closeness (0--10) to all nine parliamentary parties, with baseline controls and 95\% confidence intervals (HC1). Coefficients are scaled to a change from 0 to 10. $N=\Sexpr{rv$n_nine}$.}
+\label{fig:parties}
+\end{figure}
 
-Ordered-logit estimates yield the same cross-measure pattern. The distance coefficient is negative for the seat-weighted measure ($\hat\beta=-0.515$, $p=0.018$) and the unweighted measure ($\hat\beta=-0.725$, $p=0.004$), but not for the closest-party measure ($\hat\beta=-0.180$, $p=0.336$). These models show that the adjusted seat-weighted and unweighted results are not artifacts of treating the response categories as equally spaced. They do not resolve the sensitivity to covariate adjustment or distance operationalization (Appendix Tables~\ref{tab:ols-models} and~\ref{tab:ologit-models}).
+This pattern is what \cref{prop:license} leads one to expect when motive and license combine. Proximity to the government supplies the motive. For citizens close to the coalition's populist radical-right and Christian-conservative members, a lower intrinsic value of checks supplies the license, and the two compound. Closeness to a populist party in opposition supplies the license without the motive, and is associated with tolerance only moderately. Closeness to the coalition's liberal members supplies the motive with less license. We return in \cref{sec:discussion} to what this pattern can and cannot tell us about incumbency and ideology.
 
-Average predicted probabilities give the magnitude a more familiar interpretation. Moving from the twenty-fifth to the seventy-fifth percentile of seat-weighted distance is associated with a decline in the probability of agreeing or totally agreeing from $48.4\%$ to $42.9\%$: a difference of $-5.4$ percentage points (95\% CI: $-9.9$ to $-1.0$). The corresponding equally weighted difference is $-6.4$ points (95\% CI: $-10.7$ to $-2.2$), whereas the closest-party difference is $-1.7$ points (95\% CI: $-5.2$ to $1.8$). These are covariate-standardized comparisons within the observed distance distribution, not effects of changing a respondent's position. Appendix Table~\ref{tab:audit-contrasts} reports the probability and scale contrasts.
+\subsection{Attention sharpens the gradient}
 
-The adjustment pattern has a substantive interpretation, although it does not establish mediation. Coalition distance is negatively correlated with democratic satisfaction ($r=-0.318$) and trust in politicians ($r=-0.429$). These evaluations are themselves negatively correlated with support for expert delegation ($r=-0.155$ and $-0.146$). Greater distance therefore accompanies attitudes that are associated with \emph{more} support for experts, while the conditional distance coefficient points in the opposite direction. These opposing associations are consistent with suppression and help explain the flat descriptive relationship. Because all variables are measured in the same survey, the analysis cannot establish their temporal or causal ordering.
+\Cref{prop:attention} predicts that the gradient should be steepest among citizens who believe checks bite. \Cref{fig:attention} estimates the proximity gradient separately for each level of political interest. Among respondents with little or no interest in politics, proximity is only weakly related to tolerance (\Sexpr{rv$slopes[["1"]]} and \Sexpr{rv$slopes[["2"]]}). Among respondents with some or a great deal of interest, the gradient is more than twice as steep (\Sexpr{rv$slopes[["3"]]} and \Sexpr{rv$slopes[["4"]]}). In a pooled model, the interaction between proximity and interest is \Sexpr{rv$int} for the tolerance index and \Sexpr{rv$int_bal} for the balanced index, and it ranges from \Sexpr{rv$int_range} when we add vote fixed effects, ideology, performance evaluations, party affinity, polarization, or an interaction between proximity and university education. University education steepens the gradient as well (\cref{tab:moderators}).
 
-The supplementary audit assesses this pattern beyond one question and one estimation sample. The adjusted seat-weighted party-liking coefficient is $-0.390$ (HC1 $SE=0.142$, $p=0.006$), and the equally weighted coefficient is $-0.602$ ($SE=0.163$, $p<0.001$). The closest-party liking coefficient is smaller and less conclusive ($\hat\beta=-0.222$, $p=0.082$). The audit reports all 24 measurement, aggregation, and adjustment combinations, including their common-sample estimates and multiplicity adjustments (Appendix Table~\ref{tab:audit-distance}). This supports a modest claim about adjusted coalition-wide affinity rather than a universal distance effect.
+\begin{figure}[!htbp]
+\centering
+<<fig-attention, fig.width=6.2, fig.height=3.5, out.width='0.75\\textwidth'>>=
+print(attention_plot)
+@
+\caption{\textbf{Attention sharpens the gradient.} Coefficient of coalition proximity on the tolerance index estimated separately by level of interest in politics, with baseline controls and 95\% confidence intervals (HC1).}
+\label{fig:attention}
+\end{figure}
 
-Coalition affinity need not be specific to incumbents. Supplementary models separating mean affinity with the governing and opposition blocs from their difference yield positive adjusted associations for the mean but inconclusive bloc contrasts for both questions. Thus, the data do not establish that governing-party affinity matters more than opposition-party affinity, leaving a broader relationship between party affinity and delegation support as a plausible explanation (Appendix \ref{sec:bloc-affinity}).
+This is the opposite of what the \enquote{political stratum} view of democratic norms predicts \parencite{McClosky1964}. Attentive Finns are not more uniformly committed to checks. They are more \emph{discriminating}: the attentive who see the government as distant are among the most opposed to aggrandizement, and the attentive who see it as close are among the most tolerant. The pattern fits the model, in which attention raises the perceived bite of checks, and it fits the motivated-reasoning literature, in which sophistication helps citizens bring their political commitments to bear on new questions \parencite{Zaller1992, TaberLodge2006}. Strong professed democrats are not immune either. Among the \Sexpr{rv$share_cd} percent of respondents who \emph{totally} agree that democracy is better than any other form of government, agreement that the government should be able to ignore politically biased court decisions rises from \Sexpr{rv$cd_q1} percent in the least proximate quintile to \Sexpr{rv$cd_q5} percent in the most proximate one.
 
-Functional-form checks qualify the interpretation of a linear slope. The equally weighted political-opinion index shows positive curvature in both bivariate and adjusted quadratic models, including after correction within twelve exploratory curvature tests. Its adjusted curve declines through much of the observed range before a modest rebound at high distance. Curvature is less consistent across the other aggregation rules and the liking question. The linear coefficients therefore summarize average gradients and should not be read as evidence of a monotonic relationship at every distance (Appendix Table~\ref{tab:audit-curvature} and Figure~\ref{fig:curvature}).
+\subsection{What else do coalition supporters want?}
 
-\subsection{Electoral Position and Supplementary Institutional Checks}
+Proximity to the coalition also predicts support for a strong leader unconstrained by elections (\Sexpr{rv$beyond[[1]]}) and for leaving political decisions to successful business leaders (\Sexpr{rv$beyond[[2]]}), but only weakly for leaving them to independent experts (\Sexpr{rv$beyond[[3]]}; the latter association disappears once general party affinity is held constant, \cref{tab:beyond}). It predicts lower support for the right to demonstrate when demonstrations disrupt others (\Sexpr{rv$beyond[[5]]}). Citizens close to the coalition do not want technocracy. They want a government that is free to act.
 
-The direct vote measure produces no evidence that named opposition voters are less supportive of technocratic delegation than government-coalition voters. In the adjusted model, the opposition-voter coefficient is $-0.024$ (HC1 $SE=0.074$, $p=0.743$, $n=1{,}111$). Its interaction with relative institutional trust is also statistically indistinguishable from zero ($\hat\beta=0.528$, HC1 $SE=0.597$, $p=0.376$, $n=1{,}100$).
+\subsection{Robustness}
 
-This comparison is substantively important because it directly operationalizes electoral position, unlike the party-closeness indices. It also sharpens the limits of the evidence: the adjusted coalition-distance association cannot be generalized into a claim about electoral losers as such. At the same time, the deterministic reminders prevent the vote comparison from serving as a clean causal test. Government and opposition voters received differently framed election information immediately before the outcome, and the survey contains no untreated respondents within those vote groups against whom to estimate the reminder's influence. Appendix Table~\ref{tab:vote-models} reports both vote-based models.
+The appendix reports a series of further checks. The gradient appears for each of the three items separately and in ordered logit models (\cref{tab:items}); with equally weighted closeness, closeness to the closest governing party and seat-weighted party liking (\cref{tab:measures}); when respondents are weighted to the official 2023 vote (\Sexpr{rv$weighted}); when all three items are required; and in both orders of the battery (\cref{tab:robustness}). It is positive among the voters of each of the six largest parties and among respondents who voted for another party, did not vote or did not remember, with coefficients from \Sexpr{rv$by_party_range}, and distinguishable from zero in all of these groups except Centre Party voters ($n=\Sexpr{rv$n_by_party_min}$; \cref{fig:within}). Only when we simultaneously add vote fixed effects, closeness-weighted ideology and general party affinity does the estimate fall to statistical insignificance (\Sexpr{rv$kitchen}). These three controls are not independent of proximity: ideology and affinity are weighted averages of the same nine closeness ratings from which proximity is built, and together they account for \Sexpr{rv$r2_constructs} percent of its variance. That specification asks whether the closeness ratings predict tolerance beyond what they predict through three other functions of themselves, which is a very demanding test.
 
-Adding Cabinet and Bank trust separately leaves the adjusted seat-weighted distance association intact ($\hat\beta=-0.398$, HC1 $SE=0.154$, $p=0.010$, $n=1{,}333$). The data nevertheless do not establish Bank-related moderation. The Cabinet--Bank trust-gap interaction is $0.228$ ($SE=0.956$, $p=0.811$); allowing separate distance interactions with Cabinet and Bank trust also yields an inconclusive joint test ($\chi^2(2)=0.268$, $p=0.875$). Quadratic alternatives do not improve this conclusion. Appendix Tables~\ref{tab:interact-models} and~\ref{tab:audit-trust}, together with Figure~\ref{fig:pred.4}, document the checks. They assess institutional evaluations while leaving the policy-alignment implication in H2 for direct measurement.
+%==============================================================================
+\section{Discussion}
+\label{sec:discussion}
+%==============================================================================
 
+\paragraph{Instrumental checks in a consensual democracy.} Our results add Finland to a growing list of democracies in which support for checks on the executive depends on who holds executive power: Latin America \parencite{Singer2018}, Africa \parencite{BartelsKramon2020}, Ukraine and the European Union \parencite{MazepusToshkov2022}, Brazil \parencite{Cohen2023} and the United States \parencite{Simonovits2022}. What Finland adds is a setting with low ideological polarization, high trust, consensual institutions, and a multiparty coalition in which no party controls the government. That the gradient is so steep here suggests that the instrumental evaluation of checks is a general feature of mass opinion rather than a symptom of polarization. Polarization may amplify it, but it is not necessary for it: affective polarization neither explains the gradient nor steepens it (\cref{tab:main,tab:moderators}).
 
-\section{Discussion and Limitations}
+\paragraph{Incumbency or ideology?} The question raised by \textcite{vanderBrug2021} cannot be settled with one cross-section in which the incumbent coalition includes the parties whose supporters are most skeptical of liberal checks. Two features of our evidence point to incumbency: the gradient is anchored on the governing bloc rather than on partisanship in general, and it survives controls for closeness-weighted economic and GAL--TAN ideology. Two others point to ideology: within the coalition, the association is concentrated on PS and KD, and closeness to an opposition populist party also predicts tolerance. Our model suggests these are not rival accounts. Incumbency supplies the motive and ideology supplies the license, and the two compound when a populist party governs. This is precisely why populists in government are more damaging to liberal democracy than populists in opposition \parencite{HuberSchimpf2016, RuthLovellGrahn2023}: in government, they combine a constituency that discounts checks with a reason to want them gone. The cleanest test is a government alternation. If the opposition wins Finland's 2027 parliamentary election, the incumbency account predicts that the gradient will reverse---that SDP sympathizers will become more tolerant of an SDP-led government stretching the law---while the ideology account predicts that PS and KD sympathizers will remain the most tolerant.
 
-Support for expert decision-making can be examined as a preference situated within party competition. In this Finnish survey, respondents farther from the governing coalition express less support for replacing politicians with experts when compared at similar levels of democratic satisfaction and political trust. The coalition-wide result appears in linear and ordered-response models and in two related affinity questions. Its estimated magnitude is modest: an interquartile increase in distance corresponds to roughly five to six percentage points less predicted agreement. This conditional pattern is the paper's central empirical contribution.
+\paragraph{Myopia.} The model's insurance logic offers a further implication. When our survey was in the field, opinion polls placed the opposition Social Democrats first and the Finns Party well below its 2023 result.\footnote{In the Yle/Taloustutkimus poll published in February 2025, the SDP stood at 24.4 percent, KOK at 19.9 percent and PS at 15.0 percent \parencite{Yle2025}. PS had received 20.1 percent of the vote in 2023.} A forward-looking supporter of the coalition, anticipating a change of government, should have been wary of handing the executive powers that the next government would inherit. That those closest to the coalition were the most willing to do so suggests that citizens evaluate checks with short time horizons, or that they do not expect the powers they would grant their own side to outlast it. Either way, the self-enforcing logic that makes checks valuable to everyone \parencite{Przeworski1991, Weingast1997, Fearon2011} appears to carry little weight in mass opinion. Measuring citizens' expectations about the next election would allow this implication to be tested directly.
 
-The contribution extends a representation question rather than establishing that expertise has political content. Coalition sympathy already relates to evaluations of democratic representation \parencite{Erhardt2023}, while party-specific minister evaluations and heterogeneous partisan demand for technocracy already challenge a uniform anti-party explanation \parencite{Marlier2025,Engler2026}. The present outcome concerns replacing the decision maker rather than evaluating democratic satisfaction or an individual minister. Its conditional association with coalition affinity places that authority-transfer preference alongside, but does not equate it with, evaluations of being represented.
+\paragraph{Limitations.} Our evidence is observational and cross-sectional, and our sample comes from an online panel. Our items refer to \enquote{the government} in general; respondents most likely had the government in office in mind, which is exactly what makes the gradient informative, but we cannot be certain that they did. We measure tolerance rather than behavior, and tolerance need not translate into votes or acquiescence \parencite{GrahamSvolik2020, Jacob2025}. The principles index has low internal consistency, because the three principles are distinct, and we therefore rely mainly on the aggrandizement items and on the acquiescence-balanced index. Finally, the vote reminders that preceded the aggrandizement battery could have primed winner and loser identities. The results among respondents who saw no reminder, within the voters of each party, and for the strong-leader item asked before the vote question suggest that the reminders do not drive the gradient.
 
-The distinction between coalition affinity and electoral status remains consequential. A respondent may have voted for a junior coalition partner while disliking the rest of the cabinet, and the closest-party measure records a strongest connection rather than affinity with the bloc as a whole. Yet the weaker closest-party result and the absence of a vote-group difference also limit generalization. More importantly, governing--opposition affinity contrasts are inconclusive even where mean affinity has a positive adjusted association. The evidence therefore does not show that the governing coalition has a unique role relative to broader party affinity. This alternative limits the policy interpretation and the novelty claim, not merely the robustness of one coefficient.
+%==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%==============================================================================
 
-The formal model offers an expected-policy interpretation, not an identified mechanism. The survey observes neither policy under elected control nor perceived expert locations, and the Bank checks do not fill that gap. Institutional trust is not policy similarity, while a central bank need not be the expert body respondents imagine. We retain perceived alignment as a theoretical implication for direct testing rather than an empirical conclusion.
+Democratic theory has long assumed that citizens value checks and balances because they protect everyone from whoever governs. Our evidence suggests that many citizens value them, at least in part, because they constrain governments they dislike. Even in Finland---consensual, trusting and rated among the freest democracies in the world---those who see the governing coalition as close to their views are far more willing to let it censor critical media, ignore the courts and stretch the limits of the law. The association is anchored on the parties in office, concentrated on the coalition's populist radical-right and Christian-conservative members, steepest among the politically attentive, and present among people who profess strong commitment to democracy.
 
-Adjustment dependence also matters substantively. Dissatisfaction and distrust are associated with greater support for experts, while governing-party proximity has a positive conditional association. These patterns can offset each other descriptively without constituting separate causal pathways: trust, satisfaction, and affinity may shape one another or reflect common unobserved dispositions. The specification audit locates the conditional association and reports multiplicity adjustments. It supports a delimited finding, not a claim that distance predicts support under every plausible specification.
-
-The single outcome item also cannot distinguish confidence in expertise from a desire to bypass partisan conflict or dissatisfaction expressed through an institutional alternative. Its wording supplies a particular contrast, experts instead of politicians, but not an expert body, policy domain, or accountability arrangement. An exploratory comparison with the parallel business-leader item cautions against pooling all unelected alternatives: coalition distance has a substantially stronger negative association with delegation to business leaders than with delegation to experts (Appendix \ref{sec:additional-audit}). This item-specific evidence complements the main analysis without changing its outcome or supplying a test of the spatial mechanism.
-
-The research design imposes further limitations. First, the cross-sectional, observational data do not identify causal effects of coalition distance, electoral defeat, or relative trust. Second, party closeness is self-reported affinity rather than a common-space estimate of ideological distance, while seat shares are an analytic weighting rule rather than observed perceptions of coalition influence. Third, the response-contingent electoral reminders immediately precede the outcome. Because they were not randomized within vote groups, the vote comparison cannot separate pre-existing electoral status from possible framing or priming.
-
-Fourth, the non-probability panel, absence of a response-rate denominator, and lack of post-stratification weights limit population inference. Age, gender, and regional quotas improve balance on those dimensions but do not correct selection on unobserved political characteristics. Fifth, Finland is one high-trust multiparty case. The results cannot establish whether the same patterns would appear under lower trust, clearer government control over expert agencies, or different party competition. Finally, the analysis evaluates reduced-form implications, not structural parameters, and does not observe accountability costs or perceived performance benefits.
-
-Future surveys should locate expected policy under elected control, the government, and named experts on a common scale, distinguish competence and accountability motives, and measure expected government influence. Experiments could independently vary expert policy, appointment, formal independence, and partisan endorsement to test the alignment implication without relying on relative trust as a proxy.
-
-The findings connect a concrete authority-transfer preference to graded coalition affinity, conditional on evaluations of representative politics. The flat descriptive relationship and the inconclusive bloc contrasts delimit that connection. For research on public opinion in multiparty systems, the next step is to distinguish broader party affinity from representation by the incumbent coalition while measuring the policy citizens expect elected and expert decision makers to produce.
-
-
-\FloatBarrier
-\newpage
-
-
+None of this means that Finnish democracy is in danger. Most Finns reject each act of aggrandizement, and the country's institutions remain strong. But democratic resilience rests on the expectation that citizens will defend checks regardless of who holds power. Where that expectation fails, the public's willingness to resist aggrandizement depends on who governs. In Finland, during our fieldwork, it was weakest among those closest to the government---precisely the citizens whose disapproval a government would most need to fear. As Madison saw, ambition must be made to counteract ambition. Our findings suggest that, for a sizeable share of citizens, the ambition worth counteracting is that of the other side.
 
 \clearpage
-\newpage
 \printbibliography
+
+%==============================================================================
 \clearpage
-\newpage
-
-
-
-% Online Appendix
-%\newpage
-%\section{Online Appendix}
-%\pagenumbering{Roman}
-%\setcounter{page}{1}
-
-
-
-%% reset tables and figures counter
-\setcounter{table}{0}
+\appendix
 \renewcommand{\thetable}{A\arabic{table}}
-\setcounter{figure}{0}
 \renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\begin{center}
+{\Large\textbf{Online Appendix}}
+\end{center}
 
+\section{Derivations}
+\label{app:proofs}
 
+\paragraph{Equation (\ref{eq:delta}).} Let $u_i(p)=-(p-x_i)^2$ and $d_i=x_i\in[0,r]$. With checks, $G$ implements $m$ and $R$ implements $r-m$; without checks, they implement $0$ and $r$. The gain from removing checks is $u_i(0)-u_i(m)=(m-d_i)^2-d_i^2=m^2-2md_i$ when $G$ governs and $u_i(r)-u_i(r-m)=(r-m-d_i)^2-(r-d_i)^2=m^2-2m(r-d_i)$ when $R$ governs. Since $G$ governs today and, with probability $\pi$, tomorrow,
+\begin{align*}
+\Delta_i &= (m^2-2md_i)+\delta\left[\pi(m^2-2md_i)+(1-\pi)\left(m^2-2m(r-d_i)\right)\right]-\kappa_i\\
+&= (1+\delta)m^2-2m\left(1+\delta\pi-\delta(1-\pi)\right)d_i-2\delta(1-\pi)mr-\kappa_i\\
+&= (1+\delta)m^2-2m(1-\delta+2\delta\pi)d_i-2\delta(1-\pi)mr-\kappa_i .
+\end{align*}
 
-\section{Appendix}
+\paragraph{Proposition \ref{prop:proximity}.} $\partial\Delta_i/\partial d_i=-2m(1-\delta+2\delta\pi)$. Because $1-\delta\geq0$ and $2\delta\pi\geq0$, the derivative is non-positive, and it is zero only if $\delta=1$ and $\pi=0$.
 
-\subsection{Descriptive Material}
+\paragraph{Proposition \ref{prop:incumbency}.} The citizen's ideal point enters $\Delta_i$ only through $d_i$, her distance from the incumbent. No term depends on the intensity of her attachment to any party as such.
 
-\begin{table}[H]
-\centering
-\caption{Categorical Sample Characteristics}
-\label{tab:categorical-descriptives}
-\resizebox{\textwidth}{!}{\input{build/table_descriptives_categorical.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Percentages are calculated among valid responses within each variable. Missing counts are shown once for each variable.
-\end{table}
+\paragraph{Proposition \ref{prop:attention}.} $\partial^2\Delta_i/\partial d_i\partial m=-2(1-\delta+2\delta\pi)\leq0$.
 
-\begin{table}[H]
-\centering
-\caption{Pairwise Correlations among Core Analysis Variables}
-\label{tab:correlations}
-\resizebox{\textwidth}{!}{\input{build/table_core_correlations.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Pearson correlations use all pairwise-complete observations. The opposition-party-voter indicator is defined only for respondents naming a governing or opposition parliamentary party.
-\end{table}
+\paragraph{Proposition \ref{prop:license}.} $\partial\Delta_i/\partial\kappa_i=-1$.
 
-\begin{table}[H]
-\centering
-\caption{Descriptive Statistics by Reported 2023 Vote Group}
-\label{tab:vote-descriptives}
-\resizebox{\textwidth}{!}{\input{build/table_vote_group_descriptives.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Government-party voters reported KOK, PS, RKP, or KD; opposition-party voters reported SDP, KESK, VIHR, VAS, or Movement Now. The trust gap is $(T_i^G-T_i^B)/20$.
-\end{table}
+\paragraph{Remark.} $|\partial\Delta_i/\partial d_i|=2m(1-\delta+2\delta\pi)$, so $\partial|\partial\Delta_i/\partial d_i|/\partial\pi=4m\delta\geq0$. With $\delta=1$ and $\pi=0$, $\Delta_i=2m^2-2mr-\kappa_i$ for every $d_i$.
 
-\FloatBarrier
-\subsection{Coalition-Distance Models}
+\paragraph{Citizens beyond the government.} For $x_i<0$, the gain from removing checks while $G$ governs is $m^2-2mx_i>m^2$, which increases as $x_i$ moves further from $R$; while $R$ governs it is $m^2-2m(r-x_i)$, which decreases. The net effect of moving away from $R$ is $-2m(1-\delta+2\delta\pi)\,dx_i$, so these citizens are even more tolerant than citizens located at the government.
 
-\begin{table}[H]
-\centering
-\caption{OLS Estimates of Support for Technocratic Delegation}
-\label{tab:ols-models}
-\resizebox{\textwidth}{!}{\input{build/table_models_tabular.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. Education and age enter as categorical covariates; the models also include gender and region fixed effects. Complete cases are used separately for each model. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Ordered-Logit Estimates of Support for Technocratic Delegation}
-\label{tab:ologit-models}
-\resizebox{\textwidth}{!}{\input{build/table_models_ologit_tabular.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Model-based standard errors in parentheses; response cutpoints are omitted. Education and age enter as categorical covariates; the models also include gender and region fixed effects. Complete cases are used separately for each model. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
-\end{table}
-
-\FloatBarrier
 \clearpage
-\subsection{Relative-Trust and Direct-Vote Models}
-
-\begin{table}[H]
-\centering
-\caption{Coalition Distance Conditional on Relative Government--Bank Trust}
-\label{tab:interact-models}
-\resizebox{\textwidth}{!}{\input{build/table_models_interact_tabular.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. Relative trust equals $(T_i^G-T_i^B)/20$; all models also include mean-centered overall trust, education and age categories, gender, and region fixed effects. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Direct Vote-Based Winner--Loser Models}
-\label{tab:vote-models}
-\resizebox{\textwidth}{!}{\input{build/table_models_vote_status_tabular.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} HC1 robust standard errors in parentheses. Government-party voters are the reference category. Respondents reporting another party, no vote, or uncertainty are not classified. Both models include education and age categories, gender, and region fixed effects; the interaction model also includes mean-centered overall government--Bank trust. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
-\end{table}
-
-\FloatBarrier
-\clearpage
-\subsection{Exploratory Specification Audit}
-\label{sec:additional-audit}
-
-The audit evaluates a bounded set of measurement and modeling alternatives; it is not preregistered. The distance family crosses political-opinion closeness (Q27) and party liking (Q26), three aggregation rules, and four adjustment sets. Within Q27 the estimation sample is fixed at $n=1{,}352$, and within Q26 at $n=1{,}362$. Every model in the family is retained. Holm-adjusted $p$-values account for its 24 tests; they are reported alongside the raw values and confidence intervals so readers can assess both the primary association and the additional exploration.
+\section{Sample, question wording and descriptive statistics}
+\label{app:wording}
 
 \begin{table}[!htbp]
 \centering
-\caption{Additional Variables Used in the Exploratory Audit}
-\label{tab:audit-descriptives}
-\resizebox{\textwidth}{!}{\input{build/table_audit_descriptives.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Descriptives use all available responses, not the complete-case estimation samples. The two separate trust components are mean-centered after division by ten; the Bank--politician mean is not centered. Differences are constructed only when both component items are observed.
+\begin{threeparttable}
+\caption{Reported 2023 vote in the sample and official result}
+\label{tab:sample}
+\small
+\input{build/table_sample_vote.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Sample shares are percentages of respondents who report voting for a party. Official result: 2023 parliamentary election, share of valid votes; \enquote{Other party} includes all other parties and groupings.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
+
+\paragraph{Question wording.} Items are listed in the order in which they appeared. Agree--disagree items used the scale \enquote{Totally disagree, Somewhat disagree, Neither agree nor disagree, Somewhat agree, Totally agree, I don't know.}
+\begin{itemize}[itemsep=1pt]
+\item \emph{Satisfaction with democracy (Q8)}: \enquote{How satisfied are you with the functioning of democracy in Finland?} (0 = not at all satisfied, 10 = very satisfied).
+\item \emph{Trust (Q9)}: \enquote{How much do you trust or distrust the following?} Parliament, political parties, the government, politicians, the European Union, the judiciary, the Bank of Finland (0 = I don't trust at all, 10 = I trust completely).
+\item \emph{Political interest (Q11)}: \enquote{How interested are you in politics?} (not interested at all; only slightly; somewhat; very interested).
+\item \emph{Democratic attitudes (Q10)}: \enquote{Democracy may have its problems, but it is better than other forms of government}; \enquote{Democracy is not an effective form of government, and it would be better if Finland were led by a strong leader who did not have to care about elections}; \enquote{It is important that Finland has a free and politically independent media}; \enquote{Citizens' right to political participation should not be restricted}; \enquote{There should be no political pressure on the judiciary.}
+\item \emph{Government performance (Q19)}: \enquote{If you compare with the previous government's term: what do you think about the development of the following sectors, have they got better or worse?} Social and health care; care for the elderly; school and education; immigration and refugees; minority rights; environment and climate; taxation; business environment; employment; law and order; defence; foreign and security policy (much better to much worse).
+\item \emph{Proximity (Q27)}: \enquote{On a scale of 0--10, how close are the following parliamentary parties to your own political opinions? 0 means that the party is not at all close and 10 means that the party is very close to your political opinions. If you do not know enough about a party, you do not need to rate it.}
+\item \emph{Liking (Q26)}: \enquote{On a scale of 0--10, what do you think of the following parliamentary parties? 0 means you do not like the party at all and 10 means you like the party very much.}
+\item \emph{Vote (Q15)}: \enquote{Which party or grouping of parties did you vote for in the 2023 Parliamentary elections?}
+\item \emph{Reminder for government-party voters (Q17)}: \enquote{The most recent parliamentary elections in Finland were held on 2 April 2023 and were won by the National Coalition Party (KOK) and the True Finns (PS) with a combined support of almost 41\%. Finland's 77th government is formed by the National Coalition Party, the True Finns, the Swedish People's Party and the Christian Democrats of Finland.}
+\item \emph{Reminder for opposition-party voters (Q25)}: \enquote{The most recent parliamentary elections in Finland were held on 2 April 2023, in which the Social Democratic Party of Finland (SDP) came third with 19.9\% support, after the National Coalition Party (KOK) and the True Finns (PS). The Green League (VIHR), the Left Alliance (VAS) and the Centre Party of Finland (KESK) lost seats in Parliament.} The text then named the governing parties.
+\item \emph{Institutions and decision-making (Q13)}, in forward or reverse order at random: \enquote{The government must be able to censor media that are unduly critical of the government}; \enquote{The right to demonstrate must be protected, even if the demonstration interferes with the daily lives of others}; \enquote{The government should be able to ignore court decisions that it considers politically biased}; \enquote{Members of parliament should be able to question and scrutinise government decisions, even if it slows down their implementation}; \enquote{Government should be able to stretch the limits of legislation to solve pressing social problems}; \enquote{Our country would work better if political decisions were left to independent, non-elected experts instead of politicians}; \enquote{Our country would work better if political decisions were left to successful business leaders instead of politicians.}
+\end{itemize}
 
 \begin{table}[!htbp]
 \centering
-\caption{Coalition-Distance Audit on Common Estimation Samples}
-\label{tab:audit-distance}
-\resizebox{\textwidth}{!}{\input{build/table_audit_distance.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Each row reports a separate OLS distance coefficient with HC1 uncertainty. Demographics include education, age, gender, and region; political attitudes include democratic satisfaction and trust in politicians. Holm adjustment covers all 24 distance tests. Samples are common within each affinity question, not across questions.
+\begin{threeparttable}
+\caption{Descriptive statistics}
+\label{tab:descriptives}
+\small
+\input{build/table_descriptives.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Unweighted. Proximity and closeness measures are seat-weighted means of 0--10 ratings rescaled to 0--1. Ideology: closeness-weighted CHES 2024 positions rescaled to 0--1. Affective polarization: vote-weighted standard deviation of the nine party likes (0--10 scale).
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
-The equally weighted party-liking coefficient in the full model remains below $0.05$ after Holm adjustment across the family ($p_{\mathrm{Holm}}=0.005$). Several other nominally significant coefficients, including the primary seat-weighted estimate, do not pass that exploratory-family correction. Thus, agreement in direction across related measures should be distinguished from uniform evidence after multiplicity adjustment. The primary specification is reported because it operationalizes the original coalition-wide comparison, not because it has the smallest $p$-value.
+\FloatBarrier
+\section{Item-level estimates}
 
 \begin{table}[!htbp]
 \centering
-\caption{Substantive Contrasts in Delegation Support}
-\label{tab:audit-contrasts}
-\resizebox{\textwidth}{!}{\input{build/table_audit_contrasts.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Contrasts compare the twenty-fifth and seventy-fifth percentiles of distance in each estimation sample. Ordered-logit contrasts concern the average probability of responding 4 or 5; intervals use the delta method and model-based covariance. OLS party-liking contrasts concern the 1--5 outcome scale and use HC1 covariance. All models include political attitudes, demographic covariates, and region.
+\begin{threeparttable}
+\caption{Coalition proximity and each item}
+\label{tab:items}
+\small
+\input{build/table_items.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Coefficient of coalition proximity (0--1) with baseline controls. OLS: HC1 standard errors. Ordered logit: conventional standard errors; coefficients are on the log-odds scale. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
 \FloatBarrier
-\clearpage
-\subsection{Governing-Party Affinity versus Broader Party Affinity}
-\label{sec:bloc-affinity}
-
-To assess whether the coalition association is specific to incumbents, we construct seat-weighted affinity separately for the governing and opposition parties, each on a $0$--$1$ scale. A model entering both blocs can be rewritten in terms of their average, $M_i=(C_i^G+C_i^O)/2$, and opposition's relative affinity advantage, $G_i=C_i^O-C_i^G$. This decomposition distinguishes broadly favorable party evaluations from relative preference for the opposition bloc. It is not a party-identification-based measure of affective polarization.
-
-With political-opinion closeness, the fully adjusted mean coefficient is $0.576$ (HC1 $SE=0.225$, $p=0.010$, $n=1{,}349$), whereas the gap coefficient is $-0.096$ ($SE=0.104$, $p=0.353$). With party liking, the mean coefficient is $0.723$ ($SE=0.216$, $p<0.001$, $n=1{,}360$) and the gap coefficient is $-0.055$ ($SE=0.103$, $p=0.593$). These exploratory estimates suggest a relationship with broader party affinity but do not establish a stronger association for the governing bloc. The bloc contrast, rather than a comparison of whether two separate coefficients cross a significance threshold, supplies the relevant assessment. Complete formulas, component estimates, and intervals are retained in the analysis record.
-
-\FloatBarrier
-\subsection{Institutional-Trust Restrictions and Additional Checks}
-
-The difference-score model includes distance interacted with $(T^G-T^B)/20$ and an additive trust sum. It therefore constrains the separate distance--Cabinet and distance--Bank interaction coefficients to be equal and opposite. Allowing distance also to interact with the trust sum removes that restriction and is algebraically equivalent to estimating both institutional interactions separately. The unrestricted joint test remains inconclusive ($p=0.875$ for seat-weighted distance). The absence of moderation is consequently not explained by the equal-and-opposite restriction alone.
-
-We also examine a Bank-minus-politician trust gap because the outcome explicitly contrasts experts with politicians. Some versions yield small nominal $p$-values, but decomposition into the two institutional ratings identifies the more suggestive term as an interaction with politician trust rather than Bank trust. Direct distance--politician-trust interactions are negative in the seat-weighted and equally weighted Q27 models ($p=0.023$ and $p=0.015$), but they do not survive Holm adjustment across the six Q27/Q26 aggregation tests or replicate consistently with party liking. These exploratory findings therefore do not establish a new Bank mechanism.
+\section{Alternative measures of proximity}
 
 \begin{table}[!htbp]
 \centering
-\caption{Exploratory Institutional-Trust and Functional-Form Checks}
-\label{tab:audit-trust}
-{\footnotesize\input{build/table_audit_trust.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Focal coefficients and joint Wald tests are reported with HC1 uncertainty. The first 36 rows form the institutional-trust/vote family (Holm adjustment over 36 tests); the final six rows form the direct politician-trust-interaction family (Holm over six). Separate Cabinet and Bank trust ratings are divided by ten and mean-centered; politician-trust interactions use the original 0--10 rating. Full formulas and confidence intervals are recorded in the replication script and analysis record.
+\begin{threeparttable}
+\caption{Alternative measures of proximity to the governing coalition}
+\label{tab:measures}
+\small
+\input{build/table_measures.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} OLS with baseline controls; HC1 standard errors. Equally weighted: mean closeness to the four governing parties. Closest governing party: maximum closeness to any of them. Party liking: seat-weighted mean of 0--10 likes of the governing parties. All measures rescaled to 0--1. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
 \FloatBarrier
+\section{Further robustness checks}
 
-<<pred.4, fig.width=7, fig.height=4.6, out.width='\\textwidth', fig.cap='Supplementary institutional-trust check. Average marginal predictions at Cabinet-minus-Bank gaps of -6, -2, and 0 points, with HC1 95\\% confidence intervals. The distance-by-gap interaction is 0.228 (SE = 0.956, p = 0.811). These overlapping predictions provide no evidence that the distance slopes differ by relative trust.', echo=FALSE, message=FALSE, warning=FALSE>>=
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Further robustness checks}
+\label{tab:robustness}
+\small
+\input{build/table_robustness.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Coefficient of coalition proximity on the tolerance index, OLS with baseline controls and HC1 standard errors. Weighted: respondents who report a 2023 party vote are weighted to the official result. Forward and reverse refer to the randomized order of the battery; the difference between them is \Sexpr{rv$order}. The last row adds vote fixed effects, closeness-weighted ideology, performance evaluations, trust in government, polarization, interest, trust in the judiciary and general party affinity; see the main text. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
 
-print(pint)
-
+\begin{figure}[!htbp]
+\centering
+<<fig-within, fig.width=6.8, fig.height=3.4, out.width='0.85\\textwidth'>>=
+print(party_slopes_plot)
 @
-
-\FloatBarrier
-\clearpage
-\subsection{Curvature and Alternative Decision Makers}
-
-The functional-form check fits distance and its square in bivariate and fully adjusted models for each of the six indices, using the same complete cases as the distance audit. It retains all twelve curvature tests and applies Holm adjustment within that family. The equally weighted Q27 curvature coefficient is $1.861$ (HC1 $SE=0.543$, $p<0.001$, $p_{\mathrm{Holm}}=0.007$) in the bivariate model and $1.668$ ($SE=0.556$, $p=0.003$, $p_{\mathrm{Holm}}=0.030$) after full adjustment. The equivalent Q26 full-model curvature is $1.101$ ($p=0.044$), but does not pass the family correction. An ordered-logit sensitivity reproduces the equally weighted Q27 curvature. Thus, the evidence for curvature is informative but specific to one affinity question and aggregation rule.
+\caption{\textbf{Within the voters of each party.} Coefficient of coalition proximity on the tolerance index estimated separately among the voters of each party with at least 60 respondents, with baseline controls and 95\% confidence intervals (HC1).}
+\label{fig:within}
+\end{figure}
 
 \begin{table}[!htbp]
 \centering
-\caption{Bounded Quadratic-Distance Sensitivity Analysis}
-\label{tab:audit-curvature}
-\resizebox{\textwidth}{!}{\input{build/table_audit_curvature.tex}}
-\par\vspace{0.4ex}
-\footnotesize\emph{Notes:} Each model includes linear distance and its square. The table reports the squared-distance coefficient with HC1 uncertainty. The full specification includes democratic satisfaction, politician trust, demographics, and region. Holm adjustment covers twelve squared-distance tests; common samples are $n=1{,}352$ for Q27 and $n=1{,}362$ for Q26.
+\begin{threeparttable}
+\caption{Other moderators of the proximity gradient}
+\label{tab:moderators}
+\small
+\input{build/table_moderators.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Interaction between coalition proximity and each moderator in separate OLS models of the tolerance index with baseline controls (main effects included); HC1 standard errors. Committed democrat: totally agrees that democracy is better than other forms of government. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
 \end{table}
 
-<<curvature, fig.width=11, fig.height=4.4, out.width='\\textwidth', fig.cap='Exploratory quadratic associations for political-opinion distance. Bivariate and fully adjusted curves use the same sample of 1,352 respondents; ribbons are HC1 95\\% confidence intervals. Bottom marks show observed distances. Curvature is clearest for the equally weighted index and does not establish a universal nonlinear relationship.', echo=FALSE, message=FALSE, warning=FALSE>>=
-
-print(pred_curvature_plot)
-
-@
-
-The analysis record additionally retains models of individual governing parties, relative affinity with government and opposition blocs, and the parallel proposition that decisions should be left to successful business leaders instead of politicians. For the latter, the adjusted seat-weighted distance coefficient is $-1.705$ (HC1 $SE=0.142$, $p<0.001$), compared with $-0.357$ for expert delegation. Among respondents answering both items, the coefficient for expert support minus business-leader support is $1.316$ ($SE=0.149$, 95\% CI: $1.025$ to $1.608$, $n=1{,}318$). The paired comparison accounts for covariance between the responses and indicates that the distance gradient differs across the two propositions. It neither equates their measurement properties nor changes the study's primary expert-delegation outcome. All tested formulas, samples, coefficients, and uncertainty estimates are retained in \texttt{build/audit\_details.txt} and can be regenerated from the R script.
-
 \FloatBarrier
+\section{Other regime attitudes}
+
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Coalition proximity and other regime attitudes}
+\label{tab:beyond}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{build/table_beyond.tex}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Coefficient of coalition proximity (0--1) on each five-point item, OLS with HC1 standard errors. Baseline controls in all columns. \enquote{Before vote}: asked before the vote question and any reminder. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
 
 \end{document}
