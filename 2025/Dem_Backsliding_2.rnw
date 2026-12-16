@@ -196,7 +196,7 @@ $\partial\Delta_i/\partial\kappa_i=-1$. At any given proximity, tolerance is hig
 For $\delta>0$ the gradient flattens as the government's expected tenure shortens: $\partial|\partial\Delta_i/\partial d_i|/\partial\pi=4m\delta\geq 0$. A fully forward-looking citizen ($\delta=1$) who expects the government to lose ($\pi=0$) evaluates checks identically wherever she stands, because every power she grants her side today will pass to the other side tomorrow. This is the logic of self-enforcing democracy \parencite{Przeworski1991, Weingast1997, Fearon2011}. It implies that steep gradients are a sign of short time horizons.
 \end{remark}
 
-\Cref{fig:theory} illustrates. For a myopic citizen (solid line), only today's government matters, and tolerance falls steadily with distance from it. A forward-looking citizen who expects the government to stay (dashed line) has an even steeper gradient. A forward-looking citizen who expects it to lose (dotted line) has a much flatter one, and is less tolerant wherever she stands.
+\Cref{fig:theory} illustrates. For a myopic citizen (solid line), only today's government matters, and tolerance falls steadily with distance from it. A forward-looking citizen who expects the government to stay (dashed line) has an even steeper gradient. A forward-looking citizen who expects it to lose (dotted line) has a much flatter one, and is less tolerant wherever she stands. \Cref{sec:strategy} turns each prediction into an estimating equation.
 
 \begin{figure}[!htbp]
 \centering
@@ -246,6 +246,49 @@ The \emph{tolerance index} is the mean of the answered items (at least two of th
 \paragraph{Vote reminders.} Before the battery containing the three aggrandizement items, respondents who reported voting for a governing party read a short text noting that KOK and PS had won the 2023 election and naming the parties in government; respondents who reported voting for an opposition or another party read a text noting that the SDP had come third and that the Greens, the Left Alliance and the Centre Party had lost seats. Respondents who did not vote or did not remember saw no text. Because these reminders could have primed winner or loser identities, we show that the results hold among respondents who saw no reminder, within the voters of each party (who all saw the same text), and for the strong-leader item, which preceded any question about the vote.
 
 %==============================================================================
+\section{From the model to the estimates}
+\label{sec:strategy}
+%==============================================================================
+
+Our proximity measure is the empirical counterpart of $d_i$. Let $c_{ik}\in\{0,\dots,10\}$ be respondent $i$'s closeness rating of party $k$, $s_k$ the party's seats, and $\mathcal{G}_i$ the set of governing parties that $i$ rated. Coalition proximity is
+\begin{equation}
+P_i \;=\; \frac{1}{10}\,\frac{\sum_{k\in\mathcal{G}_i} s_k\,c_{ik}}{\sum_{k\in\mathcal{G}_i} s_k}\;\in[0,1],
+\label{eq:prox}
+\end{equation}
+and closeness to the opposition, $O_i$, is defined in the same way over the opposition parties. We measure distance from the government on the unit interval, $d_i=1-P_i$, and assume that the tolerance index $T_i$ is linear in the latent net value of aggrandizement, $T_i=\mu+\lambda\Delta_i+u_i$ with $\lambda>0$. Substituting $d_i=1-P_i$ into \cref{eq:delta} gives the baseline estimating equation
+\begin{equation}
+T_i \;=\; \alpha+\beta P_i+\mathbf{x}_i'\boldsymbol{\gamma}+\varepsilon_i,
+\qquad \beta \;=\; 2\lambda m\,(1-\delta+2\delta\pi)\;\geq\;0,
+\label{eq:baseline}
+\end{equation}
+where $\mathbf{x}_i$ contains the controls and the error $\varepsilon_i$ absorbs $-\lambda\kappa_i$ and $u_i$. \Cref{prop:proximity} predicts $\beta>0$. Principled commitment $\kappa_i$ is unobserved and may be correlated with proximity, so the specifications in \cref{tab:main} successively add vote choice, ideology, performance evaluations, party affinity and the other variables described in \cref{sec:data} to $\mathbf{x}_i$.
+
+\Cref{prop:incumbency} says that only distance from the incumbent enters $\Delta_i$. We therefore estimate
+\begin{equation}
+T_i \;=\; \alpha+\beta_G P_i+\beta_O O_i+\mathbf{x}_i'\boldsymbol{\gamma}+\varepsilon_i ,
+\label{eq:bloc}
+\end{equation}
+and expect $\beta_G>0$ and $\beta_O=0$; a general taste for partisanship would instead produce $\beta_O>0$. For the same reason, an indicator $V_i$ for having voted for a governing party in 2023, added to \cref{eq:baseline}, should have a coefficient close to zero once $P_i$ is held constant.
+
+\Cref{prop:license} concerns $\kappa_i$. Let $P^{T}_i$ and $P^{L}_i$ be mean closeness (0--1) to the coalition's two socially conservative members (PS, KD) and to its two liberal members (KOK, RKP). Suppose that closeness to parties that treat checks as illegitimate lowers their intrinsic value, $\kappa_i=\kappa_0-\psi P^{T}_i+\nu_i$ with $\psi\geq 0$. Then
+\begin{equation}
+T_i \;=\; \alpha+\beta_T P^{T}_i+\beta_L P^{L}_i+\beta_O O_i+\mathbf{x}_i'\boldsymbol{\gamma}+\varepsilon_i ,
+\qquad \beta_T-\beta_L\;\approx\;\lambda\psi\;\geq\;0 .
+\label{eq:partner}
+\end{equation}
+The approximation holds because $P_i$ weights the two pairs almost equally (51 and 57 of the coalition's 108 seats), so the motive contributes about equally to $\beta_T$ and $\beta_L$, while the license adds $\lambda\psi$ to $\beta_T$ alone. Closeness to the socially conservative partners thus supplies motive and license, closeness to the liberal partners the motive alone, and closeness to a populist party in opposition the license alone. \Cref{fig:parties} reports a version of \cref{eq:partner} with the closeness ratings of all nine parties entered separately.
+
+\Cref{prop:attention} concerns the bite of checks, which citizens see more clearly the more they follow politics. Let the perceived bite rise with political interest $A_i$, $m_i=m_0+m_1A_i$ with $m_1>0$. The slope on proximity in \cref{eq:baseline} then becomes $\beta_i=2\lambda(m_0+m_1A_i)(1-\delta+2\delta\pi)$, which gives the interaction model
+\begin{equation}
+T_i \;=\; \alpha+\beta P_i+\theta A_i+\eta\,(P_i\times A_i)+\mathbf{x}_i'\boldsymbol{\gamma}+\varepsilon_i ,
+\qquad \eta \;=\; 2\lambda m_1(1-\delta+2\delta\pi)\;\geq\;0 .
+\label{eq:attention}
+\end{equation}
+Because $m_i$ also enters the other terms of \cref{eq:delta}, interest has its own effect on tolerance, which we leave unrestricted; \cref{fig:attention} estimates $\beta$ separately at each level of $A_i$, which imposes no functional form on the interaction.
+
+We estimate all equations by OLS with heteroskedasticity-robust (HC1) standard errors. For the individual items (\cref{tab:items}), we also estimate ordered logits, $\Pr(Y_{ij}\leq k)=\Lambda\big(\tau_{jk}-\beta_jP_i-\mathbf{x}_i'\boldsymbol{\gamma}_j\big)$ for item $j$ and response category $k$, where $\Lambda$ is the logistic distribution function.
+
+%==============================================================================
 \section{Results}
 \label{sec:results}
 %==============================================================================
@@ -284,7 +327,7 @@ print(gradient_plot)
 \small\setlength{\tabcolsep}{3pt}
 \input{build/table_main.tex}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \emph{Notes:} Each cell reports the coefficient of coalition proximity (0--1) from a separate OLS model, with HC1 standard errors in parentheses. Outcomes: tolerance index (censor, courts, stretch; 1--5); acquiescence-balanced index (1--5); strong leader (1--5), asked before the vote question. Baseline controls: satisfaction with democracy, trust in politicians, education, age group, gender and region; all later rows add the listed variables to the baseline. $N$ refers to the tolerance index. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\item \emph{Notes:} Each cell reports $\hat\beta$, the coefficient of coalition proximity (0--1) in \cref{eq:baseline}, from a separate OLS model, with HC1 standard errors in parentheses. Outcomes: tolerance index (censor, courts, stretch; 1--5); acquiescence-balanced index (1--5); strong leader (1--5), asked before the vote question. Baseline controls: satisfaction with democracy, trust in politicians, education, age group, gender and region; all later rows add the listed variables to the baseline. $N$ refers to the tolerance index. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -293,7 +336,7 @@ The estimate is stable across specifications. It shrinks only modestly when we a
 
 \subsection{Incumbency, not partisanship}
 
-\Cref{prop:incumbency} holds that the gradient should be anchored on the parties in office. Panel A of \cref{tab:government} tests this by entering proximity to the governing parties and closeness to the opposition parties together. Proximity to the government is strongly associated with tolerance (\Sexpr{rv$bloc_gov}); closeness to the opposition is not (\Sexpr{rv$bloc_opp}). The two coefficients differ clearly ($p<0.001$). A general taste for partisanship, or a disposition among strong partisans of any party to see institutions as weapons, would produce positive coefficients for both. The two closeness measures are nearly uncorrelated in our data ($r=\Sexpr{rv$cor_prox_opp}$), so this is not a mechanical consequence of one being the mirror image of the other.
+\Cref{prop:incumbency} holds that the gradient should be anchored on the parties in office. Panel A of \cref{tab:government} tests this by estimating \cref{eq:bloc}, which enters proximity to the governing parties and closeness to the opposition parties together. Proximity to the government is strongly associated with tolerance (\Sexpr{rv$bloc_gov}); closeness to the opposition is not (\Sexpr{rv$bloc_opp}). The two coefficients differ clearly ($p<0.001$). A general taste for partisanship, or a disposition among strong partisans of any party to see institutions as weapons, would produce positive coefficients for both. The two closeness measures are nearly uncorrelated in our data ($r=\Sexpr{rv$cor_prox_opp}$), so this is not a mechanical consequence of one being the mirror image of the other.
 
 \begin{table}[!htbp]
 \centering
@@ -303,14 +346,14 @@ The estimate is stable across specifications. It shrinks only modestly when we a
 \small
 \input{build/table_government.tex}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \emph{Notes:} OLS with baseline controls; HC1 standard errors in parentheses. Panels A and B: closeness measures entered jointly (0--1). Panel B splits the coalition into its two most socially conservative members (PS, KD: GAL--TAN 8.9 and 8.8 in CHES 2024) and its two more liberal members (KOK, RKP: 5.3 and 3.1). Panel C: coefficient of coalition proximity within each group, with the number of respondents in brackets. Government-party voters received a reminder that KOK and PS won the 2023 election; opposition-party voters received a reminder that the SDP came third and that VIHR, VAS and KESK lost seats; non-voters and respondents who did not remember their vote received none. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\item \emph{Notes:} OLS with baseline controls; HC1 standard errors in parentheses. Panel A estimates \cref{eq:bloc} and Panel B \cref{eq:partner}; closeness measures are entered jointly (0--1). Panel B splits the coalition into its two most socially conservative members (PS, KD: GAL--TAN 8.9 and 8.8 in CHES 2024) and its two more liberal members (KOK, RKP: 5.3 and 3.1). Panel C: coefficient of coalition proximity within each group, with the number of respondents in brackets. Government-party voters received a reminder that KOK and PS won the 2023 election; opposition-party voters received a reminder that the SDP came third and that VIHR, VAS and KESK lost seats; non-voters and respondents who did not remember their vote received none. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
 The usual way to study winners and losers is through vote choice. Respondents who voted for a governing party in 2023 score higher on the tolerance index than respondents who voted for an opposition party (\Sexpr{rv$gov_mean_tea} against \Sexpr{rv$opp_mean_tea}; \Sexpr{rv$vote_only} with baseline controls). Once proximity enters the model, however, the vote coefficient vanishes (\Sexpr{rv$vote_joint}). The winner--loser gap in tolerance of aggrandizement is a proximity gap: what matters is not whether citizens helped the government into office, but how close they now see it to their views. Panel C shows that the gradient holds within each group: among government voters, among opposition voters, and among the respondents who did not vote or did not remember, who saw no reminder at all (\Sexpr{rv$no_reminder}). The gradient is, if anything, steeper among opposition voters, so it does not simply reflect differences between the two camps.
 
-Panel B and \cref{fig:parties} ask which governing parties drive the association. The answer is clear. Holding closeness to the other parties constant, closeness to PS and KD is strongly associated with tolerance (\Sexpr{rv$tan}), while closeness to KOK and RKP is much more weakly so (\Sexpr{rv$lib}). When the nine parties enter separately (\cref{fig:parties}), the largest coefficients belong to KD and PS. The only opposition party with a clearly positive coefficient is Movement Now (Liike Nyt), a small right-wing populist party; its coefficient is smaller than those of the two governing TAN parties. Closeness to the Left Alliance has the most negative coefficient.
+Panel B (\cref{eq:partner}) and \cref{fig:parties} ask which governing parties drive the association. The answer is clear. Holding closeness to the other parties constant, closeness to PS and KD is strongly associated with tolerance (\Sexpr{rv$tan}), while closeness to KOK and RKP is much more weakly so (\Sexpr{rv$lib}). When the nine parties enter separately (\cref{fig:parties}), the largest coefficients belong to KD and PS. The only opposition party with a clearly positive coefficient is Movement Now (Liike Nyt), a small right-wing populist party; its coefficient is smaller than those of the two governing TAN parties. Closeness to the Left Alliance has the most negative coefficient.
 
 \begin{figure}[!htbp]
 \centering
@@ -325,14 +368,14 @@ This pattern is what \cref{prop:license} leads one to expect when motive and lic
 
 \subsection{Attention sharpens the gradient}
 
-\Cref{prop:attention} predicts that the gradient should be steepest among citizens who believe checks bite. \Cref{fig:attention} estimates the proximity gradient separately for each level of political interest. Among respondents with little or no interest in politics, proximity is only weakly related to tolerance (\Sexpr{rv$slopes[["1"]]} and \Sexpr{rv$slopes[["2"]]}). Among respondents with some or a great deal of interest, the gradient is more than twice as steep (\Sexpr{rv$slopes[["3"]]} and \Sexpr{rv$slopes[["4"]]}). In a pooled model, the interaction between proximity and interest is \Sexpr{rv$int} for the tolerance index and \Sexpr{rv$int_bal} for the balanced index, and it ranges from \Sexpr{rv$int_range} when we add vote fixed effects, ideology, performance evaluations, party affinity, polarization, or an interaction between proximity and university education. University education steepens the gradient as well (\cref{tab:moderators}).
+\Cref{prop:attention} predicts that the gradient should be steepest among citizens who believe checks bite. \Cref{fig:attention} estimates the proximity gradient separately for each level of political interest. Among respondents with little or no interest in politics, proximity is only weakly related to tolerance (\Sexpr{rv$slopes[["1"]]} and \Sexpr{rv$slopes[["2"]]}). Among respondents with some or a great deal of interest, the gradient is more than twice as steep (\Sexpr{rv$slopes[["3"]]} and \Sexpr{rv$slopes[["4"]]}). In the pooled model of \cref{eq:attention}, the interaction $\hat\eta$ between proximity and interest is \Sexpr{rv$int} for the tolerance index and \Sexpr{rv$int_bal} for the balanced index, and it ranges from \Sexpr{rv$int_range} when we add vote fixed effects, ideology, performance evaluations, party affinity, polarization, or an interaction between proximity and university education. University education steepens the gradient as well (\cref{tab:moderators}).
 
 \begin{figure}[!htbp]
 \centering
 <<fig-attention, fig.width=6.2, fig.height=3.5, out.width='0.75\\textwidth'>>=
 print(attention_plot)
 @
-\caption{\textbf{Attention sharpens the gradient.} Coefficient of coalition proximity on the tolerance index estimated separately by level of interest in politics, with baseline controls and 95\% confidence intervals (HC1).}
+\caption{\textbf{Attention sharpens the gradient.} Coefficient of coalition proximity on the tolerance index ($\beta$ in \cref{eq:baseline}) estimated separately by level of interest in politics, with baseline controls and 95\% confidence intervals (HC1).}
 \label{fig:attention}
 \end{figure}
 
