@@ -53,24 +53,20 @@
 \affil[3]{Assistant Professor, O'Higgins University, Chile}
 \affil[4]{Senior University Lecturer, {\AA}bo Akademi University, Finland}
 \affil[5]{Assistant Professor of Political Science, Tecnol\'ogico de Monterrey, Mexico}
-\date{}
+\date{\today}
 %---- Word-count card on the cover page. R fills in the four counts on every
 %     knit (word-count chunk in Dem_Backsliding_2.r).
 \newcommand{\wcmain}{--}
 \newcommand{\wcrefs}{--}
 \newcommand{\wcabstract}{--}
 \newcommand{\wcappendix}{--}
-\definecolor{wcaccent}{HTML}{0072B2}
-\newtcolorbox{wordcountbox}{enhanced, width=0.9\textwidth, center,
-  colback=white, colframe=wcaccent!85!black, boxrule=0.5pt, arc=2.5mm,
-  colbacktitle=wcaccent!85!black, coltitle=white,
-  fonttitle=\sffamily\bfseries\scriptsize,
-  title={WORD COUNT\hfill\mdseries updated on every compile \textbullet\ \today},
-  toptitle=0.8mm, bottomtitle=0.8mm, lefttitle=3.5mm, righttitle=3.5mm,
-  left=2mm, right=2mm, top=1.2mm, bottom=1mm, fontupper=\sffamily, before upper={\parindent=0pt},
-  drop fuzzy shadow=black!35}
+\newtcolorbox{wordcountbox}{enhanced, width=0.75\textwidth, center,
+  colback=white, colframe=black!25, boxrule=0.4pt, arc=1mm,
+  colbacktitle=black!4, coltitle=black!70, fonttitle=\sffamily\scriptsize,
+  title={Word count}, toptitle=0.5mm, bottomtitle=0.5mm,
+  left=1mm, right=1mm, top=1mm, bottom=0.8mm, fontupper=\sffamily, before upper={\parindent=0pt}}
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
-\newcommand{\wcstat}[2]{{\large\bfseries\color{wcaccent!80!black}#1\par}{\scriptsize\color{black!60}#2\par}}
+\newcommand{\wcstat}[2]{{\normalsize#1\par}{\scriptsize\color{black!55}#2\par}}
 
 \begin{document}
 
@@ -112,13 +108,12 @@ knitr::read_chunk("Dem_Backsliding_2.r")
 \endgroup
 \setcounter{footnote}{0}
 
-\vspace{-0.9cm}
+\vspace{-0.6cm}
 \begin{wordcountbox}
 \renewcommand{\arraystretch}{1.05}%
 \begin{tabularx}{\linewidth}{@{}Y!{\color{black!15}\vrule}Y!{\color{black!15}\vrule}Y!{\color{black!15}\vrule}Y@{}}
 \wcstat{\wcmain}{main text} & \wcstat{\wcrefs}{with references} & \wcstat{\wcabstract}{abstract} & \wcstat{\wcappendix}{appendix}
-\end{tabularx}\par\vspace{0.8mm}
-{\centering\color{black!50}\tiny Main text: Introduction to Conclusion, with notes, in-text citations, captions and tables; display equations not counted.\par}
+\end{tabularx}
 \end{wordcountbox}
 \vspace{0.2cm}
 
